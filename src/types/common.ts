@@ -5,6 +5,8 @@ export type Next = (...params: unknown[]) => unknown;
 
 export type GuardFunction<Type = any> = (params: Type, next: Next) => void;
 
+export type DefaultFunction = (...params: any[]) => any;
+
 export type EventOptions = {
   event: keyof KakaoTalkEvent;
 };

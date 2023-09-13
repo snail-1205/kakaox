@@ -44,6 +44,6 @@ export function Command(options: CommandOptions): MethodDecoratorEx {
     }
     command.executors.push(descriptor?.value);
 
-    MetadataStorage.instance.addCommand(command);
+    MetadataStorage.instance.addDecorator(command);
   };
 }

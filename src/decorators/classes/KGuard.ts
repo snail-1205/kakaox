@@ -1,6 +1,7 @@
 import { GuardFunction } from "../../types";
+import { Decorator } from "./Method";
 
-export class KGuard {
+export class KGuard implements Decorator {
   name: string;
   key: string;
 

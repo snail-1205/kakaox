@@ -1,7 +1,8 @@
-import { KCommand, KGuard, KKatalk, KOn } from "../../decorators";
+import { Decorator, KCommand, KGuard, KKatalk, KOn } from "../../decorators";
 import type { KakaoTalkEvent } from "@snail-1205/android-loco";
 import { ThrottledQueue } from "../queue";
 import { XNode } from "./Node";
+import { DefaultFunction } from "../../types";
 
 export class MetadataStorage {
   private static _instance: MetadataStorage;
@@ -9,7 +10,7 @@ export class MetadataStorage {
   private _katalks: Array<KKatalk> = [];
   private _nodes: Array<XNode> = [];
 
-  events: [keyof KakaoTalkEvent, ((...params: any[]) => any)[]][] = [];
+  events: [keyof KakaoTalkEvent, DefaultFunction[]][] = [];
 
   actionQueue = new ThrottledQueue(500);
 
@@ -17,30 +18,12 @@ export class MetadataStorage {
     this._katalks.push(instance);
   }
 
-  addOn(instance: KOn) {
+  addDecorator(instance: Decorator) {
     const node = this._nodes.find((v) => v.name == instance.name && v.key == instance.key);
     if (node) {
-      node.setOn(instance);
+      node.setDecorator(instance);
     } else {
-      this._nodes.push(XNode.create(instance.name, instance.key).setOn(instance));
-    }
-  }
-
-  addCommand(instance: KCommand) {
-    const node = this._nodes.find((v) => v.name == instance.name && v.key == instance.key);
-    if (node) {
-      node.setCommand(instance);
-    } else {
-      this._nodes.push(XNode.create(instance.name, instance.key).setCommand(instance));
-    }
-  }
-
-  addGuard(instance: KGuard) {
-    const node = this._nodes.find((v) => v.name == instance.name && v.key == instance.key);
-    if (node) {
-      node.guards.push(instance);
-    } else {
-      this._nodes.push(XNode.create(instance.name, instance.key).addGuard(instance));
+      this._nodes.push(XNode.create(instance.name, instance.key).setDecorator(instance));
     }
   }
 

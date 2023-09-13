@@ -3,6 +3,11 @@ import { MetadataStorage, fromSecondString } from "../../logic";
 import { Awaitable, Interaction } from "../../types";
 import { KKatalk } from "./KKatalk";
 
+export interface Decorator {
+  key: string;
+  name: string;
+}
+
 /**
  * @category Decorator
  */

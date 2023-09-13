@@ -1,5 +1,5 @@
 import { KakaoTalkEvent } from "@snail-1205/android-loco";
-import { Method } from "./Method.js";
+import { Decorator, Method } from "./Method.js";
 
 type CreateStructure = {
   event: keyof KakaoTalkEvent;
@@ -8,7 +8,7 @@ type CreateStructure = {
 /**
  * @category Decorator
  */
-export class KOn extends Method {
+export class KOn extends Method implements Decorator {
   protected _event: keyof KakaoTalkEvent;
 
   get event(): keyof KakaoTalkEvent {

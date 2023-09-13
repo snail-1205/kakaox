@@ -1,12 +1,12 @@
 import { ChannelSession, Chat, KakaoTalkEvent, Long, TalkChatData } from "@snail-1205/android-loco";
-import { Method } from "./Method.js";
+import { Decorator, Method } from "./Method.js";
 import { CommandOptions, Interaction } from "../../types/common.js";
 import { MetadataStorage, fromSecondString } from "../../logic/index.js";
 
 /**
  * @category Decorator
  */
-export class KCommand extends Method {
+export class KCommand extends Method implements Decorator {
   protected constructor(data: CommandOptions, public name: string, public key: string) {
     super();
   }

@@ -1,4 +1,4 @@
-import { KCommand, KGuard, KOn } from "../../decorators";
+import { Decorator, KCommand, KGuard, KOn } from "../../decorators";
 import { Awaitable } from "../../types";
 
 export class XNode {
@@ -8,18 +8,17 @@ export class XNode {
 
   private constructor(public name: string, public key: string) {}
 
-  setCommand(instance: KCommand) {
-    this.command = instance;
+  setDecorator(instance: Decorator) {
+    if (instance instanceof KCommand) {
+      this.command = instance;
+    } else if (instance instanceof KOn) {
+      this.on = instance;
+    } else if (instance instanceof KGuard) {
+      this.guards.push(instance);
+    }
     return this;
   }
-  setOn(instance: KOn) {
-    this.on = instance;
-    return this;
-  }
-  addGuard(...instances: KGuard[]) {
-    this.guards.push(...instances);
-    return this;
-  }
+
   getGuardFunction(mainFunc: (...params: unknown[]) => Awaitable<unknown>) {
     const next = async (params: [], index: number) => {
       const nextFn = () => next(params, index + 1);

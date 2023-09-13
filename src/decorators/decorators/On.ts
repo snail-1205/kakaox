@@ -14,6 +14,6 @@ export function On(options: EventOptions): MethodDecoratorEx {
     );
     on.executors.push(descriptor?.value);
 
-    MetadataStorage.instance.addOn(on);
+    MetadataStorage.instance.addDecorator(on);
   };
 }
