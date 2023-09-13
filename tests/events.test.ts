@@ -1,13 +1,19 @@
 import { timer } from "@snail-1205/android-loco/dist/util";
-import { ChannelSession, Long, TalkChatData } from "../src";
+import { ChannelGuard, ChannelSession, Guard, Long, TalkChatData } from "../src";
 import { TalkClientX } from "../src/Client";
-import { Command, Katalk, On } from "../src";
-import { Interaction } from "../src/types";
+import { Command, Katalk } from "../src";
+import { GuardFunction, Interaction } from "../src/types";
 
 const client = new TalkClientX({ silent: false });
 
+const guard: GuardFunction = async ([data, channel]: [TalkChatData, ChannelSession], next) => {
+  console.log(channel.channelId);
+  await next();
+};
+
 @Katalk()
 class DefaultCommand {
+  @Guard(ChannelGuard("327706252444764"))
   @Command({
     keyword: "shao",
     type: "start",

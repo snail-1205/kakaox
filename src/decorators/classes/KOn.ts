@@ -18,13 +18,13 @@ export class KOn extends Method {
     this._event = value;
   }
 
-  protected constructor(data: CreateStructure) {
+  protected constructor(data: CreateStructure, public name: string, public key: string) {
     super();
     this._event = data.event;
   }
 
-  static create(data: CreateStructure): KOn {
-    return new KOn(data);
+  static create(data: CreateStructure, name: string, key: string): KOn {
+    return new KOn(data, name, key);
   }
 
   parseParams(...params: unknown[]) {

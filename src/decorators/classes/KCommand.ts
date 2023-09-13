@@ -1,21 +1,21 @@
 import { ChannelSession, Chat, KakaoTalkEvent, TalkChatData } from "@snail-1205/android-loco";
 import { Method } from "./Method.js";
-import { CommandOptions } from "../../types/common.js";
+import { CommandOptions, Interaction } from "../../types/common.js";
 import { MetadataStorage, fromSecondString } from "../../logic/index.js";
 
 /**
  * @category Decorator
  */
 export class KCommand extends Method {
-  protected constructor(data: CommandOptions) {
+  protected constructor(data: CommandOptions, public name: string, public key: string) {
     super();
   }
 
-  static create(data: CommandOptions): KCommand {
-    return new KCommand(data);
+  static create(data: CommandOptions, name: string, key: string): KCommand {
+    return new KCommand(data, name, key);
   }
 
-  async parseParams(data: TalkChatData, channel: ChannelSession) {
+  async parseParams(data: TalkChatData, channel: ChannelSession): Promise<Interaction> {
     const user = (await channel.getAllUserInfo()).find((v) => v.userId.eq(data.userId));
 
     const send = async (chat: Chat | string) => {
@@ -44,6 +44,7 @@ export class KCommand extends Method {
       nickname: user?.nickName || "no name",
       logId: data.logId.toString(),
       sendAt: data.sendAt,
+      channelId: channel.channelId.toString(),
       attachment: data.attachment(),
       send,
       sendMedia,

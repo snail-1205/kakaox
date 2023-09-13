@@ -1,0 +1,18 @@
+import { GuardFunction } from "../../types";
+
+export class KGuard {
+  name: string;
+  key: string;
+
+  func: GuardFunction;
+
+  protected constructor(name: string, key: string, func: GuardFunction) {
+    this.name = name;
+    this.key = key;
+    this.func = func;
+  }
+
+  static create(name: string, key: string, func: GuardFunction): KGuard {
+    return new KGuard(name, key, func);
+  }
+}

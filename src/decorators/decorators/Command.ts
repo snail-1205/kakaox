@@ -5,10 +5,17 @@ import { MethodDecoratorEx } from "../../types/decorators";
 
 export function Command(options: CommandOptions): MethodDecoratorEx {
   return function (target: Record<string, any>, key: string, descriptor?: PropertyDescriptor) {
-    const command = KCommand.create(options);
+    const command = KCommand.create(options, target.constructor.name, key);
     switch (options.type) {
+      case "always":
+        command.executors.push((interaction: Interaction) => {
+          return true;
+        });
+
+        break;
       case "hear":
-        command.guards.push((interaction: Interaction) => {
+        command.executors.push((interaction: Interaction) => {
+          if (!options.keyword) return true;
           return Array.isArray(options.keyword)
             ? options.keyword.some((v) => v == interaction.text)
             : options.keyword == interaction.text;
@@ -16,14 +23,16 @@ export function Command(options: CommandOptions): MethodDecoratorEx {
 
         break;
       case "start":
-        command.guards.push((interaction: Interaction) => {
+        command.executors.push((interaction: Interaction) => {
+          if (!options.keyword) return true;
           return Array.isArray(options.keyword)
             ? options.keyword.some((v) => interaction.text.startsWith(v))
             : interaction.text.startsWith(options.keyword);
         });
         break;
       case "include":
-        command.guards.push((interaction: Interaction) => {
+        command.executors.push((interaction: Interaction) => {
+          if (!options.keyword) return true;
           return Array.isArray(options.keyword)
             ? options.keyword.some((v) => interaction.text.includes(v))
             : interaction.text.includes(options.keyword);
@@ -33,7 +42,7 @@ export function Command(options: CommandOptions): MethodDecoratorEx {
       default:
         break;
     }
-    command.guards.push(descriptor?.value);
+    command.executors.push(descriptor?.value);
 
     MetadataStorage.instance.addCommand(command);
   };

@@ -3,3 +3,4 @@ export * from "./decorators";
 export * from "./logic";
 export * from "./Client";
 export * from "./types";
+export * from "./utils";

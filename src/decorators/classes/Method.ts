@@ -8,7 +8,7 @@ import { KKatalk } from "./KKatalk";
  */
 export abstract class Method {
   protected _katalk!: KKatalk;
-  guards: ((...params: any) => Awaitable<boolean>)[] = [];
+  executors: ((...params: any) => Awaitable<boolean>)[] = [];
 
   get katalk(): KKatalk {
     return this._katalk;
@@ -25,8 +25,8 @@ export abstract class Method {
 
   getFunction() {
     return async (...params: unknown[]) => {
-      for (const guard of this.guards) {
-        if (!(await guard(await this.parseParams(...params)))) break;
+      for (const exec of this.executors) {
+        if (!(await exec(await this.parseParams(...params)))) break;
       }
     };
   }

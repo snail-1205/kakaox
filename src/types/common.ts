@@ -1,12 +1,19 @@
 import { Chat, KakaoTalkEvent } from "@snail-1205/android-loco";
+import { KCommand, KGuard, KOn } from "../decorators";
+
+export type Next = (...params: unknown[]) => unknown;
+
+export type GuardFunction<Type = any> = (params: Type, next: Next) => void;
 
 export type EventOptions = {
   event: keyof KakaoTalkEvent;
 };
 
+type CommandType = "start" | "hear" | "include" | "always";
+
 export type CommandOptions = {
-  keyword: MaybeArray<string>;
-  type: "start" | "hear" | "include";
+  type: CommandType;
+  keyword?: MaybeArray<string>;
 };
 
 export type Interaction = {
@@ -17,6 +24,7 @@ export type Interaction = {
   nickname: string;
   logId: string;
   sendAt: Date;
+  channelId: string;
   attachment: Record<string, any>;
   send: (chat: Chat | string) => any;
   sendMedia: (data: Buffer) => any;
