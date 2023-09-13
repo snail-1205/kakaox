@@ -1,4 +1,4 @@
-import { ChannelSession, Chat, KakaoTalkEvent, TalkChatData } from "@snail-1205/android-loco";
+import { ChannelSession, Chat, KakaoTalkEvent, Long, TalkChatData } from "@snail-1205/android-loco";
 import { Method } from "./Method.js";
 import { CommandOptions, Interaction } from "../../types/common.js";
 import { MetadataStorage, fromSecondString } from "../../logic/index.js";
@@ -36,6 +36,13 @@ export class KCommand extends Method {
       });
     };
 
+    const getReplyLog = async () => {
+      const logId = new Long((data.attachment() as any).src_logId.value);
+      console.log(logId.subtract(1));
+      const res = await channel.getChatListFrom(logId.subtract(1));
+      return res[0];
+    };
+
     return {
       second: fromSecondString(data.text),
       text: data.text,
@@ -48,6 +55,7 @@ export class KCommand extends Method {
       attachment: data.attachment(),
       send,
       sendMedia,
+      getReplyLog,
     };
   }
 }

@@ -13,12 +13,21 @@ const guard: GuardFunction = async ([data, channel]: [TalkChatData, ChannelSessi
 
 @Katalk()
 class DefaultCommand {
-  @Guard(ChannelGuard("327706252444764"))
   @Command({
     keyword: "shao",
     type: "start",
   })
   async onMessage(interaction: Interaction) {
+    client.changeNickname("shao");
+    interaction.send("nihao");
+  }
+
+  @Command({
+    keyword: "sh123132ao",
+    type: "start",
+  })
+  async asdfsd(interaction: Interaction) {
+    client.changeNickname("shao");
     interaction.send("nihao");
   }
 }

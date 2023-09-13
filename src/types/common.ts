@@ -28,6 +28,7 @@ export type Interaction = {
   attachment: Record<string, any>;
   send: (chat: Chat | string) => any;
   sendMedia: (data: Buffer) => any;
+  getReplyLog: () => any;
 };
 
 export type MaybeArray<T> = Array<T> | T;
