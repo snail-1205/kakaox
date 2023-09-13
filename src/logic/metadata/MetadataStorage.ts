@@ -1,7 +1,7 @@
 import { KCommand, KGuard, KKatalk, KOn } from "../../decorators";
 import type { KakaoTalkEvent } from "@snail-1205/android-loco";
 import { ThrottledQueue } from "../queue";
-import { XNode } from "./XNode";
+import { XNode } from "./Node";
 
 export class MetadataStorage {
   private static _instance: MetadataStorage;

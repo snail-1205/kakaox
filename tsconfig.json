@@ -13,7 +13,7 @@
     "experimentalDecorators": true,
     "declaration": true,
     "importHelpers": true,
-    "forceConsistentCasingInFileNames": false,
+    "forceConsistentCasingInFileNames": true,
     "moduleResolution": "Node",
     "esModuleInterop": true,
     "skipLibCheck": true,

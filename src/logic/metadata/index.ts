@@ -1,2 +1,2 @@
 export * from "./MetadataStorage";
-export * from "./Xnode";
+export * from "./Node";
