@@ -41,7 +41,11 @@ export class TalkClientX {
         console.log(`${res.result.userId} >> connected kakaotalk with code#${res.status}`);
       }
       await this.build();
-      return;
+      return {
+        success: true,
+        status: res.status,
+        result: res.result,
+      };
     }
     throw new Error(`Connection failed with code#${res.status}`);
   }
