@@ -1,10 +1,40 @@
 import { TalkChatData, ChannelSession } from "@snail-1205/android-loco";
 import { GuardFunction } from "./types";
 
-export const ChannelGuard: (...channels: string[]) => GuardFunction =
-  (...channels) =>
+type ChannelGuardOption = {
+  channels: string[];
+  includes: boolean;
+};
+
+export const ChannelGuard: (option: ChannelGuardOption) => GuardFunction =
+  (option) =>
   async ([data, channel]: [TalkChatData, ChannelSession], next) => {
-    if (channels.some((v) => channel.channelId.toString() == v)) {
+    if (option.includes == option.channels.some((v) => channel.channelId.toString() == v)) {
+      await next();
+    }
+  };
+
+type UserGuardOption = {
+  userIds: string[];
+  includes: boolean;
+};
+
+export const UserGuard: (option: UserGuardOption) => GuardFunction =
+  (option) =>
+  async ([data, channel]: [TalkChatData, ChannelSession], next) => {
+    if (option.includes == option.userIds.some((v) => data.userId.toString() == v)) {
+      await next();
+    }
+  };
+
+type ChatTypeGuardOption = {
+  type: number;
+};
+
+export const ChatTypeGuard: (option: ChatTypeGuardOption) => GuardFunction =
+  (option) =>
+  async ([data, channel]: [TalkChatData, ChannelSession], next) => {
+    if (data.chat.type == option.type) {
       await next();
     }
   };

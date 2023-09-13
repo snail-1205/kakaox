@@ -1,5 +1,4 @@
 import { Chat, KakaoTalkEvent, Long } from "@snail-1205/android-loco";
-import { KCommand, KGuard, KOn } from "../decorators";
 
 export type Next = (...params: unknown[]) => unknown;
 
