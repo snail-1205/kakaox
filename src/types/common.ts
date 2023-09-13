@@ -1,4 +1,4 @@
-import { Chat, KakaoTalkEvent } from "@snail-1205/android-loco";
+import { Chat, KakaoTalkEvent, Long } from "@snail-1205/android-loco";
 import { KCommand, KGuard, KOn } from "../decorators";
 
 export type Next = (...params: unknown[]) => unknown;
@@ -29,6 +29,7 @@ export type Interaction = {
   send: (chat: Chat | string) => any;
   sendMedia: (data: Buffer) => any;
   getReplyLog: () => any;
+  getReaders: (logId: Long) => any;
 };
 
 export type MaybeArray<T> = Array<T> | T;

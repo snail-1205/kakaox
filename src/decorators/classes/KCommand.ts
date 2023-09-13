@@ -43,6 +43,10 @@ export class KCommand extends Method {
       return res[0];
     };
 
+    const getReaders = async (logId: Long) => {
+      return channel.getReaders(logId);
+    };
+
     return {
       second: fromSecondString(data.text),
       text: data.text,
@@ -56,6 +60,7 @@ export class KCommand extends Method {
       send,
       sendMedia,
       getReplyLog,
+      getReaders,
     };
   }
 }
