@@ -68,7 +68,10 @@ export class TalkClientX {
         result: res.result,
       };
     }
-    throw new Error(`Connection failed with code#${res.status}`);
+    return {
+      success: false,
+      status: res.status,
+    };
   }
 
   async changeNickname(nickname: string) {
