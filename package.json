@@ -1,6 +1,6 @@
 {
   "name": "@snail-1205/kakaox",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "kakao bot framework with decorator",
   "main": "build/index.js",
   "types": "build/index.d.ts",
