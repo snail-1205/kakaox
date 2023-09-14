@@ -1,5 +1,6 @@
 import { TalkChatData, ChannelSession } from "@snail-1205/android-loco";
 import { GuardFunction } from "./types";
+import { MetadataStorage } from "./logic";
 
 type ChannelGuardOption = {
   channels: string[];
@@ -38,3 +39,12 @@ export const ChatTypeGuard: (option: ChatTypeGuardOption) => GuardFunction =
       await next();
     }
   };
+
+export const NotCommand: GuardFunction = async (
+  [data, channel]: [TalkChatData, ChannelSession],
+  next
+) => {
+  if (MetadataStorage.instance.prefixes.every((v) => !data.text.startsWith(v))) {
+    await next();
+  }
+};

@@ -1,24 +1,38 @@
-import { Decorator, KCommand, KGuard, KKatalk, KOn } from "../../decorators";
+import { Decorator, KCommand, KGuard, KKatalk, KOn, Root } from "../../decorators";
 import type { KakaoTalkEvent } from "@snail-1205/android-loco";
 import { ThrottledQueue } from "../queue";
 import { XNode } from "./Node";
-import { DefaultFunction } from "../../types";
+import { DefaultFunction, Interaction } from "../../types";
+import { XRoot } from "./Root";
+import _ from "lodash";
 
 export class MetadataStorage {
   private static _instance: MetadataStorage;
 
-  private _katalks: Array<KKatalk> = [];
+  private _roots: Map<string, XRoot> = new Map();
   private _nodes: Array<XNode> = [];
 
   events: [keyof KakaoTalkEvent, DefaultFunction[]][] = [];
-
   actionQueue = new ThrottledQueue(500);
 
-  addKatalk(instance: KKatalk) {
-    this._katalks.push(instance);
+  addRoot(instance: Root) {
+    const root = this._roots.get(instance.name);
+    if (root) {
+      root.setRoot(instance);
+    } else {
+      this._roots.set(instance.name, XRoot.create(instance.name).setRoot(instance));
+    }
   }
 
-  addDecorator(instance: Decorator) {
+  get prefixes() {
+    return _.uniq(
+      Array.from(this._roots.values())
+        .map((v) => Array.from(v.prefix))
+        .flat()
+    );
+  }
+
+  addNode(instance: Decorator) {
     const node = this._nodes.find((v) => v.name == instance.name && v.key == instance.key);
     if (node) {
       node.setDecorator(instance);
@@ -37,10 +51,6 @@ export class MetadataStorage {
     this._instance = value;
   }
 
-  get katalks() {
-    return this._katalks;
-  }
-
   async build() {
     this.buildOns();
     this.buildCommands();
@@ -49,6 +59,13 @@ export class MetadataStorage {
   buildCommands() {
     for (const node of this._nodes.filter((v) => v.command)) {
       const target = this.events.find((v) => v[0] == "message");
+      const root = this._roots.get(node.name);
+
+      if (root) {
+        for (const prefix of root.prefix) {
+          node.command!.addPrefix(prefix);
+        }
+      }
 
       if (target) {
         target[1].push(node.getGuardFunction(node.command!.execute));

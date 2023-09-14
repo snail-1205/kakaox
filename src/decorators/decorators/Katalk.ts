@@ -1,11 +1,16 @@
 import { MetadataStorage } from "../../logic";
 import { KKatalk } from "../classes";
 import { ClassDecoratorEx } from "../../types/decorators";
+import { KatalkOption } from "../../types";
 
-export function Katalk(): ClassDecoratorEx {
+export function Katalk(option: Partial<Omit<KatalkOption, "name">> = {}): ClassDecoratorEx {
   return function (target: Record<string, any>) {
     const clazz = target as unknown as new () => unknown;
-    const instance = KKatalk.create(clazz.name);
-    MetadataStorage.instance.addKatalk(instance);
+    const instance = KKatalk.create({
+      name: clazz.name,
+      description: option.description,
+      prefixes: option.prefixes || [],
+    });
+    MetadataStorage.instance.addRoot(instance);
   };
 }

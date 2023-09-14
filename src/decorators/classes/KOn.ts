@@ -1,5 +1,6 @@
 import { KakaoTalkEvent } from "@snail-1205/android-loco";
 import { Decorator, Method } from "./Method.js";
+import { DefaultFunction } from "../../types/common.js";
 
 type CreateStructure = {
   event: keyof KakaoTalkEvent;
@@ -18,13 +19,23 @@ export class KOn extends Method implements Decorator {
     this._event = value;
   }
 
-  protected constructor(data: CreateStructure, public name: string, public key: string) {
-    super();
+  protected constructor(
+    data: CreateStructure,
+    public name: string,
+    public key: string,
+    public descriptor: DefaultFunction
+  ) {
+    super(descriptor);
     this._event = data.event;
   }
 
-  static create(data: CreateStructure, name: string, key: string): KOn {
-    return new KOn(data, name, key);
+  static create(
+    data: CreateStructure,
+    name: string,
+    key: string,
+    descriptor: DefaultFunction
+  ): KOn {
+    return new KOn(data, name, key, descriptor);
   }
 
   parseParams(...params: unknown[]) {

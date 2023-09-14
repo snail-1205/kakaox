@@ -1,10 +1,12 @@
-import { ChannelSession, Chat, TalkChatData } from "@snail-1205/android-loco";
-import { MetadataStorage, fromSecondString } from "../../logic";
-import { Awaitable, Interaction } from "../../types";
+import { Awaitable, DefaultFunction } from "../../types";
 import { KKatalk } from "./KKatalk";
 
 export interface Decorator {
   key: string;
+  name: string;
+}
+
+export interface Root {
   name: string;
 }
 
@@ -13,7 +15,9 @@ export interface Decorator {
  */
 export abstract class Method {
   protected _katalk!: KKatalk;
-  executors: ((...params: any) => Awaitable<boolean>)[] = [];
+  predicator: (...params: any) => Awaitable<boolean> = () => true;
+
+  constructor(public mainFn: DefaultFunction) {}
 
   get katalk(): KKatalk {
     return this._katalk;
@@ -30,9 +34,8 @@ export abstract class Method {
 
   getFunction() {
     return async (...params: unknown[]) => {
-      for (const exec of this.executors) {
-        if (!(await exec(await this.parseParams(...params)))) break;
-      }
+      if (!(await this.predicator(await this.parseParams(...params)))) return;
+      await this.mainFn(await this.parseParams(...params));
     };
   }
 

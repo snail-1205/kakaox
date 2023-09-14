@@ -42,16 +42,8 @@ export class TalkClientX {
     throw new Error("load service before login");
   }
 
-  static get katalks(): readonly KKatalk[] {
-    return MetadataStorage.instance.katalks;
-  }
-
   get instance(): MetadataStorage {
     return MetadataStorage.instance;
-  }
-
-  get katalks() {
-    return TalkClientX.katalks;
   }
 
   async login(loginForm: Oauth2LoginForm) {

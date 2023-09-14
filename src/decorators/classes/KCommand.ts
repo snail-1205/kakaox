@@ -1,26 +1,42 @@
 import { ChannelSession, Chat, KakaoTalkEvent, Long, TalkChatData } from "@snail-1205/android-loco";
 import { Decorator, Method } from "./Method.js";
-import { CommandOptions, Interaction } from "../../types/common.js";
+import { CommandOptions, DefaultFunction, Interaction } from "../../types/common.js";
 import { MetadataStorage, fromSecondString } from "../../logic/index.js";
 
 /**
  * @category Decorator
  */
 export class KCommand extends Method implements Decorator {
-  protected constructor(data: CommandOptions, public name: string, public key: string) {
-    super();
+  public prefixes: string[] = [];
+
+  protected constructor(
+    data: CommandOptions,
+    public name: string,
+    public key: string,
+    descriptor: DefaultFunction
+  ) {
+    super(descriptor);
   }
 
-  static create(data: CommandOptions, name: string, key: string): KCommand {
-    return new KCommand(data, name, key);
+  static create(
+    data: CommandOptions,
+    name: string,
+    key: string,
+    descriptor: DefaultFunction
+  ): KCommand {
+    return new KCommand(data, name, key, descriptor);
+  }
+
+  addPrefix(prefix: string) {
+    this.prefixes.push(prefix);
   }
 
   async parseParams(data: TalkChatData, channel: ChannelSession): Promise<Interaction> {
     const user = (await channel.getAllUserInfo()).find((v) => v.userId.eq(data.userId));
 
     const send = async (chat: Chat | string) => {
-      MetadataStorage.instance.actionQueue.add(() => {
-        channel.sendChat(chat);
+      MetadataStorage.instance.actionQueue.add(async () => {
+        await channel.sendChat(chat);
       });
     };
 

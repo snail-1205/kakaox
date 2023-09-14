@@ -2,7 +2,12 @@ import { Chat, KakaoTalkEvent, Long } from "@snail-1205/android-loco";
 
 export type Next = (...params: unknown[]) => unknown;
 
-export type GuardFunction<Type = any> = (params: Type, next: Next) => void;
+export type GuardFunction<Type = any> = (
+  params: Type,
+  next: Next,
+  name: string,
+  key: string
+) => void;
 
 export type DefaultFunction = (...params: any[]) => any;
 
@@ -11,6 +16,12 @@ export type EventOptions = {
 };
 
 type CommandType = "start" | "hear" | "include" | "always";
+
+export type KatalkOption = {
+  name: string;
+  description?: string;
+  prefixes: MaybeArray<string>;
+};
 
 export type CommandOptions = {
   type: CommandType;

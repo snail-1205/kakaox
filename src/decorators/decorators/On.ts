@@ -10,10 +10,10 @@ export function On(options: EventOptions): MethodDecoratorEx {
         event: options.event,
       },
       target.constructor.name,
-      key
+      key,
+      descriptor?.value
     );
-    on.executors.push(descriptor?.value);
 
-    MetadataStorage.instance.addDecorator(on);
+    MetadataStorage.instance.addNode(on);
   };
 }

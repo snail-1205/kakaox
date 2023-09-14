@@ -5,45 +5,44 @@ import { MethodDecoratorEx } from "../../types/decorators";
 
 export function Command(options: CommandOptions): MethodDecoratorEx {
   return function (target: Record<string, any>, key: string, descriptor?: PropertyDescriptor) {
-    const command = KCommand.create(options, target.constructor.name, key);
-    switch (options.type) {
-      case "always":
-        command.executors.push((interaction: Interaction) => {
-          return true;
-        });
+    const command = KCommand.create(options, target.constructor.name, key, descriptor?.value);
+    command.predicator = (interaction: Interaction) => {
+      const { keyword, type } = options;
+      if (!keyword) return true;
 
-        break;
-      case "hear":
-        command.executors.push((interaction: Interaction) => {
-          if (!options.keyword) return true;
-          return Array.isArray(options.keyword)
-            ? options.keyword.some((v) => v == interaction.text)
-            : options.keyword == interaction.text;
-        });
+      const keywordArray = Array.isArray(keyword) ? keyword : [keyword];
+      const prefixArray = command.prefixes.length == 0 ? [""] : command.prefixes;
 
-        break;
-      case "start":
-        command.executors.push((interaction: Interaction) => {
-          if (!options.keyword) return true;
-          return Array.isArray(options.keyword)
-            ? options.keyword.some((v) => interaction.text.startsWith(v))
-            : interaction.text.startsWith(options.keyword);
-        });
-        break;
-      case "include":
-        command.executors.push((interaction: Interaction) => {
-          if (!options.keyword) return true;
-          return Array.isArray(options.keyword)
-            ? options.keyword.some((v) => interaction.text.includes(v))
-            : interaction.text.includes(options.keyword);
-        });
-        break;
+      switch (type) {
+        case "hear":
+          if (
+            prefixArray
+              .map((v) => keywordArray.map((k) => `${v}${k}`))
+              .flat()
+              .some((v) => v == interaction.text)
+          )
+            return true;
+        case "start":
+          if (
+            prefixArray
+              .map((v) => keywordArray.map((k) => `${v}${k}`))
+              .flat()
+              .some((v) => interaction.text.startsWith(v))
+          )
+            return true;
+        case "include":
+          if (
+            prefixArray
+              .map((v) => keywordArray.map((k) => `${v}${k}`))
+              .flat()
+              .some((v) => interaction.text.includes(v))
+          )
+            return true;
+      }
 
-      default:
-        break;
-    }
-    command.executors.push(descriptor?.value);
+      return false;
+    };
 
-    MetadataStorage.instance.addDecorator(command);
+    MetadataStorage.instance.addNode(command);
   };
 }

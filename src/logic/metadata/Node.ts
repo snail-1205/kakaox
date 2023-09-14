@@ -25,7 +25,7 @@ export class XNode {
       const guardToExecute = [...this.guards][index];
 
       if (guardToExecute) {
-        guardToExecute.func(params, nextFn);
+        guardToExecute.func(params, nextFn, this.name, this.key);
       } else {
         mainFunc(...params);
       }
