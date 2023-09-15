@@ -32,7 +32,6 @@ export class KOn extends Method implements Decorator {
   }
 
   parseParams(...params: unknown[]) {
-    console.log(params);
     return params;
   }
 }
