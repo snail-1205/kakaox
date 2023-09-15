@@ -2,6 +2,7 @@ import {
   AllConfig,
   AttachmentApiService,
   AuthApiClient,
+  ChannelSession,
   DefaultConfiguration,
   Oauth2LoginForm,
   ServiceApiClient,
@@ -63,6 +64,10 @@ export class TalkClientX {
       success: false,
       status: res.status,
     };
+  }
+
+  get channelList() {
+    return this._client.channelList;
   }
 
   async changeNickname(nickname: string) {

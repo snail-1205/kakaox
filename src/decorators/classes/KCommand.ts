@@ -9,9 +9,6 @@ import { Decorator, Method } from "./Method.js";
 import { ClientProps, CommandOptions, DefaultFunction, Interaction } from "../../types/common.js";
 import { MetadataStorage, fromSecondString } from "../../logic/index.js";
 
-/**
- * @category Decorator
- */
 export class KCommand extends Method implements Decorator {
   public prefixes: string[] = [];
 
