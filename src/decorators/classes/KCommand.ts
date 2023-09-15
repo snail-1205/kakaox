@@ -37,7 +37,7 @@ export class KCommand extends Method implements Decorator {
   async parseParams(
     data: TalkChatData,
     channel: ChannelSession,
-    { attachment }: ClientProps
+    { attachment, service }: ClientProps
   ): Promise<Interaction> {
     const user = (await channel.getAllUserInfo()).find((v) => v.userId.eq(data.userId));
 
@@ -82,6 +82,14 @@ export class KCommand extends Method implements Decorator {
       return channel.getReaders(logId);
     };
 
+    const getUsers = async () => {
+      return channel.getAllUserInfo();
+    };
+
+    const react = async (type: number, logId = data.logId) => {
+      await service.react.reactMessage(channel.channelId.toString(), logId.toString(), type);
+    };
+
     return {
       second: fromSecondString(data.text),
       text: data.text,
@@ -97,6 +105,8 @@ export class KCommand extends Method implements Decorator {
       sendMedia,
       getReplyLog,
       getReaders,
+      getUsers,
+      react,
     };
   }
 }

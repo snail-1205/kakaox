@@ -1,4 +1,11 @@
-import { AttachmentApiService, Chat, KakaoTalkEvent, Long } from "@snail-1205/android-loco";
+import {
+  AttachmentApiService,
+  Chat,
+  DisplayUserInfo,
+  KakaoTalkEvent,
+  Long,
+  ServiceApiClient,
+} from "@snail-1205/android-loco";
 
 export type Next = (...params: unknown[]) => unknown;
 
@@ -43,11 +50,15 @@ export type Interaction = {
   sendLong: (title: string, data: string) => any;
   getReplyLog: () => any;
   getReaders: (logId: Long) => any;
+  getUsers: () => Promise<DisplayUserInfo[]>;
+  react: (type: number, logId?: Long) => any;
 };
 
 export type ClientProps = {
   attachment: AttachmentApiService;
   userId: Long;
+  sessionInfo: string;
+  service: ServiceApiClient;
 };
 
 export type MaybeArray<T> = Array<T> | T;

@@ -28,6 +28,7 @@ export class TalkClientX {
   private _attachment: AttachmentApiService | undefined;
   private _auth: AuthApiClient | undefined;
   private _service: ServiceApiClient | undefined;
+  private _loginForm: Oauth2LoginForm | undefined;
 
   private get attachment() {
     if (this._attachment) return this._attachment;
@@ -40,6 +41,15 @@ export class TalkClientX {
   private get service() {
     if (this._service) return this._service;
     throw new Error("load service before login");
+  }
+
+  private get loginForm() {
+    if (this._loginForm) return this._loginForm;
+    throw new Error("load loginForm before init");
+  }
+
+  get sessionInfo() {
+    return `${this.loginForm.accessToken}-${this.loginForm.androidId}`;
   }
 
   get instance(): MetadataStorage {
@@ -110,7 +120,11 @@ export class TalkClientX {
     for (const [event, fns] of this.instance.events) {
       this._client.on(event, (...params: any[]) => {
         fns.forEach((fn) => {
-          fn(...params, { attachment: this._attachment });
+          fn(...params, {
+            attachment: this._attachment,
+            sessionInfo: this.sessionInfo,
+            service: this.service,
+          });
         });
       });
     }
