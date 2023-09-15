@@ -57,6 +57,7 @@ export class TalkClientX {
   }
 
   async login(loginForm: Oauth2LoginForm) {
+    this._loginForm = loginForm;
     this.buildApi(loginForm);
     const res = await this._client.login(loginForm);
     if (res.success) {

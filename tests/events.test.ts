@@ -1,5 +1,5 @@
 import { timer } from "@snail-1205/android-loco/dist/util";
-import { ChannelGuard, ChannelSession, Guard, Long, NotCommand, TalkChatData } from "../src";
+import { ChannelGuard, ChannelSession, Guard, Long, NotCommand, On, TalkChatData } from "../src";
 import { TalkClientX } from "../src/Client";
 import { Command, Katalk } from "../src";
 import { GuardFunction, Interaction } from "../src/types";
@@ -33,6 +33,14 @@ class ReplyCommand {
   })
   async reply(interaction: Interaction) {
     interaction.send("shao");
+  }
+}
+
+@Katalk()
+class OnCommand {
+  @On({ event: "message" })
+  on() {
+    console.log(arguments);
   }
 }
 

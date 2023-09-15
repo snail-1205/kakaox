@@ -10,14 +10,7 @@ type CreateStructure = {
  * @category Decorator
  */
 export class KOn extends Method implements Decorator {
-  protected _event: keyof KakaoTalkEvent;
-
-  get event(): keyof KakaoTalkEvent {
-    return this._event;
-  }
-  set event(value: keyof KakaoTalkEvent) {
-    this._event = value;
-  }
+  public event: keyof KakaoTalkEvent;
 
   protected constructor(
     data: CreateStructure,
@@ -26,7 +19,7 @@ export class KOn extends Method implements Decorator {
     public descriptor: DefaultFunction
   ) {
     super(descriptor);
-    this._event = data.event;
+    this.event = data.event;
   }
 
   static create(
@@ -39,6 +32,7 @@ export class KOn extends Method implements Decorator {
   }
 
   parseParams(...params: unknown[]) {
+    console.log(params);
     return params;
   }
 }

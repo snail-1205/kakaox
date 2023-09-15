@@ -77,8 +77,7 @@ export class MetadataStorage {
 
   buildOns() {
     for (const node of this._nodes.filter((v) => v.on)) {
-      const target = this.events.find((v) => v[0] == "message");
-
+      const target = this.events.find((v) => v[0] == node.on!.event);
       if (target) {
         target[1].push(node.getGuardFunction(node.on!.execute));
       } else {
