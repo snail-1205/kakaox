@@ -8,7 +8,6 @@ import {
   TalkClient,
 } from "@snail-1205/android-loco";
 import { MetadataStorage } from "./logic";
-import { KKatalk } from "./decorators";
 import _ from "lodash";
 import axios from "axios";
 
@@ -106,7 +105,7 @@ export class TalkClientX {
     for (const [event, fns] of this.instance.events) {
       this._client.on(event, (...params: any[]) => {
         fns.forEach((fn) => {
-          fn(...params);
+          fn(...params, { attachment: this._attachment });
         });
       });
     }

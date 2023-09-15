@@ -1,6 +1,12 @@
-import { ChannelSession, Chat, KakaoTalkEvent, Long, TalkChatData } from "@snail-1205/android-loco";
+import {
+  AttachmentApiService,
+  ChannelSession,
+  Chat,
+  Long,
+  TalkChatData,
+} from "@snail-1205/android-loco";
 import { Decorator, Method } from "./Method.js";
-import { CommandOptions, DefaultFunction, Interaction } from "../../types/common.js";
+import { ClientProps, CommandOptions, DefaultFunction, Interaction } from "../../types/common.js";
 import { MetadataStorage, fromSecondString } from "../../logic/index.js";
 
 /**
@@ -31,12 +37,28 @@ export class KCommand extends Method implements Decorator {
     this.prefixes.push(prefix);
   }
 
-  async parseParams(data: TalkChatData, channel: ChannelSession): Promise<Interaction> {
+  async parseParams(
+    data: TalkChatData,
+    channel: ChannelSession,
+    { attachment }: ClientProps
+  ): Promise<Interaction> {
     const user = (await channel.getAllUserInfo()).find((v) => v.userId.eq(data.userId));
 
     const send = async (chat: Chat | string) => {
       MetadataStorage.instance.actionQueue.add(async () => {
         await channel.sendChat(chat);
+      });
+    };
+
+    const sendLong = async (title: string, data: string) => {
+      MetadataStorage.instance.actionQueue.add(async () => {
+        const res = await attachment.uploadMedia("image/jpeg", "long", Buffer.from(data));
+        if (res.success) {
+          await channel.sendChat({
+            text: title,
+            attachment: { path: res.result.path, sd: true },
+          } as any);
+        }
       });
     };
 
@@ -74,6 +96,7 @@ export class KCommand extends Method implements Decorator {
       channelId: channel.channelId.toString(),
       attachment: data.attachment(),
       send,
+      sendLong,
       sendMedia,
       getReplyLog,
       getReaders,

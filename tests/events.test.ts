@@ -13,7 +13,7 @@ class DefaultCommand {
     type: "start",
   })
   async onMessage(interaction: Interaction) {
-    interaction.send("nihao");
+    interaction.sendLong("nihao", "bjoi");
   }
 
   @Command({
