@@ -122,14 +122,40 @@ export class TalkClientX {
 
   private async buildSchedule() {
     for (const { structure, channelIds, descriptor } of this.instance.schedule) {
-      const job = schedule(
-        structure.schedule,
-        async () => {
-          descriptor(await constructScheduleParams(this._client, channelIds));
-        },
-        { timezone: "Asia/Seoul" }
-      );
-      job.start();
+      switch (structure.type) {
+        case "callback":
+          const callback = structure.callback;
+          if (!callback) return;
+          while (1) {
+            descriptor(
+              await constructScheduleParams(this._client, channelIds, {
+                api: this.apiClient,
+                session: this._client.session,
+              })
+            );
+            await new Promise((res) => setTimeout(res, callback()));
+          }
+          break;
+        case "schedule":
+          if (!structure.schedule) return;
+          const job = schedule(
+            structure.schedule,
+            async () => {
+              descriptor(
+                await constructScheduleParams(this._client, channelIds, {
+                  api: this.apiClient,
+                  session: this._client.session,
+                })
+              );
+            },
+            { timezone: "Asia/Seoul" }
+          );
+          job.start();
+          break;
+
+        default:
+          break;
+      }
     }
   }
 }

@@ -99,8 +99,6 @@ export class MetadataStorage {
     for (const node of this._nodes.filter((v) => v.schedule.length > 0)) {
       const root = this._roots.get(node.name);
 
-      console.log(root);
-
       if (root) {
         for (const schedule of node.schedule) {
           schedule.channelIds.push(...root.channelIds);

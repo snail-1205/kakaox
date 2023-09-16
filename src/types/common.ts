@@ -41,12 +41,15 @@ export type CommandOptions = {
   keyword?: MaybeArray<string> | RegExp;
 };
 
-export type ScheduleOptions = {
-  schedule: string;
-};
-
 export type ScheduleProps = {
   send: (chat: Chat | string) => any;
+  sendMedia: (type: number, form: MediaForm) => any;
+  sendPhoto: (buffer: Buffer) => any;
+  sendVideo: (buffer: Buffer) => any;
+  sendMultiPhoto: (buffers: Buffer[]) => any;
+  sendLong: (title: string, data: string) => any;
+  channelIds: string[];
+  channelNames: string[];
 };
 
 export type Interaction = {
@@ -58,6 +61,7 @@ export type Interaction = {
   logId: string;
   sendAt: Date;
   channelId: string;
+  channelName: string;
   attachment: Record<string, any>;
   match: RegExpExecArray | null;
   session: TalkSession;
@@ -79,8 +83,10 @@ export type ClientProps = {
   session: TalkSession;
 };
 
-export type ScheduleStructure = {
-  schedule: string;
+export type ScheduleOption = {
+  type: "schedule" | "callback";
+  schedule?: string;
+  callback?: () => number;
 };
 
 export type MaybeArray<T> = Array<T> | T;

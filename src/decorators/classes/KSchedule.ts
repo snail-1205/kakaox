@@ -1,4 +1,4 @@
-import { Decorator, DefaultFunction, ScheduleStructure } from "../../types/common.js";
+import { Decorator, DefaultFunction, ScheduleOption } from "../../types/common.js";
 
 /**
  * @category Decorator
@@ -7,14 +7,14 @@ export class KSchedule implements Decorator {
   channelIds: string[] = [];
 
   protected constructor(
-    public structure: ScheduleStructure,
+    public structure: ScheduleOption,
     public name: string,
     public key: string,
     public descriptor: DefaultFunction
   ) {}
 
   static create(
-    data: ScheduleStructure,
+    data: ScheduleOption,
     name: string,
     key: string,
     descriptor: DefaultFunction

@@ -148,6 +148,7 @@ export class KCommand extends Method implements Decorator {
       logId: data.logId.toString(),
       sendAt: data.sendAt,
       channelId: channel.channelId.toString(),
+      channelName: channel.getDisplayName(),
       attachment: data.attachment(),
       session,
       send,

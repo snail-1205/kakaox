@@ -1,7 +1,7 @@
 import { timer } from "@snail-1205/android-loco/dist/util";
-import { Long, TalkClientX } from "../src";
+import { Long, Schedule, TalkClientX } from "../src";
 import { Command, Katalk } from "../src";
-import { Interaction } from "../src/types";
+import { Interaction, ScheduleProps } from "../src/types";
 import { readFileSync } from "fs";
 
 const client = new TalkClientX({ silent: false });
@@ -24,15 +24,16 @@ class DefaultCommand {
   }
 }
 
-// @Katalk({ channelIds: ["327706252444765"] })
-// class OnCommand {
-//   @Schedule({
-//     schedule: "*/5 * * * * *",
-//   })
-//   schedule({ send }: ScheduleProps) {
-//     send("ㅗㅗㅗㅗㅗㅗㅗㅗㅗㅗㅗ");
-//   }
-// }
+@Katalk({ channelIds: ["327706252444765"] })
+class OnCommand {
+  @Schedule({
+    type: "callback",
+    callback: () => Math.random() * 1000 * 10,
+  })
+  schedule({ send }: ScheduleProps) {
+    send("ㅗㅗㅗㅗㅗㅗㅗㅗㅗㅗㅗ");
+  }
+}
 
 describe("Create On event", () => {
   it("check on event in metadatastorage", async () => {
