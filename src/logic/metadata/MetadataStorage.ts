@@ -14,6 +14,7 @@ export class MetadataStorage {
 
   events: [keyof KakaoTalkEvent, DefaultFunction[]][] = [];
   actionQueue = new ThrottledQueue(500);
+  locks = new Map<string, boolean>();
 
   addRoot(instance: Root) {
     const root = this._roots.get(instance.name);

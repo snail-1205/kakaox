@@ -1,4 +1,4 @@
-import { TalkChatData, ChannelSession } from "@snail-1205/android-loco";
+import { TalkChatData, ChannelSession, KakaoTalkEvent } from "@snail-1205/android-loco";
 import { GuardFunction } from "./types";
 import { MetadataStorage } from "./logic";
 
@@ -49,9 +49,18 @@ export const NotCommand: GuardFunction = async (
   }
 };
 
-export const Lock: GuardFunction = async (
-  [data, channel]: [TalkChatData, ChannelSession],
-  next
-) => {
-  await next();
-};
+export const LockGuard: (callback?: KakaoTalkEvent["message"]) => GuardFunction =
+  (callback = () => {}) =>
+  async ([data, channel]: [TalkChatData, ChannelSession], next, name, key) => {
+    const id = `${name}-${key}`;
+    if (MetadataStorage.instance.locks.has(id)) {
+      const lock = MetadataStorage.instance.locks.get(id);
+      if (lock) {
+        callback(data, channel);
+        return;
+      }
+    }
+    MetadataStorage.instance.locks.set(id, true);
+    await next();
+    MetadataStorage.instance.locks.set(id, false);
+  };

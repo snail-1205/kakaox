@@ -1,5 +1,5 @@
 import { timer } from "@snail-1205/android-loco/dist/util";
-import { Guard, Long, NotCommand, On, Schedule, TalkClientX } from "../src";
+import { Guard, LockGuard, Long, NotCommand, On, Schedule, TalkClientX } from "../src";
 import { Command, Katalk } from "../src";
 import { Interaction, ScheduleProps } from "../src/types";
 
@@ -25,24 +25,25 @@ class DefaultCommand {
 
 @Katalk()
 class ReplyCommand {
-  @Guard(NotCommand)
+  @Guard(LockGuard())
   @Command({
-    type: "always",
+    keyword: "bojji",
   })
   async reply(interaction: Interaction) {
     interaction.send("shao");
+    await timer(10000);
   }
 }
 
-@Katalk({ channelIds: ["327706252444765"] })
-class OnCommand {
-  @Schedule({
-    schedule: "*/5 * * * * *",
-  })
-  schedule({ send }: ScheduleProps) {
-    send("ㅗㅗㅗㅗㅗㅗㅗㅗㅗㅗㅗ");
-  }
-}
+// @Katalk({ channelIds: ["327706252444765"] })
+// class OnCommand {
+//   @Schedule({
+//     schedule: "*/5 * * * * *",
+//   })
+//   schedule({ send }: ScheduleProps) {
+//     send("ㅗㅗㅗㅗㅗㅗㅗㅗㅗㅗㅗ");
+//   }
+// }
 
 describe("Create On event", () => {
   it("check on event in metadatastorage", async () => {
