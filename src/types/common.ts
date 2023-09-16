@@ -48,8 +48,8 @@ export type ScheduleProps = {
   sendVideo: (buffer: Buffer) => any;
   sendMultiPhoto: (buffers: Buffer[]) => any;
   sendLong: (title: string, data: string) => any;
-  channelIds: string[];
-  channelNames: string[];
+  channelId: string;
+  channelName: string;
 };
 
 export type Interaction = {

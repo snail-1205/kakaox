@@ -30,8 +30,8 @@ class OnCommand {
     type: "callback",
     callback: () => Math.random() * 1000 * 10,
   })
-  schedule({ send }: ScheduleProps) {
-    send("ㅗㅗㅗㅗㅗㅗㅗㅗㅗㅗㅗ");
+  schedule({ send, channelName }: ScheduleProps) {
+    send(channelName);
   }
 }
 
