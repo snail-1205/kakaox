@@ -2,7 +2,7 @@ import { Chat, DisplayUserInfo, KakaoTalkEvent, Long } from "@snail-1205/android
 import { ApiClientX } from "../client/apiClient";
 import { TalkSession } from "@snail-1205/android-loco/dist/talk/session/talk-session";
 
-export type Next = (...params: unknown[]) => Awaitable<boolean>;
+export type Next = (...params: unknown[]) => void;
 
 export type GuardFunction<Type = any> = (
   params: Type,
