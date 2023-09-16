@@ -28,7 +28,7 @@ class DefaultCommand {
 class OnCommand {
   @Schedule({
     type: "random",
-    seed: 10,
+    callback: () => 10,
   })
   schedule({ send, channelName }: ScheduleProps) {
     send(channelName);

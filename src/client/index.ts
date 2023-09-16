@@ -142,29 +142,34 @@ export class TalkClientX {
 
       switch (structure.type) {
         case "callback":
-          const callback = structure.callback;
-          if (!callback) return;
-          while (1) {
-            await new Promise((res) => setTimeout(res, callback()));
-            await loopChannels();
+          {
+            const callback = structure.callback;
+            if (!callback) return;
+            while (1) {
+              await new Promise((res) => setTimeout(res, callback()));
+              await loopChannels();
+            }
           }
           break;
         case "schedule":
-          if (!structure.schedule) return;
-          const job = schedule(structure.schedule, loopChannels, { timezone: "Asia/Seoul" });
-          job.start();
+          {
+            if (!structure.schedule) return;
+            const job = schedule(structure.schedule, loopChannels, { timezone: "Asia/Seoul" });
+            job.start();
+          }
           break;
-        case "random":
-          const seed = structure.seed;
-          if (!seed) return;
+        case "random": {
+          const callback = structure.callback;
+          if (!callback) return;
           for (const channel of Array.from(this._client.channelList.normal.all()).filter((v) =>
             channelIds.includes(v.channelId.toString())
           )) {
             while (true) {
-              await new Promise((res) => setTimeout(res, Math.random() * 1000 * seed));
+              await new Promise((res) => setTimeout(res, callback()));
               load(channel);
             }
           }
+        }
 
         default:
           break;

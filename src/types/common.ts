@@ -85,7 +85,6 @@ export type ClientProps = {
 
 export type ScheduleOption = {
   type: "schedule" | "callback" | "random";
-  seed?: number;
   schedule?: string;
   callback?: () => number;
 };
