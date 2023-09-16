@@ -76,6 +76,7 @@ export type Interaction = {
   getUsers: () => Promise<DisplayUserInfo[]>;
   react: (type: number, logId?: Long) => any;
   share: (linkId: string) => any;
+  express: (data: any) => any;
 };
 
 export type ClientProps = {

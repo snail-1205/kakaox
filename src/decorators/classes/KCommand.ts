@@ -80,6 +80,10 @@ export class KCommand extends Method implements Decorator {
       });
     };
 
+    const express = async (data: any) => {
+      await channel.searchExpress(data);
+    };
+
     const sendVideo = async (buffer: Buffer) => {
       MetadataStorage.instance.actionQueue.add(() => {
         channel.sendMedia(3, {
@@ -161,6 +165,7 @@ export class KCommand extends Method implements Decorator {
       getUsers,
       react,
       share,
+      express,
     };
   }
 }
