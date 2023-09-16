@@ -1,22 +1,25 @@
 import {
   AllConfig,
-  AttachmentApiService,
-  AuthApiClient,
-  ChannelSession,
   DefaultConfiguration,
   Oauth2LoginForm,
-  ServiceApiClient,
+  ProcessResponse,
   TalkClient,
 } from "@snail-1205/android-loco";
-import { MetadataStorage } from "./logic";
+import { MetadataStorage } from "../logic";
 import _ from "lodash";
 import axios from "axios";
+import { UpdateStatusMessageResponse } from "@snail-1205/android-loco/dist/account/profile";
+import { ApiClientX } from "./apiClient";
+import { schedule } from "node-cron";
+import { constructScheduleParams } from "./struct";
 
 type TalkClientXConfig = {
   silent?: boolean;
   clientConfig?: Partial<AllConfig>;
 };
 
+export * from "./apiClient";
+export * from "./struct";
 export class TalkClientX {
   constructor(config: TalkClientXConfig) {
     this._client = TalkClient.create({ ...DefaultConfiguration, ...config });
@@ -25,22 +28,12 @@ export class TalkClientX {
 
   private _client: TalkClient;
   private _silent: boolean;
-  private _attachment: AttachmentApiService | undefined;
-  private _auth: AuthApiClient | undefined;
-  private _service: ServiceApiClient | undefined;
   private _loginForm: Oauth2LoginForm | undefined;
 
-  private get attachment() {
-    if (this._attachment) return this._attachment;
-    throw new Error("load attachment before login");
-  }
-  private get auth() {
-    if (this._auth) return this._auth;
-    throw new Error("load auth before login");
-  }
-  private get service() {
-    if (this._service) return this._service;
-    throw new Error("load service before login");
+  private _apiClient: ApiClientX | undefined;
+  private get apiClient() {
+    if (this._apiClient) return this._apiClient;
+    throw new Error("access apiClient before build it");
   }
 
   private get loginForm() {
@@ -49,16 +42,16 @@ export class TalkClientX {
   }
 
   get sessionInfo() {
-    return `${this.loginForm.accessToken}-${this.loginForm.androidId}`;
+    return `${this.loginForm.accessToken}-${this.loginForm.deviceId}`;
   }
 
-  get instance(): MetadataStorage {
+  private get instance(): MetadataStorage {
     return MetadataStorage.instance;
   }
 
   async login(loginForm: Oauth2LoginForm) {
     this._loginForm = loginForm;
-    this.buildApi(loginForm);
+    this._apiClient = ApiClientX.create(loginForm);
     const res = await this._client.login(loginForm);
     if (res.success) {
       if (!this._silent) {
@@ -81,25 +74,27 @@ export class TalkClientX {
     return this._client.channelList;
   }
 
-  async changeNickname(nickname: string) {
-    //Todo 잘못된 타입 교정
-    console.log(this.service.profile.updateNickname(nickname) as any);
-    return;
+  async changeNickname(nickname: string): ProcessResponse<UpdateStatusMessageResponse> {
+    const resp = await this.apiClient.service.profile.updateNickname(nickname);
+    if (resp.success) return resp;
+    throw new Error(`change nickname failed with status#${resp.status}`);
   }
   async changeProfilePicture(url: string) {
     const picRes = await axios.get(url, {
       responseType: "stream",
     });
 
-    const res = await this.attachment.uploadProfileImage(picRes.data);
-    console.log(res);
+    const res = await this.apiClient.attachment.uploadProfileImage(picRes.data);
     if (res.success) {
-      return (await this.service.profile.updateProfileImage(res.result.path)) as any;
+      const resp = await this.apiClient.service.profile.updateProfileImage(res.result.path);
+      if (resp.success) return resp.result;
+      throw new Error(`change profile picture failed with status${resp.status}`);
     }
+    throw new Error(`upload image failed failed with status${res.status}`);
   }
 
   async refreshToken() {
-    const response = await this.auth.account.refreshAccessToken();
+    const response = await this.apiClient.auth.account.refreshAccessToken();
     if (response.success) {
       return {
         success: response.success,
@@ -110,24 +105,31 @@ export class TalkClientX {
     throw new Error(`refresh kakao token failed with status#${response.status}`);
   }
 
-  buildApi(loginForm: Oauth2LoginForm) {
-    this._attachment = AttachmentApiService.create(loginForm);
-    this._auth = AuthApiClient.create(loginForm);
-    this._service = ServiceApiClient.create(loginForm);
-  }
-
-  async build() {
+  private async build() {
     await this.instance.build();
     for (const [event, fns] of this.instance.events) {
       this._client.on(event, (...params: any[]) => {
         fns.forEach((fn) => {
           fn(...params, {
-            attachment: this._attachment,
-            sessionInfo: this.sessionInfo,
-            service: this.service,
+            api: this.apiClient,
+            session: this._client.session,
           });
         });
       });
+    }
+    await this.buildSchedule();
+  }
+
+  private async buildSchedule() {
+    for (const { structure, channelIds, descriptor } of this.instance.schedule) {
+      const job = schedule(
+        structure.schedule,
+        async () => {
+          descriptor(await constructScheduleParams(this._client, channelIds));
+        },
+        { timezone: "Asia/Seoul" }
+      );
+      job.start();
     }
   }
 }

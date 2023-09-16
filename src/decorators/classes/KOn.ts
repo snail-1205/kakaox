@@ -1,6 +1,6 @@
 import { KakaoTalkEvent } from "@snail-1205/android-loco";
-import { Decorator, Method } from "./Method.js";
-import { DefaultFunction } from "../../types/common.js";
+import { Method } from "./Method.js";
+import { Decorator, DefaultFunction } from "../../types/common.js";
 
 type CreateStructure = {
   event: keyof KakaoTalkEvent;

@@ -10,6 +10,7 @@ export function Katalk(option: Partial<Omit<KatalkOption, "name">> = {}): ClassD
       name: clazz.name,
       description: option.description,
       prefixes: option.prefixes || [],
+      channelIds: option.channelIds || [],
     });
     MetadataStorage.instance.addRoot(instance);
   };

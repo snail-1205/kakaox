@@ -3,7 +3,7 @@ import { KCommand } from "../classes";
 import { CommandOptions, Interaction } from "../../types";
 import { MethodDecoratorEx } from "../../types/decorators";
 
-export function Command(options: CommandOptions): MethodDecoratorEx {
+export function Command(options: CommandOptions = { type: "hear" }): MethodDecoratorEx {
   return function (target: Record<string, any>, key: string, descriptor?: PropertyDescriptor) {
     const command = KCommand.create(options, target.constructor.name, key, descriptor?.value);
     command.predicator = (interaction: Interaction) => {
@@ -12,32 +12,15 @@ export function Command(options: CommandOptions): MethodDecoratorEx {
 
       const keywordArray = Array.isArray(keyword) ? keyword : [keyword];
       const prefixArray = command.prefixes.length == 0 ? [""] : command.prefixes;
+      const array = prefixArray.map((v) => keywordArray.map((k) => `${v}${k}`)).flat();
 
       switch (type) {
         case "hear":
-          if (
-            prefixArray
-              .map((v) => keywordArray.map((k) => `${v}${k}`))
-              .flat()
-              .some((v) => v == interaction.text)
-          )
-            return true;
+          if (array.some((v) => v == interaction.text)) return true;
         case "start":
-          if (
-            prefixArray
-              .map((v) => keywordArray.map((k) => `${v}${k}`))
-              .flat()
-              .some((v) => interaction.text.startsWith(v))
-          )
-            return true;
+          if (array.some((v) => interaction.text.startsWith(v))) return true;
         case "include":
-          if (
-            prefixArray
-              .map((v) => keywordArray.map((k) => `${v}${k}`))
-              .flat()
-              .some((v) => interaction.text.includes(v))
-          )
-            return true;
+          if (array.some((v) => interaction.text.includes(v))) return true;
       }
 
       return false;

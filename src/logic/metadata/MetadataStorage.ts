@@ -1,10 +1,10 @@
-import { Decorator, KCommand, KGuard, KKatalk, KOn, Root } from "../../decorators";
 import type { KakaoTalkEvent } from "@snail-1205/android-loco";
 import { ThrottledQueue } from "../queue";
 import { XNode } from "./Node";
-import { DefaultFunction, Interaction } from "../../types";
+import { Decorator, DefaultFunction, Interaction, Root } from "../../types";
 import { XRoot } from "./Root";
 import _ from "lodash";
+import { KSchedule } from "../../decorators";
 
 export class MetadataStorage {
   private static _instance: MetadataStorage;
@@ -32,6 +32,13 @@ export class MetadataStorage {
     );
   }
 
+  get schedule(): KSchedule[] {
+    return this._nodes
+      .filter((v) => v.schedule.length > 0)
+      .map((v) => v.schedule)
+      .flat();
+  }
+
   addNode(instance: Decorator) {
     const node = this._nodes.find((v) => v.name == instance.name && v.key == instance.key);
     if (node) {
@@ -54,9 +61,10 @@ export class MetadataStorage {
   async build() {
     this.buildOns();
     this.buildCommands();
+    this.buildSchedule();
   }
 
-  buildCommands() {
+  private buildCommands() {
     for (const node of this._nodes.filter((v) => v.command)) {
       const target = this.events.find((v) => v[0] == "message");
       const root = this._roots.get(node.name);
@@ -75,13 +83,27 @@ export class MetadataStorage {
     }
   }
 
-  buildOns() {
+  private buildOns() {
     for (const node of this._nodes.filter((v) => v.on)) {
       const target = this.events.find((v) => v[0] == node.on!.event);
       if (target) {
         target[1].push(node.getGuardFunction(node.on!.execute));
       } else {
         this.events.push([node.on!.event, [node.getGuardFunction(node.on!.execute)]]);
+      }
+    }
+  }
+
+  private buildSchedule() {
+    for (const node of this._nodes.filter((v) => v.schedule.length > 0)) {
+      const root = this._roots.get(node.name);
+
+      console.log(root);
+
+      if (root) {
+        for (const schedule of node.schedule) {
+          schedule.channelIds.push(...root.channelIds);
+        }
       }
     }
   }

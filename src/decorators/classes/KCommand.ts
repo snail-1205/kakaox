@@ -1,19 +1,19 @@
+import { ChannelSession, Chat, Long, TalkChatData } from "@snail-1205/android-loco";
+import { Method } from "./Method.js";
 import {
-  AttachmentApiService,
-  ChannelSession,
-  Chat,
-  Long,
-  TalkChatData,
-} from "@snail-1205/android-loco";
-import { Decorator, Method } from "./Method.js";
-import { ClientProps, CommandOptions, DefaultFunction, Interaction } from "../../types/common.js";
+  ClientProps,
+  CommandOptions,
+  Decorator,
+  DefaultFunction,
+  Interaction,
+} from "../../types/common.js";
 import { MetadataStorage, fromSecondString } from "../../logic/index.js";
 
 export class KCommand extends Method implements Decorator {
   public prefixes: string[] = [];
 
   protected constructor(
-    data: CommandOptions,
+    public option: CommandOptions,
     public name: string,
     public key: string,
     descriptor: DefaultFunction
@@ -22,12 +22,12 @@ export class KCommand extends Method implements Decorator {
   }
 
   static create(
-    data: CommandOptions,
+    option: CommandOptions,
     name: string,
     key: string,
     descriptor: DefaultFunction
   ): KCommand {
-    return new KCommand(data, name, key, descriptor);
+    return new KCommand(option, name, key, descriptor);
   }
 
   addPrefix(prefix: string) {
@@ -37,7 +37,7 @@ export class KCommand extends Method implements Decorator {
   async parseParams(
     data: TalkChatData,
     channel: ChannelSession,
-    { attachment, service }: ClientProps
+    { api, session }: ClientProps
   ): Promise<Interaction> {
     const user = (await channel.getAllUserInfo()).find((v) => v.userId.eq(data.userId));
 
@@ -49,7 +49,7 @@ export class KCommand extends Method implements Decorator {
 
     const sendLong = async (title: string, data: string) => {
       MetadataStorage.instance.actionQueue.add(async () => {
-        const res = await attachment.uploadMedia("image/jpeg", "long", Buffer.from(data));
+        const res = await api.attachment.uploadMedia("image/jpeg", "long", Buffer.from(data));
         if (res.success) {
           await channel.sendChat({
             text: title,
@@ -87,12 +87,20 @@ export class KCommand extends Method implements Decorator {
     };
 
     const react = async (type: number, logId = data.logId) => {
-      await service.react.reactMessage(channel.channelId.toString(), logId.toString(), type);
+      await api.service.react.reactMessage(channel.channelId.toString(), logId.toString(), type);
     };
+
+    const share = async (linkId: string) => {
+      return api.moim.share(linkId);
+    };
+
+    const match =
+      this.option.type == "match" ? (this.option.keyword as RegExp).exec(data.text) : null;
 
     return {
       second: fromSecondString(data.text),
       text: data.text,
+      match,
       type: data.chat.type,
       userId: data.userId.toString(),
       nickname: user?.nickName || "no name",
@@ -100,6 +108,7 @@ export class KCommand extends Method implements Decorator {
       sendAt: data.sendAt,
       channelId: channel.channelId.toString(),
       attachment: data.attachment(),
+      session,
       send,
       sendLong,
       sendMedia,
@@ -107,6 +116,7 @@ export class KCommand extends Method implements Decorator {
       getReaders,
       getUsers,
       react,
+      share,
     };
   }
 }

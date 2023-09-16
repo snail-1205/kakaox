@@ -3,3 +3,4 @@ export * from "./KOn";
 export * from "./Method";
 export * from "./KCommand";
 export * from "./KGuard";
+export * from "./KSchedule";

@@ -1,11 +1,6 @@
-import {
-  AttachmentApiService,
-  Chat,
-  DisplayUserInfo,
-  KakaoTalkEvent,
-  Long,
-  ServiceApiClient,
-} from "@snail-1205/android-loco";
+import { Chat, DisplayUserInfo, KakaoTalkEvent, Long } from "@snail-1205/android-loco";
+import { ApiClientX } from "../client/apiClient";
+import { TalkSession } from "@snail-1205/android-loco/dist/talk/session/talk-session";
 
 export type Next = (...params: unknown[]) => unknown;
 
@@ -22,17 +17,35 @@ export type EventOptions = {
   event: keyof KakaoTalkEvent;
 };
 
-type CommandType = "start" | "hear" | "include" | "always";
+type CommandType = "start" | "hear" | "include" | "always" | "match";
 
 export type KatalkOption = {
   name: string;
   description?: string;
+  channelIds: string[];
   prefixes: MaybeArray<string>;
 };
 
+export interface Decorator {
+  key: string;
+  name: string;
+}
+
+export interface Root {
+  name: string;
+}
+
 export type CommandOptions = {
-  type: CommandType;
-  keyword?: MaybeArray<string>;
+  type?: CommandType;
+  keyword?: MaybeArray<string> | RegExp;
+};
+
+export type ScheduleOptions = {
+  schedule: string;
+};
+
+export type ScheduleProps = {
+  send: (chat: Chat | string) => any;
 };
 
 export type Interaction = {
@@ -45,6 +58,8 @@ export type Interaction = {
   sendAt: Date;
   channelId: string;
   attachment: Record<string, any>;
+  match: RegExpExecArray | null;
+  session: TalkSession;
   send: (chat: Chat | string) => any;
   sendMedia: (data: Buffer) => any;
   sendLong: (title: string, data: string) => any;
@@ -52,13 +67,16 @@ export type Interaction = {
   getReaders: (logId: Long) => any;
   getUsers: () => Promise<DisplayUserInfo[]>;
   react: (type: number, logId?: Long) => any;
+  share: (linkId: string) => any;
 };
 
 export type ClientProps = {
-  attachment: AttachmentApiService;
-  userId: Long;
-  sessionInfo: string;
-  service: ServiceApiClient;
+  api: ApiClientX;
+  session: TalkSession;
+};
+
+export type ScheduleStructure = {
+  schedule: string;
 };
 
 export type MaybeArray<T> = Array<T> | T;

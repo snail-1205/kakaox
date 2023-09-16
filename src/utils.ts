@@ -48,3 +48,10 @@ export const NotCommand: GuardFunction = async (
     await next();
   }
 };
+
+export const Lock: GuardFunction = async (
+  [data, channel]: [TalkChatData, ChannelSession],
+  next
+) => {
+  await next();
+};

@@ -1,8 +1,7 @@
 import { timer } from "@snail-1205/android-loco/dist/util";
-import { ChannelGuard, ChannelSession, Guard, Long, NotCommand, On, TalkChatData } from "../src";
-import { TalkClientX } from "../src/Client";
+import { Guard, Long, NotCommand, On, Schedule, TalkClientX } from "../src";
 import { Command, Katalk } from "../src";
-import { GuardFunction, Interaction } from "../src/types";
+import { Interaction, ScheduleProps } from "../src/types";
 
 const client = new TalkClientX({ silent: false });
 
@@ -10,7 +9,6 @@ const client = new TalkClientX({ silent: false });
 class DefaultCommand {
   @Command({
     keyword: "shao",
-    type: "start",
   })
   async onMessage(interaction: Interaction) {
     interaction.sendLong("nihao", "bjoi");
@@ -36,11 +34,13 @@ class ReplyCommand {
   }
 }
 
-@Katalk()
+@Katalk({ channelIds: ["327706252444765"] })
 class OnCommand {
-  @On({ event: "message" })
-  on() {
-    console.log(arguments);
+  @Schedule({
+    schedule: "*/5 * * * * *",
+  })
+  schedule({ send }: ScheduleProps) {
+    send("ㅗㅗㅗㅗㅗㅗㅗㅗㅗㅗㅗ");
   }
 }
 
@@ -48,7 +48,7 @@ describe("Create On event", () => {
   it("check on event in metadatastorage", async () => {
     await client.login({
       userId: Long.ONE,
-      androidId: "dcbdc4013032c37a091512cb09bb3fe4ff56f7788227025d193d02c98ab6e764",
+      deviceId: "dcbdc4013032c37a091512cb09bb3fe4ff56f7788227025d193d02c98ab6e764",
       mccmnc: "40480",
       accessToken: "93cd6d79eae04dd2bfff8d447aec9fc700000016946824579590011O1pYqPZAnN",
       refreshToken: "97fb376f1a314b7282de238ef182a7fa00000016946824579590011QfINi-EHvEyuodHWU",

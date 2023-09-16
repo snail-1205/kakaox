@@ -1,30 +1,12 @@
 import { Awaitable, DefaultFunction } from "../../types";
-import { KKatalk } from "./KKatalk";
-
-export interface Decorator {
-  key: string;
-  name: string;
-}
-
-export interface Root {
-  name: string;
-}
 
 /**
  * @category Decorator
  */
 export abstract class Method {
-  protected _katalk!: KKatalk;
   predicator: (...params: any) => Awaitable<boolean> = () => true;
 
   constructor(public mainFn: DefaultFunction) {}
-
-  get katalk(): KKatalk {
-    return this._katalk;
-  }
-  set katalk(value: KKatalk) {
-    this._katalk = value;
-  }
 
   get execute() {
     return (...params: unknown[]): Awaitable<unknown> => {
