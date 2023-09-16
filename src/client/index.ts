@@ -4,6 +4,7 @@ import {
   Oauth2LoginForm,
   ProcessResponse,
   TalkClient,
+  TalkNormalChannel,
 } from "@snail-1205/android-loco";
 import { MetadataStorage } from "../logic";
 import _ from "lodash";
@@ -122,16 +123,20 @@ export class TalkClientX {
 
   private async buildSchedule() {
     for (const { structure, channelIds, descriptor } of this.instance.schedule) {
-      const load = async () => {
+      const load = async (channel: TalkNormalChannel) => {
+        descriptor(
+          await constructScheduleParams(this._client, channel, {
+            api: this.apiClient,
+            session: this._client.session,
+          })
+        );
+      };
+
+      const loopChannels = async () => {
         for (const channel of Array.from(this._client.channelList.normal.all()).filter((v) =>
           channelIds.includes(v.channelId.toString())
         )) {
-          descriptor(
-            await constructScheduleParams(this._client, channel, {
-              api: this.apiClient,
-              session: this._client.session,
-            })
-          );
+          load(channel);
         }
       };
 
@@ -141,14 +146,25 @@ export class TalkClientX {
           if (!callback) return;
           while (1) {
             await new Promise((res) => setTimeout(res, callback()));
-            await load();
+            await loopChannels();
           }
           break;
         case "schedule":
           if (!structure.schedule) return;
-          const job = schedule(structure.schedule, load, { timezone: "Asia/Seoul" });
+          const job = schedule(structure.schedule, loopChannels, { timezone: "Asia/Seoul" });
           job.start();
           break;
+        case "random":
+          const seed = structure.seed;
+          if (!seed) return;
+          for (const channel of Array.from(this._client.channelList.normal.all()).filter((v) =>
+            channelIds.includes(v.channelId.toString())
+          )) {
+            while (true) {
+              await new Promise((res) => setTimeout(res, Math.random() * 1000 * seed));
+              load(channel);
+            }
+          }
 
         default:
           break;

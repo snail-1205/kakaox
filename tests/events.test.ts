@@ -27,8 +27,8 @@ class DefaultCommand {
 @Katalk({ channelIds: ["327706252444765"] })
 class OnCommand {
   @Schedule({
-    type: "callback",
-    callback: () => Math.random() * 1000 * 10,
+    type: "random",
+    seed: 10,
   })
   schedule({ send, channelName }: ScheduleProps) {
     send(channelName);
