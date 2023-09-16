@@ -17,6 +17,7 @@
   "dependencies": {
     "@snail-1205/android-loco": "^1.2.2",
     "axios": "^1.5.0",
+    "image-size": "^1.0.2",
     "lodash": "^4.17.21",
     "node-cron": "^3.0.2"
   },

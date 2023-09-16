@@ -1,6 +1,7 @@
 import { Chat, DisplayUserInfo, KakaoTalkEvent, Long } from "@snail-1205/android-loco";
 import { ApiClientX } from "../client/apiClient";
 import { TalkSession } from "@snail-1205/android-loco/dist/talk/session/talk-session";
+import { MediaForm } from "@snail-1205/android-loco/dist/media";
 
 export type Next = (...params: unknown[]) => void;
 
@@ -61,7 +62,10 @@ export type Interaction = {
   match: RegExpExecArray | null;
   session: TalkSession;
   send: (chat: Chat | string) => any;
-  sendMedia: (data: Buffer) => any;
+  sendMedia: (type: number, form: MediaForm) => any;
+  sendPhoto: (buffer: Buffer) => any;
+  sendVideo: (buffer: Buffer) => any;
+  sendMultiPhoto: (buffers: Buffer[]) => any;
   sendLong: (title: string, data: string) => any;
   getReplyLog: () => any;
   getReaders: (logId: Long) => any;

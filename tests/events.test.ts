@@ -1,17 +1,18 @@
 import { timer } from "@snail-1205/android-loco/dist/util";
-import { Guard, LockGuard, Long, NotCommand, On, Schedule, TalkClientX } from "../src";
+import { Long, TalkClientX } from "../src";
 import { Command, Katalk } from "../src";
-import { Interaction, ScheduleProps } from "../src/types";
+import { Interaction } from "../src/types";
+import { readFileSync } from "fs";
 
 const client = new TalkClientX({ silent: false });
 
 @Katalk({ prefixes: ["-"] })
 class DefaultCommand {
   @Command({
-    keyword: "shao",
+    keyword: "photo",
   })
   async onMessage(interaction: Interaction) {
-    interaction.sendLong("nihao", "bjoi");
+    interaction.sendPhoto(readFileSync("./tests/dakio.jpg"));
   }
 
   @Command({
@@ -20,18 +21,6 @@ class DefaultCommand {
   })
   async asdfsd(interaction: Interaction) {
     interaction.send("nihao");
-  }
-}
-
-@Katalk()
-class ReplyCommand {
-  @Guard(LockGuard())
-  @Command({
-    keyword: "bojji",
-  })
-  async reply(interaction: Interaction) {
-    interaction.send("shao");
-    await timer(10000);
   }
 }
 
@@ -48,7 +37,7 @@ class ReplyCommand {
 describe("Create On event", () => {
   it("check on event in metadatastorage", async () => {
     await client.login({
-      userId: Long.ONE,
+      userId: Long.fromNumber(405775217),
       deviceId: "dcbdc4013032c37a091512cb09bb3fe4ff56f7788227025d193d02c98ab6e764",
       mccmnc: "40480",
       accessToken: "93cd6d79eae04dd2bfff8d447aec9fc700000016946824579590011O1pYqPZAnN",

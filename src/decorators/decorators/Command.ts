@@ -3,12 +3,12 @@ import { KCommand } from "../classes";
 import { CommandOptions, Interaction } from "../../types";
 import { MethodDecoratorEx } from "../../types/decorators";
 
-export function Command(options: CommandOptions = { type: "hear" }): MethodDecoratorEx {
+export function Command(options: CommandOptions): MethodDecoratorEx {
   return function (target: Record<string, any>, key: string, descriptor?: PropertyDescriptor) {
     const command = KCommand.create(options, target.constructor.name, key, descriptor?.value);
     command.predicator = (interaction: Interaction) => {
       const { keyword, type } = options;
-      if (!keyword) return true;
+      if (type == "always") return true;
 
       const keywordArray = Array.isArray(keyword) ? keyword : [keyword];
       const prefixArray = command.prefixes.length == 0 ? [""] : command.prefixes;
@@ -21,6 +21,8 @@ export function Command(options: CommandOptions = { type: "hear" }): MethodDecor
           if (array.some((v) => interaction.text.startsWith(v))) return true;
         case "include":
           if (array.some((v) => interaction.text.includes(v))) return true;
+        case undefined:
+          if (array.some((v) => v == interaction.text)) return true;
       }
 
       return false;

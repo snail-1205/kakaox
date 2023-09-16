@@ -8,6 +8,8 @@ import {
   Interaction,
 } from "../../types/common.js";
 import { MetadataStorage, fromSecondString } from "../../logic/index.js";
+import { MediaForm } from "@snail-1205/android-loco/dist/media/index.js";
+import sizeOf from "image-size";
 
 export class KCommand extends Method implements Decorator {
   public prefixes: string[] = [];
@@ -59,15 +61,54 @@ export class KCommand extends Method implements Decorator {
       });
     };
 
-    const sendMedia = async (data: Buffer) => {
+    const sendMedia = async (type: number, form: MediaForm) => {
+      MetadataStorage.instance.actionQueue.add(() => {
+        channel.sendMedia(type, form);
+      });
+    };
+
+    const sendPhoto = async (buffer: Buffer) => {
+      MetadataStorage.instance.actionQueue.add(async () => {
+        const { width, height, type } = sizeOf(buffer);
+
+        await channel.sendMedia(2, {
+          name: "picture",
+          extname: type?.toLowerCase() || "jpg",
+          file: buffer,
+          height: height || 500,
+          width: width || 500,
+        });
+      });
+    };
+
+    const sendVideo = async (buffer: Buffer) => {
       MetadataStorage.instance.actionQueue.add(() => {
         channel.sendMedia(3, {
-          name: "123",
-          file: data,
+          name: "video",
+          file: buffer,
           width: 500,
           height: 500,
           extname: "mp4",
         });
+      });
+    };
+
+    const sendMultiPhoto = async (buffers: Buffer[]) => {
+      MetadataStorage.instance.actionQueue.add(async () => {
+        await channel.sendMultiMedia(
+          27,
+          buffers.map((buffer) => {
+            const { width, height, type } = sizeOf(buffer);
+
+            return {
+              name: "picture",
+              file: buffer,
+              width: width || 500,
+              height: height || 500,
+              extname: type?.toLowerCase() || "png",
+            };
+          })
+        );
       });
     };
 
@@ -112,6 +153,9 @@ export class KCommand extends Method implements Decorator {
       send,
       sendLong,
       sendMedia,
+      sendVideo,
+      sendPhoto,
+      sendMultiPhoto,
       getReplyLog,
       getReaders,
       getUsers,
