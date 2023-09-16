@@ -1,4 +1,4 @@
-import { ChannelSession, Chat, Long, TalkChatData } from "@snail-1205/android-loco";
+import { ChannelSession, Chat, Long, MediaForm, TalkChatData } from "@snail-1205/android-loco";
 import { Method } from "./Method.js";
 import {
   ClientProps,
@@ -8,7 +8,6 @@ import {
   Interaction,
 } from "../../types/common.js";
 import { MetadataStorage, fromSecondString } from "../../logic/index.js";
-import { MediaForm } from "@snail-1205/android-loco/dist/media/index.js";
 import sizeOf from "image-size";
 
 export class KCommand extends Method implements Decorator {

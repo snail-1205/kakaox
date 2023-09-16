@@ -1,7 +1,6 @@
-import { Chat, TalkClient, TalkNormalChannel } from "@snail-1205/android-loco";
+import { Chat, MediaForm, TalkClient, TalkNormalChannel } from "@snail-1205/android-loco";
 import { ClientProps, ScheduleProps } from "../../types";
 import { MetadataStorage } from "../../logic";
-import { MediaForm } from "@snail-1205/android-loco/dist/media";
 import sizeOf from "image-size";
 
 export async function constructScheduleParams(
