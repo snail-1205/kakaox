@@ -1,4 +1,4 @@
-import { KCommand, KGuard, KOn, KSchedule } from "../../decorators";
+import { KCommand, KDescription, KGuard, KOn, KSchedule } from "../../decorators";
 import { Awaitable, Decorator, GuardFunction } from "../../types";
 
 export class XNode {
@@ -6,6 +6,7 @@ export class XNode {
   on?: KOn;
   schedule: KSchedule[] = [];
   guards: GuardFunction[] = [];
+  description?: string;
 
   private constructor(public name: string, public key: string) {}
 
@@ -18,6 +19,8 @@ export class XNode {
       this.guards.push(instance.func);
     } else if (instance instanceof KSchedule) {
       this.schedule.push(instance);
+    } else if (instance instanceof KDescription) {
+      this.description = instance.description;
     }
     return this;
   }

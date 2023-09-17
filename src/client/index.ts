@@ -75,6 +75,10 @@ export class TalkClientX {
     return this._client.channelList;
   }
 
+  addAdmin(userId: string) {
+    this.instance.admins.add(userId);
+  }
+
   async changeNickname(nickname: string): ProcessResponse<UpdateStatusMessageResponse> {
     const resp = await this.apiClient.service.profile.updateNickname(nickname);
     if (resp.success) return resp;
@@ -161,13 +165,16 @@ export class TalkClientX {
         case "random": {
           const callback = structure.callback;
           if (!callback) return;
-          while (true) {
-            await new Promise((res) => setTimeout(res, callback()));
-            for (const channel of this._client.channelList
-              .all()
-              .filter((v) => channelIds.includes(v.channelId.toString()))) {
-              load(channel);
-            }
+
+          for (const channel of this._client.channelList
+            .all()
+            .filter((v) => channelIds.includes(v.channelId.toString()))) {
+            (async () => {
+              while (true) {
+                await new Promise((res) => setTimeout(res, callback()));
+                load(channel);
+              }
+            })();
           }
         }
 

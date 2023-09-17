@@ -16,6 +16,7 @@ export class MetadataStorage {
   events: [keyof KakaoTalkEvent, DefaultFunction[]][] = [];
   actionQueue = new ThrottledQueue(500);
   locks = new Map<string, boolean>();
+  admins = new Set<string>();
 
   addRoot(instance: Root) {
     const root = this._roots.get(instance.name);
@@ -32,6 +33,14 @@ export class MetadataStorage {
         .map((v) => Array.from(v.prefix))
         .flat()
     );
+  }
+
+  get nodes() {
+    return this._nodes;
+  }
+
+  get roots() {
+    return this._roots;
   }
 
   get schedule(): KSchedule[] {

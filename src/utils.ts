@@ -44,6 +44,15 @@ export const NotCommand: GuardFunction = async (
   }
 };
 
+export const Admin: GuardFunction = async (
+  [data, channel]: [TalkChatData, ChannelSession],
+  next
+) => {
+  if (MetadataStorage.instance.admins.has(data.userId.toString())) {
+    next();
+  }
+};
+
 export const LockGuard: (callback?: KakaoTalkEvent["message"]) => GuardFunction =
   (callback = () => {}) =>
   async ([data, channel]: [TalkChatData, ChannelSession], next, name, key) => {
