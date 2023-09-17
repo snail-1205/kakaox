@@ -1,11 +1,11 @@
-import { Chat, MediaForm, TalkClient, TalkNormalChannel } from "@snail-1205/android-loco";
+import { ChannelSession, Chat, MediaForm, TalkClient } from "@snail-1205/android-loco";
 import { ClientProps, ScheduleProps } from "../../types";
 import { MetadataStorage } from "../../logic";
 import sizeOf from "image-size";
 
 export async function constructScheduleParams(
   client: TalkClient,
-  channel: TalkNormalChannel,
+  channel: ChannelSession,
   { api }: ClientProps
 ): Promise<ScheduleProps> {
   const send = async (chat: Chat | string) => {

@@ -1,10 +1,10 @@
 import {
   AllConfig,
+  ChannelSession,
   DefaultConfiguration,
   Oauth2LoginForm,
   ProcessResponse,
   TalkClient,
-  TalkNormalChannel,
 } from "@snail-1205/android-loco";
 import { MetadataStorage } from "../logic";
 import _ from "lodash";
@@ -123,7 +123,7 @@ export class TalkClientX {
 
   private async buildSchedule() {
     for (const { structure, channelIds, descriptor } of this.instance.schedule) {
-      const load = async (channel: TalkNormalChannel) => {
+      const load = async (channel: ChannelSession) => {
         descriptor(
           await constructScheduleParams(this._client, channel, {
             api: this.apiClient,
@@ -133,9 +133,9 @@ export class TalkClientX {
       };
 
       const loopChannels = async () => {
-        for (const channel of Array.from(this._client.channelList.normal.all()).filter((v) =>
-          channelIds.includes(v.channelId.toString())
-        )) {
+        for (const channel of this._client.channelList
+          .all()
+          .filter((v) => channelIds.includes(v.channelId.toString()))) {
           load(channel);
         }
       };
@@ -163,9 +163,9 @@ export class TalkClientX {
           if (!callback) return;
           while (true) {
             await new Promise((res) => setTimeout(res, callback()));
-            for (const channel of Array.from(this._client.channelList.normal.all()).filter((v) =>
-              channelIds.includes(v.channelId.toString())
-            )) {
+            for (const channel of this._client.channelList
+              .all()
+              .filter((v) => channelIds.includes(v.channelId.toString()))) {
               load(channel);
             }
           }
