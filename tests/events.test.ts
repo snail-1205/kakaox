@@ -16,6 +16,13 @@ class DefaultCommand {
   }
 
   @Command({
+    keyword: "video",
+  })
+  async video(interaction: Interaction) {
+    interaction.sendVideo(readFileSync("./tests/dudu.mp4"));
+  }
+
+  @Command({
     keyword: "sh123132ao",
     type: "start",
   })
@@ -28,7 +35,7 @@ class DefaultCommand {
 class OnCommand {
   @Schedule({
     type: "random",
-    callback: () => 10,
+    callback: () => 1000 * 1000,
   })
   schedule({ send, channelName }: ScheduleProps) {
     send(channelName);

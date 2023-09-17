@@ -17,12 +17,16 @@ export function Command(options: CommandOptions): MethodDecoratorEx {
       switch (type) {
         case "hear":
           if (array.some((v) => v == interaction.text)) return true;
+          break;
         case "start":
           if (array.some((v) => interaction.text.startsWith(v))) return true;
+          break;
         case "include":
           if (array.some((v) => interaction.text.includes(v))) return true;
-        case undefined:
+          break;
+        default:
           if (array.some((v) => v == interaction.text)) return true;
+          break;
       }
 
       return false;
