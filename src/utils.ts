@@ -1,6 +1,7 @@
 import { TalkChatData, ChannelSession, KakaoTalkEvent } from "@snail-1205/android-loco";
 import { ChannelGuardOption, GuardFunction } from "./types";
 import { MetadataStorage } from "./logic";
+import _ from "lodash";
 
 export const ChannelGuard: (option: ChannelGuardOption) => GuardFunction =
   (option) =>
@@ -76,3 +77,10 @@ export const Random: (rate: number) => GuardFunction =
       next();
     }
   };
+
+export const Debounce: (wait: number) => GuardFunction = (wait) => {
+  const load = _.debounce(async ([data, channel]: [TalkChatData, ChannelSession], next) => {
+    next();
+  }, wait);
+  return load;
+};

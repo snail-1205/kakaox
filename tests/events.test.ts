@@ -2,6 +2,7 @@ import { timer } from "@snail-1205/android-loco/dist/util";
 import {
   Admin,
   AuthApiClient,
+  Debounce,
   Guard,
   Long,
   Oauth2Form,
@@ -15,11 +16,11 @@ import { Interaction } from "../src/types";
 import { readFileSync } from "fs";
 
 const loginForm: Oauth2LoginForm = {
-  userId: Long.fromNumber(405480225),
-  deviceId: "2d6efb44c10f2fc8a37c898152772c9c7e82a092be4ce6f48cbfda2caec6d138",
+  userId: Long.fromNumber(405775217),
+  deviceId: "dcbdc4013032c37a091512cb09bb3fe4ff56f7788227025d193d02c98ab6e764",
   mccmnc: "40480",
-  accessToken: "634733cbe4ae4922b8728deb400f04240000001694940886985001102PSzUiqr0",
-  refreshToken: "2719ddb46c21465c8b594b8cf12e024000000016949408869850011Xl9bpNj00itFjwsHg",
+  accessToken: "93cd6d79eae04dd2bfff8d447aec9fc700000016946824579590011O1pYqPZAnN",
+  refreshToken: "97fb376f1a314b7282de238ef182a7fa00000016946824579590011QfINi-EHvEyuodHWU",
 };
 const client = new TalkClientX({ silent: false });
 
@@ -29,7 +30,6 @@ class DefaultCommand {
     keyword: "photo",
   })
   async onMessage(interaction: Interaction) {
-    console.log(interaction);
     interaction.sendPhoto(readFileSync("./tests/dakio.jpg"));
   }
 
@@ -40,9 +40,9 @@ class DefaultCommand {
     interaction.sendVideo(readFileSync("./tests/dudu.mp4"));
   }
 
-  @Guard(Admin)
+  @Guard(Debounce(500))
   @Command({
-    keyword: "작동",
+    keyword: "debounce",
     type: "start",
   })
   async asdfsd(interaction: Interaction) {
