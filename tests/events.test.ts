@@ -1,12 +1,12 @@
 import { timer } from "@snail-1205/android-loco/dist/util";
-import { Long, Schedule, TalkClientX } from "../src";
+import { Guard, Long, Random, Schedule, TalkClientX } from "../src";
 import { Command, Katalk } from "../src";
 import { Interaction, ScheduleProps } from "../src/types";
 import { readFileSync } from "fs";
 
 const client = new TalkClientX({ silent: false });
 
-@Katalk({ prefixes: ["-"] })
+@Katalk({ prefixes: ["-"], channelOption: { channels: ["382970011368461"], includes: true } })
 class DefaultCommand {
   @Command({
     keyword: "photo",
@@ -29,21 +29,27 @@ class DefaultCommand {
   async asdfsd(interaction: Interaction) {
     interaction.send("nihao");
   }
+
+  // @Guard(Random(0.5))
+  // @Command({ type: "always" })
+  // async always(interaction: Interaction) {
+  //   interaction.send("nihao");
+  // }
 }
 
-const pointerArr = ["382970011368461"];
+// const pointerArr = ["382970011368461"];
 
-@Katalk({ channelIds: pointerArr })
-class OnCommand {
-  @Schedule({
-    type: "random",
-    callback: () => 1000,
-  })
-  schedule({ send, channelName }: ScheduleProps) {
-    console.log(channelName);
-    pointerArr.push("327706252444765");
-  }
-}
+// @Katalk({ channelIds: pointerArr })
+// class OnCommand {
+//   @Schedule({
+//     type: "random",
+//     callback: () => 1000,
+//   })
+//   schedule({ send, channelName }: ScheduleProps) {
+//     console.log(channelName);
+//     pointerArr.push("327706252444765");
+//   }
+// }
 
 describe("Create On event", () => {
   it("check on event in metadatastorage", async () => {

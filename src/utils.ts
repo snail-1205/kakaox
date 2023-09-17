@@ -1,17 +1,12 @@
 import { TalkChatData, ChannelSession, KakaoTalkEvent } from "@snail-1205/android-loco";
-import { GuardFunction } from "./types";
+import { ChannelGuardOption, GuardFunction } from "./types";
 import { MetadataStorage } from "./logic";
-
-type ChannelGuardOption = {
-  channels: string[];
-  includes: boolean;
-};
 
 export const ChannelGuard: (option: ChannelGuardOption) => GuardFunction =
   (option) =>
   async ([data, channel]: [TalkChatData, ChannelSession], next) => {
     if (option.includes == option.channels.some((v) => channel.channelId.toString() == v)) {
-      await next();
+      next();
     }
   };
 
@@ -24,7 +19,7 @@ export const UserGuard: (option: UserGuardOption) => GuardFunction =
   (option) =>
   async ([data, channel]: [TalkChatData, ChannelSession], next) => {
     if (option.includes == option.userIds.some((v) => data.userId.toString() == v)) {
-      await next();
+      next();
     }
   };
 
@@ -36,7 +31,7 @@ export const ChatTypeGuard: (option: ChatTypeGuardOption) => GuardFunction =
   (option) =>
   async ([data, channel]: [TalkChatData, ChannelSession], next) => {
     if (data.chat.type == option.type) {
-      await next();
+      next();
     }
   };
 
@@ -45,7 +40,7 @@ export const NotCommand: GuardFunction = async (
   next
 ) => {
   if (MetadataStorage.instance.prefixes.every((v) => !data.text.startsWith(v))) {
-    await next();
+    next();
   }
 };
 
@@ -63,4 +58,12 @@ export const LockGuard: (callback?: KakaoTalkEvent["message"]) => GuardFunction 
     MetadataStorage.instance.locks.set(id, true);
     await next();
     MetadataStorage.instance.locks.set(id, false);
+  };
+
+export const Random: (rate: number) => GuardFunction =
+  (rate) =>
+  async ([data, channel]: [TalkChatData, ChannelSession], next) => {
+    if (Math.random() < rate) {
+      next();
+    }
   };

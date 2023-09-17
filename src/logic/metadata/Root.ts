@@ -1,12 +1,12 @@
 import { KKatalk } from "../../decorators";
-import { Root } from "../../types";
+import { ChannelGuardOption, Root } from "../../types";
 
 export class XRoot {
   private constructor(public name: string) {}
 
   private _prefixes: Set<string> = new Set();
 
-  private _channelIds: string[] = [];
+  channelOption: ChannelGuardOption | undefined;
 
   addPrefix(prefix: string) {
     this._prefixes.add(prefix);
@@ -20,13 +20,9 @@ export class XRoot {
     return this._prefixes;
   }
 
-  get channelIds() {
-    return this._channelIds;
-  }
-
   setRoot(root: Root) {
     if (root instanceof KKatalk) {
-      this._channelIds = root.options.channelIds;
+      this.channelOption = root.options.channelOption;
       if (Array.isArray(root.options.prefixes)) {
         for (const prefix of root.options.prefixes) {
           this._prefixes.add(prefix);

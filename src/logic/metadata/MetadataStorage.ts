@@ -5,6 +5,7 @@ import { Decorator, DefaultFunction, Interaction, Root } from "../../types";
 import { XRoot } from "./Root";
 import _ from "lodash";
 import { KSchedule } from "../../decorators";
+import { ChannelGuard } from "../../utils";
 
 export class MetadataStorage {
   private static _instance: MetadataStorage;
@@ -74,6 +75,10 @@ export class MetadataStorage {
         for (const prefix of root.prefix) {
           node.command!.addPrefix(prefix);
         }
+        const option = root.channelOption;
+        if (option) {
+          node.guards.push(ChannelGuard({ channels: option.channels, includes: option.includes }));
+        }
       }
 
       if (target) {
@@ -101,7 +106,7 @@ export class MetadataStorage {
 
       if (root) {
         for (const schedule of node.schedule) {
-          schedule.channelIds = root.channelIds;
+          schedule.channelIds = root.channelOption?.channels || [];
         }
       }
     }

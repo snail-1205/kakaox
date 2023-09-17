@@ -20,10 +20,15 @@ export type EventOptions = {
 
 type CommandType = "start" | "hear" | "include" | "always" | "match";
 
+export type ChannelGuardOption = {
+  channels: string[];
+  includes: boolean;
+};
+
 export type KatalkOption = {
   name: string;
   description?: string;
-  channelIds: string[];
+  channelOption?: ChannelGuardOption;
   prefixes: MaybeArray<string>;
 };
 
