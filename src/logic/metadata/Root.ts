@@ -6,7 +6,7 @@ export class XRoot {
 
   private _prefixes: Set<string> = new Set();
 
-  private _channelIds: Set<string> = new Set();
+  private _channelIds: string[] = [];
 
   addPrefix(prefix: string) {
     this._prefixes.add(prefix);
@@ -21,14 +21,12 @@ export class XRoot {
   }
 
   get channelIds() {
-    return Array.from(this._channelIds);
+    return this._channelIds;
   }
 
   setRoot(root: Root) {
     if (root instanceof KKatalk) {
-      for (const id of root.options.channelIds) {
-        this._channelIds.add(id);
-      }
+      this._channelIds = root.options.channelIds;
       if (Array.isArray(root.options.prefixes)) {
         for (const prefix of root.options.prefixes) {
           this._prefixes.add(prefix);

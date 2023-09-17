@@ -161,11 +161,11 @@ export class TalkClientX {
         case "random": {
           const callback = structure.callback;
           if (!callback) return;
-          for (const channel of Array.from(this._client.channelList.normal.all()).filter((v) =>
-            channelIds.includes(v.channelId.toString())
-          )) {
-            while (true) {
-              await new Promise((res) => setTimeout(res, callback()));
+          while (true) {
+            await new Promise((res) => setTimeout(res, callback()));
+            for (const channel of Array.from(this._client.channelList.normal.all()).filter((v) =>
+              channelIds.includes(v.channelId.toString())
+            )) {
               load(channel);
             }
           }

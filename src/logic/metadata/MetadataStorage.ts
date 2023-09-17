@@ -101,7 +101,7 @@ export class MetadataStorage {
 
       if (root) {
         for (const schedule of node.schedule) {
-          schedule.channelIds.push(...root.channelIds);
+          schedule.channelIds = root.channelIds;
         }
       }
     }

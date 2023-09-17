@@ -31,14 +31,17 @@ class DefaultCommand {
   }
 }
 
-@Katalk({ channelIds: ["327706252444765"] })
+const pointerArr = ["382970011368461"];
+
+@Katalk({ channelIds: pointerArr })
 class OnCommand {
   @Schedule({
     type: "random",
-    callback: () => 1000 * 1000,
+    callback: () => 1000,
   })
   schedule({ send, channelName }: ScheduleProps) {
-    send(channelName);
+    console.log(channelName);
+    pointerArr.push("327706252444765");
   }
 }
 
