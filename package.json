@@ -1,13 +1,10 @@
 {
   "name": "@snail-1205/kakaox",
-  "version": "1.2.19",
+  "version": "1.2.20",
   "description": "kakao bot framework with decorator",
   "main": "build/index.js",
   "types": "build/index.d.ts",
   "scripts": {
-    "publish:patch": "tsc && npm version patch && npm publish",
-    "publish:minor": "tsc && npm version minor && npm publish",
-    "publish:major": "tsc && npm version major && npm publish",
     "build": "tsc",
     "test": "jest --detectOpenHandles --silent=false"
   },
@@ -15,7 +12,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@snail-1205/android-loco": "^1.2.5",
+    "@snail-1205/android-loco": "^1.2.8",
     "axios": "^1.5.0",
     "image-size": "^1.0.2",
     "lodash": "^4.17.21",
