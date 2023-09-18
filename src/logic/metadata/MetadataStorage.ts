@@ -69,7 +69,7 @@ export class MetadataStorage {
     this._instance = value;
   }
 
-  async build() {
+  build() {
     this.buildOns();
     this.buildCommands();
     this.buildSchedule();

@@ -58,7 +58,7 @@ export class TalkClientX {
       if (!this._silent) {
         console.log(`${res.result.userId} >> connected kakaotalk with code#${res.status}`);
       }
-      await this.build();
+      this.build();
       return {
         success: true,
         status: res.status,
@@ -110,8 +110,8 @@ export class TalkClientX {
     throw new Error(`refresh kakao token failed with status#${response.status}`);
   }
 
-  private async build() {
-    await this.instance.build();
+  private build() {
+    this.instance.build();
     for (const [event, fns] of this.instance.events) {
       this._client.on(event, (...params: any[]) => {
         fns.forEach((fn) => {
@@ -122,10 +122,10 @@ export class TalkClientX {
         });
       });
     }
-    await this.buildSchedule();
+    this.buildSchedule();
   }
 
-  private async buildSchedule() {
+  private buildSchedule() {
     for (const { structure, channelIds, descriptor } of this.instance.schedule) {
       const load = async (channel: ChannelSession) => {
         descriptor(
@@ -149,10 +149,12 @@ export class TalkClientX {
           {
             const callback = structure.callback;
             if (!callback) return;
-            while (1) {
-              await new Promise((res) => setTimeout(res, callback()));
-              await loopChannels();
-            }
+            (async () => {
+              while (1) {
+                await new Promise((res) => setTimeout(res, callback()));
+                await loopChannels();
+              }
+            })();
           }
           break;
         case "schedule":
@@ -176,6 +178,7 @@ export class TalkClientX {
               }
             })();
           }
+          break;
         }
 
         default:

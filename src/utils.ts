@@ -70,6 +70,11 @@ export const LockGuard: (callback?: KakaoTalkEvent["message"]) => GuardFunction 
     MetadataStorage.instance.locks.set(id, false);
   };
 
+/**
+ * Math.random() < rate
+ * @param rate
+ * @returns
+ */
 export const Random: (rate: number) => GuardFunction =
   (rate) =>
   async ([data, channel]: [TalkChatData, ChannelSession], next) => {
