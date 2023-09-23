@@ -1,4 +1,4 @@
-import { ChannelSession, Chat, Long, MediaForm, TalkChatData } from "@snail-1205/android-loco";
+import { ChannelSession, Chat, Long, MediaForm, TalkChatData } from "@snail-1205/kakao-easy";
 import { Method } from "./Method.js";
 import {
   ClientProps,

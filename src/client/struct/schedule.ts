@@ -1,4 +1,4 @@
-import { ChannelSession, Chat, MediaForm, TalkClient } from "@snail-1205/android-loco";
+import { ChannelSession, Chat, MediaForm, TalkClient } from "@snail-1205/kakao-easy";
 import { ClientProps, ScheduleProps } from "../../types";
 import { MetadataStorage } from "../../logic";
 import sizeOf from "image-size";

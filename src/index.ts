@@ -1,4 +1,4 @@
-export * from "@snail-1205/android-loco";
+export * from "@snail-1205/kakao-easy";
 export * from "./decorators";
 export * from "./logic";
 export * from "./client";

@@ -1,7 +1,6 @@
-import { Chat, DisplayUserInfo, KakaoTalkEvent, Long } from "@snail-1205/android-loco";
+import { Chat, DisplayUserInfo, KakaoTalkEvent, Long } from "@snail-1205/kakao-easy";
 import { ApiClientX } from "../client/apiClient";
-import { TalkSession } from "@snail-1205/android-loco/dist/talk/session/talk-session";
-import { MediaForm } from "@snail-1205/android-loco/dist/media";
+import { TalkSession, MediaForm } from "@snail-1205/kakao-easy";
 
 export type Next = (...params: unknown[]) => void;
 

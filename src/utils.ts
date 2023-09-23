@@ -1,4 +1,4 @@
-import { TalkChatData, ChannelSession, KakaoTalkEvent } from "@snail-1205/android-loco";
+import { TalkChatData, ChannelSession, KakaoTalkEvent } from "@snail-1205/kakao-easy";
 import { ChannelGuardOption, GuardFunction } from "./types";
 import { MetadataStorage } from "./logic";
 import _ from "lodash";

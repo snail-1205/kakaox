@@ -2,12 +2,12 @@ import {
   AttachmentApiService,
   AuthApiClient,
   MoimApiClient,
-  Oauth2LoginForm,
+  Oauth2Form,
   ServiceApiClient,
-} from "@snail-1205/android-loco";
+} from "@snail-1205/kakao-easy";
 
 export class ApiClientX {
-  private constructor(private loginForm: Oauth2LoginForm) {
+  private constructor(private loginForm: Oauth2Form) {
     this.attachment = AttachmentApiService.create(this.loginForm);
     this.auth = AuthApiClient.create(this.loginForm);
     this.service = ServiceApiClient.create(this.loginForm);
@@ -19,7 +19,7 @@ export class ApiClientX {
   service: ServiceApiClient;
   moim: MoimApiClient;
 
-  static create(loginForm: Oauth2LoginForm) {
+  static create(loginForm: Oauth2Form) {
     return new ApiClientX(loginForm);
   }
 }

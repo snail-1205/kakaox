@@ -2,14 +2,14 @@ import {
   AllConfig,
   ChannelSession,
   DefaultConfiguration,
-  Oauth2LoginForm,
+  Oauth2Form,
   ProcessResponse,
   TalkClient,
-} from "@snail-1205/android-loco";
+  UpdateStatusMessageResponse,
+} from "@snail-1205/kakao-easy";
 import { MetadataStorage } from "../logic";
 import _ from "lodash";
 import axios from "axios";
-import { UpdateStatusMessageResponse } from "@snail-1205/android-loco/dist/account/profile";
 import { ApiClientX } from "./apiClient";
 import { schedule } from "node-cron";
 import { constructScheduleParams } from "./struct";
@@ -29,7 +29,7 @@ export class TalkClientX {
 
   private _client: TalkClient;
   private _silent: boolean;
-  private _loginForm: Oauth2LoginForm | undefined;
+  private _loginForm: Oauth2Form | undefined;
 
   private _apiClient: ApiClientX | undefined;
   get apiClient() {
@@ -50,7 +50,7 @@ export class TalkClientX {
     return MetadataStorage.instance;
   }
 
-  async login(loginForm: Oauth2LoginForm) {
+  async login(loginForm: Oauth2Form) {
     this._loginForm = loginForm;
     this._apiClient = ApiClientX.create(loginForm);
     const res = await this._client.login(loginForm);

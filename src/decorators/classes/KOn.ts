@@ -1,4 +1,4 @@
-import { KakaoTalkEvent } from "@snail-1205/android-loco";
+import { KakaoTalkEvent } from "@snail-1205/kakao-easy";
 import { Method } from "./Method.js";
 import { Decorator, DefaultFunction } from "../../types/common.js";
 

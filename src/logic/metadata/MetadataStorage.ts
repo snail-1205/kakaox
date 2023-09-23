@@ -1,7 +1,7 @@
-import type { KakaoTalkEvent } from "@snail-1205/android-loco";
+import type { KakaoTalkEvent } from "@snail-1205/kakao-easy";
 import { ThrottledQueue } from "../queue";
 import { XNode } from "./Node";
-import { Decorator, DefaultFunction, Interaction, Root } from "../../types";
+import { Decorator, DefaultFunction, Root } from "../../types";
 import { XRoot } from "./Root";
 import _ from "lodash";
 import { KSchedule } from "../../decorators";

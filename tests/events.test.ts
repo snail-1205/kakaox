@@ -1,4 +1,4 @@
-import { timer } from "@snail-1205/android-loco/dist/util";
+import { timer } from "@snail-1205/kakao-easy/dist/util";
 import {
   Admin,
   AuthApiClient,
