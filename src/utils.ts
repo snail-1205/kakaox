@@ -3,6 +3,8 @@ import { ChannelGuardOption, GuardFunction } from "./types";
 import { MetadataStorage } from "./logic";
 import _ from "lodash";
 
+export const timer = (ms: number) => new Promise((res) => setTimeout(res, ms));
+
 export const ChannelGuard: (option: ChannelGuardOption) => GuardFunction =
   (option) =>
   async ([data, channel]: [TalkChatData, ChannelSession], next) => {

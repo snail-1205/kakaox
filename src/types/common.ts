@@ -1,5 +1,5 @@
 import { Chat, DisplayUserInfo, KakaoTalkEvent, Long } from "@snail-1205/kakao-easy";
-import { ApiClientX } from "../client/apiClient";
+import { ApiClientX } from "../client/api-client";
 import { TalkSession, MediaForm } from "@snail-1205/kakao-easy";
 
 export type Next = (...params: unknown[]) => void;

@@ -1,26 +1,14 @@
-import { timer } from "@snail-1205/kakao-easy/dist/util";
-import {
-  Admin,
-  AuthApiClient,
-  Debounce,
-  Guard,
-  Long,
-  Oauth2Form,
-  Oauth2LoginForm,
-  Random,
-  Schedule,
-  TalkClientX,
-} from "../src";
+import { AuthApiClient, Debounce, Description, Guard, Long, Oauth2Form, TalkClientX, timer } from "../src";
 import { Command, Katalk } from "../src";
 import { Interaction } from "../src/types";
 import { readFileSync } from "fs";
 
-const loginForm: Oauth2LoginForm = {
+const loginForm: Oauth2Form = {
   userId: Long.fromNumber(405775217),
   deviceId: "dcbdc4013032c37a091512cb09bb3fe4ff56f7788227025d193d02c98ab6e764",
   mccmnc: "40480",
-  accessToken: "93cd6d79eae04dd2bfff8d447aec9fc700000016946824579590011O1pYqPZAnN",
-  refreshToken: "97fb376f1a314b7282de238ef182a7fa00000016946824579590011QfINi-EHvEyuodHWU",
+  accessToken: "9d8d563843474d69b3d0d6b7844ed16b00000016954513205070011045boWKlvh",
+  refreshToken: "58b8bd91391d498d9e9603c840df1dd600000016954513205070011huA6w3EhzmrcvCHUU",
 };
 const client = new TalkClientX({ silent: false });
 
@@ -78,6 +66,7 @@ export class UtilitiesCommand {
     sendLong(`channelId : ${channelId}\n\n`, txt);
   }
 
+  @Description("이보를 확인합니다")
   @Command({ type: "hear", keyword: "이보확인" })
   async userguard({ send, session }: Interaction) {
     const joinInfoRes = await session.request("JOININFO", {
@@ -105,8 +94,8 @@ export class UtilitiesCommand {
 describe("Create On event", () => {
   it("check on event in metadatastorage", async () => {
     const auth = AuthApiClient.create(loginForm);
-    // console.log(JSON.stringify(await auth.account.refreshAccessToken(), null, 2));
-    await client.login(loginForm);
+    console.log(await client.login(loginForm));
+    console.log(client.getCommands());
     client.addAdmin("400970980");
 
     await timer(10000000);

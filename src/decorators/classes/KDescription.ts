@@ -1,4 +1,4 @@
-import { Decorator, GuardFunction } from "../../types";
+import { Decorator } from "../../types";
 
 export class KDescription implements Decorator {
   name: string;

@@ -2,3 +2,4 @@ src
 tests
 jest.config.mjs
 tsconfig.json
+.prettierrc

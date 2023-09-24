@@ -10,7 +10,7 @@ import {
 import { MetadataStorage } from "../logic";
 import _ from "lodash";
 import axios from "axios";
-import { ApiClientX } from "./apiClient";
+import { ApiClientX } from "./api-client";
 import { schedule } from "node-cron";
 import { constructScheduleParams } from "./struct";
 
@@ -19,7 +19,7 @@ type TalkClientXConfig = {
   clientConfig?: Partial<AllConfig>;
 };
 
-export * from "./apiClient";
+export * from "./api-client";
 export * from "./struct";
 export class TalkClientX {
   constructor(config: TalkClientXConfig) {
@@ -77,6 +77,35 @@ export class TalkClientX {
 
   addAdmin(userId: string) {
     this.instance.admins.add(userId);
+  }
+
+  getCommands() {
+    const map = new Map<
+      string,
+      {
+        command: string[];
+        description: string;
+      }[]
+    >();
+
+    for (const root of this.instance.roots.values()) {
+      const array = this.instance.nodes
+        .filter((v) => v.description && v.command && v.name == root.name)
+        .map((v) => {
+          return {
+            command: v
+              .command!.keywords.map((k) => {
+                const prefixArray = v.command!.prefixes.length == 0 ? [""] : v.command!.prefixes;
+                return prefixArray.map((p) => `${p}${k}`);
+              })
+              .flat(),
+            description: v.description!,
+          };
+        });
+      if (array.length !== 0) map.set(root.name, array);
+    }
+
+    return map;
   }
 
   async changeNickname(nickname: string): ProcessResponse<UpdateStatusMessageResponse> {

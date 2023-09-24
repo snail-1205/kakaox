@@ -1,17 +1,12 @@
 import { ChannelSession, Chat, Long, MediaForm, TalkChatData } from "@snail-1205/kakao-easy";
 import { Method } from "./Method.js";
-import {
-  ClientProps,
-  CommandOptions,
-  Decorator,
-  DefaultFunction,
-  Interaction,
-} from "../../types/common.js";
+import { ClientProps, CommandOptions, Decorator, DefaultFunction, Interaction } from "../../types/common.js";
 import { MetadataStorage, fromSecondString } from "../../logic/index.js";
 import sizeOf from "image-size";
 
 export class KCommand extends Method implements Decorator {
   public prefixes: string[] = [];
+  public keywords: string[] = [];
 
   protected constructor(
     public option: CommandOptions,
@@ -22,12 +17,7 @@ export class KCommand extends Method implements Decorator {
     super(descriptor);
   }
 
-  static create(
-    option: CommandOptions,
-    name: string,
-    key: string,
-    descriptor: DefaultFunction
-  ): KCommand {
+  static create(option: CommandOptions, name: string, key: string, descriptor: DefaultFunction): KCommand {
     return new KCommand(option, name, key, descriptor);
   }
 
@@ -35,11 +25,7 @@ export class KCommand extends Method implements Decorator {
     this.prefixes.push(prefix);
   }
 
-  async parseParams(
-    data: TalkChatData,
-    channel: ChannelSession,
-    { api, session }: ClientProps
-  ): Promise<Interaction> {
+  async parseParams(data: TalkChatData, channel: ChannelSession, { api, session }: ClientProps): Promise<Interaction> {
     const user = (await channel.getAllUserInfo()).find((v) => v.userId.eq(data.userId));
 
     const send = async (chat: Chat | string) => {
@@ -138,8 +124,7 @@ export class KCommand extends Method implements Decorator {
       return api.moim.share(linkId);
     };
 
-    const match =
-      this.option.type == "match" ? (this.option.keyword as RegExp).exec(data.text) : null;
+    const match = this.option.type == "match" ? (this.option.keyword as RegExp).exec(data.text) : null;
 
     return {
       second: fromSecondString(data.text),
