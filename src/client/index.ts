@@ -189,7 +189,10 @@ export class TalkClientX {
         case "schedule":
           {
             if (!structure.schedule) return;
-            const job = schedule(structure.schedule, loopChannels, { timezone: "Asia/Seoul" });
+            const job = schedule(structure.schedule, loopChannels, {
+              timezone: "Asia/Seoul",
+              runOnInit: structure.startNow,
+            });
             job.start();
           }
           break;

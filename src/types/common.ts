@@ -91,6 +91,7 @@ export type ClientProps = {
 
 export type ScheduleOption = {
   type: "schedule" | "callback" | "random";
+  startNow?: boolean;
   schedule?: string;
   callback?: () => number;
 };
