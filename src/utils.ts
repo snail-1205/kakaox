@@ -1,5 +1,5 @@
 import { TalkChatData, ChannelSession, KakaoTalkEvent } from "@snail-1205/kakao-easy";
-import { ChannelGuardOption, GuardFunction } from "./types";
+import { ChannelGuardOption, GuardFunction, RepeatGuardOption } from "./types";
 import { MetadataStorage } from "./logic";
 import _ from "lodash";
 
@@ -38,19 +38,13 @@ export const ChatTypeGuard: (option: ChatTypeGuardOption) => GuardFunction =
     }
   };
 
-export const NotCommand: GuardFunction = async (
-  [data, channel]: [TalkChatData, ChannelSession],
-  next
-) => {
+export const NotCommand: GuardFunction = async ([data, channel]: [TalkChatData, ChannelSession], next) => {
   if (MetadataStorage.instance.prefixes.every((v) => !data.text.startsWith(v))) {
     next();
   }
 };
 
-export const Admin: GuardFunction = async (
-  [data, channel]: [TalkChatData, ChannelSession],
-  next
-) => {
+export const Admin: GuardFunction = async ([data, channel]: [TalkChatData, ChannelSession], next) => {
   if (MetadataStorage.instance.admins.has(data.userId.toString())) {
     next();
   }
@@ -91,3 +85,13 @@ export const Debounce: (wait: number) => GuardFunction = (wait) => {
   }, wait);
   return load;
 };
+
+export const Repeat: (option?: RepeatGuardOption) => GuardFunction =
+  ({ repeat = 1, gap = 500, runOnStart = false } = {}) =>
+  async ([data, channel]: [TalkChatData, ChannelSession], next) => {
+    if (runOnStart) next();
+    for (let a = 0; a < repeat; a++) {
+      await new Promise((res) => setTimeout(res, gap));
+      next();
+    }
+  };

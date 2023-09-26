@@ -1,4 +1,16 @@
-import { AuthApiClient, Debounce, Description, Guard, Long, NumberParam, Oauth2Form, TalkClientX, timer } from "../src";
+import {
+  AuthApiClient,
+  Debounce,
+  Description,
+  Guard,
+  Long,
+  NumberParam,
+  Oauth2Form,
+  Random,
+  Repeat,
+  TalkClientX,
+  timer,
+} from "../src";
 import { Command, Katalk } from "../src";
 import { Interaction } from "../src/types";
 import { readFileSync } from "fs";
@@ -28,7 +40,7 @@ class DefaultCommand {
     keyword: "photo",
     type: "start",
   })
-  async onMessage(interaction: Interaction, @NumberParam({}) num: number) {
+  async onMessage(interaction: Interaction) {
     interaction.sendPhoto(readFileSync("./tests/dakio.jpg"));
   }
 

@@ -21,6 +21,12 @@ export type ChannelGuardOption = {
   includes: boolean;
 };
 
+export type RepeatGuardOption = {
+  repeat?: number;
+  gap?: number;
+  runOnStart?: boolean;
+};
+
 export type KatalkOption = {
   name: string;
   description?: string;
