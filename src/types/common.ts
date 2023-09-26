@@ -4,12 +4,9 @@ import { TalkSession, MediaForm } from "@snail-1205/kakao-easy";
 
 export type Next = (...params: unknown[]) => void;
 
-export type GuardFunction<Type = any> = (
-  params: Type,
-  next: Next,
-  name: string,
-  key: string
-) => void;
+export type GuardFunction<Type = any> = (params: Type, next: Next, name: string, key: string) => void;
+
+export type ParserFunction<Type = any> = (params: Type) => any;
 
 export type DefaultFunction = (...params: any[]) => any;
 
@@ -29,6 +26,10 @@ export type KatalkOption = {
   description?: string;
   channelOption?: ChannelGuardOption;
   prefixes: MaybeArray<string>;
+};
+
+export type ParameterOption = {
+  parser: ParserFunction;
 };
 
 export interface Decorator {
@@ -69,7 +70,7 @@ export type Interaction = {
   attachment: Record<string, any>;
   match: RegExpExecArray | null;
   session: TalkSession;
-  send: (chat: Chat | string) => any;
+  send: (chat: Chat | string | number) => any;
   sendMedia: (type: number, form: MediaForm) => any;
   sendPhoto: (buffer: Buffer) => any;
   sendVideo: (buffer: Buffer) => any;

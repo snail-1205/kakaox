@@ -90,6 +90,10 @@ export class MetadataStorage {
         }
       }
 
+      for (const { index, parserFn } of node.parameters) {
+        node.command!.parsers.push([index, parserFn]);
+      }
+
       if (target) {
         target[1].push(node.getGuardFunction(node.command!.execute));
       } else {

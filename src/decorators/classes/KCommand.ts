@@ -1,12 +1,21 @@
 import { ChannelSession, Chat, Long, MediaForm, TalkChatData } from "@snail-1205/kakao-easy";
 import { Method } from "./Method.js";
-import { ClientProps, CommandOptions, Decorator, DefaultFunction, Interaction } from "../../types/common.js";
+import {
+  Awaitable,
+  ClientProps,
+  CommandOptions,
+  Decorator,
+  DefaultFunction,
+  Interaction,
+  ParserFunction,
+} from "../../types/common.js";
 import { MetadataStorage, fromSecondString } from "../../logic/index.js";
 import sizeOf from "image-size";
 
 export class KCommand extends Method implements Decorator {
   public prefixes: string[] = [];
   public keywords: string[] = [];
+  public parsers: [number, ParserFunction][] = [];
 
   protected constructor(
     public option: CommandOptions,
@@ -25,12 +34,36 @@ export class KCommand extends Method implements Decorator {
     this.prefixes.push(prefix);
   }
 
-  async parseParams(data: TalkChatData, channel: ChannelSession, { api, session }: ClientProps): Promise<Interaction> {
+  get execute() {
+    return (data: TalkChatData, channel: ChannelSession, props: ClientProps): Awaitable<unknown> => {
+      return this.getFunction()(data, channel, props);
+    };
+  }
+
+  override getFunction() {
+    return async (data: TalkChatData, channel: ChannelSession, props: ClientProps) => {
+      const interaction = await this.parseParams(data, channel, props);
+      const params = Array.from({ length: this.parsers.length + 1 });
+      for (const [index, parser] of this.parsers) {
+        const payload = parser([data, channel]);
+        if (!payload) return;
+        params[index] = payload;
+      }
+      for (const index in params) {
+        if (!params[index]) params[index] = interaction;
+      }
+      if (!(await this.predicator(interaction))) return;
+
+      await this.mainFn(...params);
+    };
+  }
+
+  async parseParams(data: TalkChatData, channel: ChannelSession, { api, session }: ClientProps): Promise<any> {
     const user = (await channel.getAllUserInfo()).find((v) => v.userId.eq(data.userId));
 
-    const send = async (chat: Chat | string) => {
+    const send = async (chat: Chat | string | number) => {
       MetadataStorage.instance.actionQueue.add(async () => {
-        await channel.sendChat(chat);
+        await channel.sendChat(typeof chat == "number" ? chat.toString() : chat);
       });
     };
 

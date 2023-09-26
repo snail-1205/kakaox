@@ -1,4 +1,4 @@
-import { AuthApiClient, Debounce, Description, Guard, Long, Oauth2Form, TalkClientX, timer } from "../src";
+import { AuthApiClient, Debounce, Description, Guard, Long, NumberParam, Oauth2Form, TalkClientX, timer } from "../src";
 import { Command, Katalk } from "../src";
 import { Interaction } from "../src/types";
 import { readFileSync } from "fs";
@@ -15,9 +15,20 @@ const client = new TalkClientX({ silent: false });
 @Katalk({ prefixes: ["-"], channelOption: { channels: ["382970011368461"], includes: true } })
 class DefaultCommand {
   @Command({
-    keyword: "photo",
+    keyword: "반복",
+    type: "start",
   })
-  async onMessage(interaction: Interaction) {
+  async 반복(interaction: Interaction, @NumberParam({ default: 3 }) num: number) {
+    for (let a = 0; a < num; a++) {
+      interaction.send(num);
+    }
+  }
+
+  @Command({
+    keyword: "photo",
+    type: "start",
+  })
+  async onMessage(interaction: Interaction, @NumberParam({}) num: number) {
     interaction.sendPhoto(readFileSync("./tests/dakio.jpg"));
   }
 

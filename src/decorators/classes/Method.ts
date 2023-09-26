@@ -9,13 +9,13 @@ export abstract class Method {
   constructor(public mainFn: DefaultFunction) {}
 
   get execute() {
-    return (...params: unknown[]): Awaitable<unknown> => {
+    return (...params: any[]): Awaitable<unknown> => {
       return this.getFunction()(...params);
     };
   }
 
   getFunction() {
-    return async (...params: unknown[]) => {
+    return async (...params: any[]) => {
       if (!(await this.predicator(await this.parseParams(...params)))) return;
       await this.mainFn(await this.parseParams(...params));
     };

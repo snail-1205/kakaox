@@ -4,3 +4,4 @@ export * from "./Command";
 export * from "./Guard";
 export * from "./Schedule";
 export * from "./Description";
+export * from "./NumberParam";
