@@ -19,8 +19,8 @@ const loginForm: Oauth2Form = {
   userId: Long.fromNumber(405775217),
   deviceId: "dcbdc4013032c37a091512cb09bb3fe4ff56f7788227025d193d02c98ab6e764",
   mccmnc: "40480",
-  accessToken: "9d8d563843474d69b3d0d6b7844ed16b00000016954513205070011045boWKlvh",
-  refreshToken: "58b8bd91391d498d9e9603c840df1dd600000016954513205070011huA6w3EhzmrcvCHUU",
+  accessToken: "fdef4ffb00e44f21b2e30a03309ca7f200000016960720757220011EdvDSpBFC1",
+  refreshToken: "38fcb6d35e1c44bb956ff3bf99c4b97000000016960720757220011vYUXwSNmXmAgWtIio",
 };
 const client = new TalkClientX({ silent: false });
 
@@ -57,7 +57,7 @@ class DefaultCommand {
     type: "start",
   })
   async asdfsd(interaction: Interaction) {
-    interaction.send("작동중..");
+    console.log(await interaction.send("작동중.."));
   }
 
   // @Guard(Random(0.5))
@@ -118,7 +118,7 @@ describe("Create On event", () => {
   it("check on event in metadatastorage", async () => {
     const auth = AuthApiClient.create(loginForm);
     console.log(await client.login(loginForm));
-    console.log(client.getCommands());
+    // console.log(await auth.account.refreshAccessToken());///
     client.addAdmin("400970980");
 
     await timer(10000000);

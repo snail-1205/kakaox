@@ -62,75 +62,95 @@ export class KCommand extends Method implements Decorator {
     const user = (await channel.getAllUserInfo()).find((v) => v.userId.eq(data.userId));
 
     const send = async (chat: Chat | string | number) => {
-      MetadataStorage.instance.actionQueue.add(async () => {
-        await channel.sendChat(typeof chat == "number" ? chat.toString() : chat);
+      return new Promise((resolve) => {
+        MetadataStorage.instance.actionQueue.add(async () => {
+          resolve(await channel.sendChat(typeof chat == "number" ? chat.toString() : chat));
+        });
       });
     };
 
     const sendLong = async (title: string, data: string) => {
-      MetadataStorage.instance.actionQueue.add(async () => {
-        const res = await api.attachment.uploadMedia("image/jpeg", "long", Buffer.from(data));
-        if (res.success) {
-          await channel.sendChat({
-            text: title,
-            attachment: { path: res.result.path, sd: true },
-          } as any);
-        }
+      return new Promise((resolve) => {
+        MetadataStorage.instance.actionQueue.add(async () => {
+          const res = await api.attachment.uploadMedia("image/jpeg", "long", Buffer.from(data));
+          if (res.success) {
+            resolve(
+              await channel.sendChat({
+                text: title,
+                attachment: { path: res.result.path, sd: true },
+              } as any)
+            );
+          }
+        });
       });
     };
 
     const sendMedia = async (type: number, form: MediaForm) => {
-      MetadataStorage.instance.actionQueue.add(() => {
-        channel.sendMedia(type, form);
+      return new Promise((resolve) => {
+        MetadataStorage.instance.actionQueue.add(async () => {
+          resolve(await channel.sendMedia(type, form));
+        });
       });
     };
 
     const sendPhoto = async (buffer: Buffer) => {
-      MetadataStorage.instance.actionQueue.add(async () => {
-        const { width, height, type } = sizeOf(buffer);
+      return new Promise((resolve) => {
+        MetadataStorage.instance.actionQueue.add(async () => {
+          const { width, height, type } = sizeOf(buffer);
 
-        await channel.sendMedia(2, {
-          name: "picture",
-          extname: type?.toLowerCase() || "jpg",
-          file: buffer,
-          height: height || 500,
-          width: width || 500,
+          resolve(
+            await channel.sendMedia(2, {
+              name: "picture",
+              extname: type?.toLowerCase() || "jpg",
+              file: buffer,
+              height: height || 500,
+              width: width || 500,
+            })
+          );
         });
       });
     };
 
     const express = async (data: any) => {
-      await channel.searchExpress(data);
+      return channel.searchExpress(data);
     };
 
     const sendVideo = async (buffer: Buffer) => {
-      MetadataStorage.instance.actionQueue.add(() => {
-        channel.sendMedia(3, {
-          name: "video",
-          file: buffer,
-          width: 500,
-          height: 500,
-          extname: "mp4",
+      return new Promise((resolve) => {
+        MetadataStorage.instance.actionQueue.add(async () => {
+          resolve(
+            await channel.sendMedia(3, {
+              name: "video",
+              file: buffer,
+              width: 500,
+              height: 500,
+              extname: "mp4",
+            })
+          );
         });
       });
     };
 
     const sendMultiPhoto = async (buffers: Buffer[]) => {
-      MetadataStorage.instance.actionQueue.add(async () => {
-        await channel.sendMultiMedia(
-          27,
-          buffers.map((buffer) => {
-            const { width, height, type } = sizeOf(buffer);
+      return new Promise((resolve) => {
+        MetadataStorage.instance.actionQueue.add(async () => {
+          resolve(
+            await channel.sendMultiMedia(
+              27,
+              buffers.map((buffer) => {
+                const { width, height, type } = sizeOf(buffer);
 
-            return {
-              name: "picture",
-              file: buffer,
-              width: width || 500,
-              height: height || 500,
-              extname: type?.toLowerCase() || "png",
-            };
-          })
-        );
+                return {
+                  name: "picture",
+                  file: buffer,
+                  width: width || 500,
+                  height: height || 500,
+                  extname: type?.toLowerCase() || "png",
+                };
+              })
+            )
+          );
+        });
       });
     };
 
