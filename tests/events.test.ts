@@ -10,7 +10,6 @@ import {
   OpenUserPerm,
   PermGuard,
   TalkClientX,
-  timer,
 } from "../src";
 import { Command, Katalk } from "../src";
 import { Interaction } from "../src/types";
@@ -133,6 +132,6 @@ describe("Create On event", () => {
     // console.log(await auth.account.refreshAccessToken());///
     client.addAdmin("400970980");
 
-    await timer(10000000);
+    await new Promise((res) => setTimeout(res, 10000000));
   }, 10000000);
 });

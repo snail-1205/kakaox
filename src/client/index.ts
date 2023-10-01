@@ -13,14 +13,14 @@ import axios from "axios";
 import { ApiClientX } from "./api-client";
 import { schedule } from "node-cron";
 import { constructScheduleParams } from "./struct";
+export * from "./api-client";
+export * from "./struct";
 
 type TalkClientXConfig = {
   silent?: boolean;
   clientConfig?: Partial<AllConfig>;
 };
 
-export * from "./api-client";
-export * from "./struct";
 export class TalkClientX {
   constructor(config: TalkClientXConfig) {
     this._client = TalkClient.create({ ...DefaultConfiguration, ...config });
@@ -29,7 +29,6 @@ export class TalkClientX {
 
   private _client: TalkClient;
   private _silent: boolean;
-  private _loginForm: Oauth2Form | undefined;
 
   private _apiClient: ApiClientX | undefined;
   get apiClient() {
@@ -37,6 +36,7 @@ export class TalkClientX {
     throw new Error("access apiClient before build it");
   }
 
+  private _loginForm: Oauth2Form | undefined;
   private get loginForm() {
     if (this._loginForm) return this._loginForm;
     throw new Error("load loginForm before init");
@@ -113,6 +113,7 @@ export class TalkClientX {
     if (resp.success) return resp;
     throw new Error(`change nickname failed with status#${resp.status}`);
   }
+
   async changeProfilePicture(url: string) {
     const picRes = await axios.get(url, {
       responseType: "stream",

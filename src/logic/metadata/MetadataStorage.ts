@@ -5,7 +5,7 @@ import { Decorator, DefaultFunction, Root } from "../../types";
 import { XRoot } from "./Root";
 import _ from "lodash";
 import { KSchedule } from "../../decorators";
-import { ChannelGuard } from "../../utils";
+import { ChannelGuard } from "../../guards";
 
 export class MetadataStorage {
   private static _instance: MetadataStorage;

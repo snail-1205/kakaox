@@ -3,8 +3,6 @@ import { ChannelGuardOption, GuardFunction, PermGuardOption, RepeatGuardOption }
 import { MetadataStorage } from "./logic";
 import _ from "lodash";
 
-export const timer = (ms: number) => new Promise((res) => setTimeout(res, ms));
-
 export const ChannelGuard: (option: ChannelGuardOption) => GuardFunction =
   (option) =>
   async ([data, channel]: [TalkChatData, ChannelSession], next) => {
@@ -88,7 +86,7 @@ export const Debounce: (wait: number) => GuardFunction = (wait) => {
 
 export const Repeat: (option?: RepeatGuardOption) => GuardFunction =
   ({ repeat = 1, gap = 500, runOnStart = false } = {}) =>
-  async ([data, channel]: [TalkChatData, ChannelSession], next) => {
+  async ([]: [TalkChatData, ChannelSession], next) => {
     if (runOnStart) next();
     for (let a = 0; a < repeat; a++) {
       await new Promise((res) => setTimeout(res, gap));

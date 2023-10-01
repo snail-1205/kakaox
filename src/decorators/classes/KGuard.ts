@@ -1,16 +1,7 @@
 import { Decorator, GuardFunction } from "../../types";
 
 export class KGuard implements Decorator {
-  name: string;
-  key: string;
-
-  func: GuardFunction;
-
-  protected constructor(name: string, key: string, func: GuardFunction) {
-    this.name = name;
-    this.key = key;
-    this.func = func;
-  }
+  protected constructor(public name: string, public key: string, public func: GuardFunction) {}
 
   static create(name: string, key: string, func: GuardFunction): KGuard {
     return new KGuard(name, key, func);
