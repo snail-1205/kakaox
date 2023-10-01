@@ -1,5 +1,5 @@
-import { TalkChatData, ChannelSession, KakaoTalkEvent } from "@snail-1205/kakao-easy";
-import { ChannelGuardOption, GuardFunction, RepeatGuardOption } from "./types";
+import { TalkChatData, ChannelSession, KakaoTalkEvent, TalkOpenChannel } from "@snail-1205/kakao-easy";
+import { ChannelGuardOption, GuardFunction, PermGuardOption, RepeatGuardOption } from "./types";
 import { MetadataStorage } from "./logic";
 import _ from "lodash";
 
@@ -92,6 +92,17 @@ export const Repeat: (option?: RepeatGuardOption) => GuardFunction =
     if (runOnStart) next();
     for (let a = 0; a < repeat; a++) {
       await new Promise((res) => setTimeout(res, gap));
+      next();
+    }
+  };
+
+export const PermGuard: (option: PermGuardOption) => GuardFunction =
+  ({ perms }) =>
+  async ([data, channel]: [TalkChatData, ChannelSession], next) => {
+    if (!(channel instanceof TalkOpenChannel)) return;
+    const user = channel.getUserInfo(data.userId);
+    if (!user) return;
+    if (perms.includes(user.mt)) {
       next();
     }
   };

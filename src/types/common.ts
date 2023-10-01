@@ -1,4 +1,4 @@
-import { Chat, DisplayUserInfo, KakaoTalkEvent, Long } from "@snail-1205/kakao-easy";
+import { Chat, DisplayUserInfo, KakaoTalkEvent, Long, OpenUserPerm } from "@snail-1205/kakao-easy";
 import { ApiClientX } from "../client/api-client";
 import { TalkSession, MediaForm } from "@snail-1205/kakao-easy";
 
@@ -25,6 +25,10 @@ export type RepeatGuardOption = {
   repeat?: number;
   gap?: number;
   runOnStart?: boolean;
+};
+
+export type PermGuardOption = {
+  perms: OpenUserPerm[];
 };
 
 export type KatalkOption = {

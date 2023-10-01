@@ -6,8 +6,9 @@ import {
   Long,
   NumberParam,
   Oauth2Form,
-  Random,
-  Repeat,
+  OpenProfileType,
+  OpenUserPerm,
+  PermGuard,
   TalkClientX,
   timer,
 } from "../src";
@@ -57,6 +58,7 @@ class DefaultCommand {
     type: "start",
   })
   async asdfsd(interaction: Interaction) {
+    console.log(interaction.attachment);
     console.log(await interaction.send("작동중.."));
   }
 
@@ -80,6 +82,16 @@ export class UtilitiesCommand {
     send(JSON.stringify(await getReplyLog(), null, 2));
   }
 
+  @Command({ type: "hear", keyword: "!입장" })
+  async join({ getReplyLog, send }: Interaction) {
+    const res = await client.channelList.open.joinChannel("https://open.kakao.com/o/guecDsEf", {
+      ptp: OpenProfileType.KAKAO_ANON,
+      nn: "nihao",
+    });
+    send(JSON.stringify(res, null, 2));
+  }
+
+  @Guard(PermGuard({ perms: [OpenUserPerm.NONE] }))
   @Command({ type: "hear", keyword: "room" })
   async room({ getUsers, sendLong, channelId }: Interaction) {
     let txt = "";
