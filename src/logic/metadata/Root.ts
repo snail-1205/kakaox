@@ -1,12 +1,13 @@
 import { KKatalk } from "../../decorators";
-import { ChannelGuardOption, Root } from "../../types";
+import { ChannelGuardOption, Root, UserGuardOption } from "../../types";
 
 export class XRoot {
   private constructor(public name: string) {}
 
   private _prefixes: Set<string> = new Set();
 
-  channelOption: ChannelGuardOption | undefined;
+  channelOption?: ChannelGuardOption;
+  userOption?: UserGuardOption;
 
   addPrefix(prefix: string) {
     this._prefixes.add(prefix);
@@ -23,6 +24,7 @@ export class XRoot {
   setRoot(root: Root) {
     if (root instanceof KKatalk) {
       this.channelOption = root.options.channelOption;
+      this.userOption = root.options.userOption;
       if (Array.isArray(root.options.prefixes)) {
         for (const prefix of root.options.prefixes) {
           this._prefixes.add(prefix);

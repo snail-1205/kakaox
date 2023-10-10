@@ -31,10 +31,16 @@ export type PermGuardOption = {
   perms: OpenUserPerm[];
 };
 
+export type UserGuardOption = {
+  userIds: string[];
+  includes: boolean;
+};
+
 export type KatalkOption = {
   name: string;
   description?: string;
   channelOption?: ChannelGuardOption;
+  userOption?: UserGuardOption;
   prefixes: MaybeArray<string>;
 };
 

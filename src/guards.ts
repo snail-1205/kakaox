@@ -1,5 +1,12 @@
 import { TalkChatData, ChannelSession, KakaoTalkEvent, TalkOpenChannel } from "@snail-1205/kakao-easy";
-import { ChannelGuardOption, GuardFunction, MaybeArray, PermGuardOption, RepeatGuardOption } from "./types";
+import {
+  ChannelGuardOption,
+  GuardFunction,
+  MaybeArray,
+  PermGuardOption,
+  RepeatGuardOption,
+  UserGuardOption,
+} from "./types";
 import { MetadataStorage } from "./logic";
 import _ from "lodash";
 
@@ -10,11 +17,6 @@ export const ChannelGuard: (option: ChannelGuardOption) => GuardFunction =
       next();
     }
   };
-
-type UserGuardOption = {
-  userIds: string[];
-  includes: boolean;
-};
 
 export const UserGuard: (option: UserGuardOption) => GuardFunction =
   (option) =>

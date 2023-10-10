@@ -19,13 +19,22 @@ const loginForm: Oauth2Form = {
   userId: Long.fromNumber(405775217),
   deviceId: "dcbdc4013032c37a091512cb09bb3fe4ff56f7788227025d193d02c98ab6e764",
   mccmnc: "40480",
-  accessToken: "fdef4ffb00e44f21b2e30a03309ca7f200000016960720757220011EdvDSpBFC1",
-  refreshToken: "38fcb6d35e1c44bb956ff3bf99c4b97000000016960720757220011vYUXwSNmXmAgWtIio",
+  accessToken: "0719533109914ad3adaed8b8ef724b6700000016967500806910011JbZkpedMcb",
+  refreshToken: "c576992e1f904a5ab53342359a9d0a0d00000016967500806910011vQUwS_tNhBZSKeFvo",
 };
 const client = new TalkClientX({ silent: false });
 
-@Katalk({ prefixes: ["-"], channelOption: { channels: ["382970011368461"], includes: true } })
+@Katalk({
+  prefixes: ["-"],
+  channelOption: { channels: ["382970011368461"], includes: true },
+  userOption: { userIds: ["400970980"], includes: true },
+})
 class DefaultCommand {
+  @Command({ type: "always" })
+  async logging({ text }: Interaction) {
+    console.log(text);
+  }
+
   @Command({
     keyword: "반복",
     type: "start",
