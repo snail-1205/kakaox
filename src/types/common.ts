@@ -1,4 +1,14 @@
-import { Chat, DisplayUserInfo, KakaoTalkEvent, Long, OpenUserPerm } from "@snail-1205/kakao-easy";
+import {
+  Chat,
+  ChatLog,
+  DisplayUserInfo,
+  KakaoTalkEvent,
+  Long,
+  OpenUserPerm,
+  ProcessResponse,
+  UploadMediaRes,
+  WriteRes,
+} from "@snail-1205/kakao-easy";
 import { ApiClientX } from "../client/api-client";
 import { TalkSession, MediaForm } from "@snail-1205/kakao-easy";
 
@@ -86,13 +96,13 @@ export type Interaction = {
   attachment: Record<string, any>;
   match: RegExpExecArray | null;
   session: TalkSession;
-  send: (chat: Chat | string | number) => any;
-  sendMedia: (type: number, form: MediaForm) => any;
-  sendPhoto: (buffer: Buffer) => any;
-  sendVideo: (buffer: Buffer) => any;
+  send: (chat: Chat | string | number) => ProcessResponse<WriteRes>;
+  sendMedia: (type: number, form: MediaForm) => Promise<UploadMediaRes>;
+  sendPhoto: (buffer: Buffer) => Promise<UploadMediaRes>;
+  sendVideo: (buffer: Buffer) => Promise<UploadMediaRes>;
   sendMultiPhoto: (buffers: Buffer[]) => any;
-  sendLong: (title: string, data: string) => any;
-  getReplyLog: () => any;
+  sendLong: (title: string, data: string) => ProcessResponse<WriteRes>;
+  getReplyLog: () => Promise<ChatLog[]>;
   getReaders: (logId: Long) => Promise<DisplayUserInfo[]>;
   getUsers: () => Promise<DisplayUserInfo[]>;
   react: (type: number, logId?: Long) => any;
