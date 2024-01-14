@@ -88,7 +88,7 @@ export async function interactionConstructor(
         resolve(
           await channel.sendMultiMedia(
             27,
-            buffers.map((buffer) => {
+            buffers.slice(0, 30).map((buffer) => {
               const { width, height, type } = sizeOf(buffer);
 
               return {

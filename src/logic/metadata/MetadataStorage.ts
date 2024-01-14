@@ -1,5 +1,5 @@
 import type { KakaoTalkEvent } from "@snail-1205/kakao-easy";
-import { ThrottledQueue } from "../queue";
+import { AsyncThrottledQueue } from "../queue";
 import { XNode } from "./Node";
 import { Decorator, DefaultFunction, Root } from "../../types";
 import { XRoot } from "./Root";
@@ -14,7 +14,7 @@ export class MetadataStorage {
   private _nodes: Array<XNode> = [];
 
   events: [keyof KakaoTalkEvent, DefaultFunction[]][] = [];
-  actionQueue = new ThrottledQueue(500);
+  actionQueue = new AsyncThrottledQueue(500);
   locks = new Map<string, boolean>();
   admins = new Set<string>();
 

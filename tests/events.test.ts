@@ -4,6 +4,7 @@ import {
   Description,
   Guard,
   Long,
+  MetadataStorage,
   NumberParam,
   Oauth2Form,
   OpenProfileType,
@@ -12,22 +13,25 @@ import {
   TalkClientX,
 } from "../src";
 import { Command, Katalk } from "../src";
+import { AsyncThrottledQueue } from "../src/logic/queue";
 import { Interaction } from "../src/types";
 import { readFileSync } from "fs";
 
 const loginForm: Oauth2Form = {
   userId: Long.fromNumber(1),
-  deviceId: "2122803755b2990b9325bdad2f03a7cc6cf960c6baddbc2c17147eba10d387df",
+  deviceId: "dcbdc4013032c37a091512cb09bb3fe4ff56f7788227025d193d02c98ab6e764",
   mccmnc: "40480",
-  accessToken: "68d4fb9cd3c64f9c8820c5cf1511a71900000017046360053890011Hdw0lCTlD1",
-  refreshToken: "f9a7e157c429404ea45843dd3ee0844d00000017046360053890011woxTU1_5LfnvnrMqw",
+  accessToken: "59784fa6566846869f0c6dd941cdcf4b00000017052210485310011xlQjQnVLWy",
+  refreshToken: "42955e21c8c74c19b810d751d7bb6c5700000017052210485310011rcVurLjmNtCQ_ckSY",
 };
 const client = new TalkClientX({ silent: false });
+
+const queue = new AsyncThrottledQueue(1000);
 
 @Katalk({
   prefixes: ["-"],
   channelOption: { channels: ["382970011368461"], includes: true },
-  userOption: { userIds: ["400970980"], includes: true },
+  userOption: { userIds: ["400970980"], includes: false },
 })
 class DefaultCommand {
   @Command({ type: "always" })
@@ -79,6 +83,20 @@ class DefaultCommand {
 
 @Katalk({ prefixes: "-" })
 export class UtilitiesCommand {
+  @Command({ type: "start", keyword: "test" })
+  async test({ second, send }: Interaction) {
+    send(String("test"));
+    send(String("test"));
+    send(String("test"));
+    send(String("test"));
+  }
+  @Command({ type: "start", keyword: "test2" })
+  async test2({ second, send }: Interaction) {
+    MetadataStorage.instance.actionQueue.add(async () => {
+      await new Promise((res) => setTimeout(res, 5000));
+      send("test");
+    });
+  }
   @Command({ type: "start", keyword: "ev " })
   async evalaute({ second, send }: Interaction) {
     const evalValue = eval(second);

@@ -43,4 +43,39 @@ export class ThrottledQueue {
   }
 }
 
+export class AsyncThrottledQueue {
+  private _queue: AsyncQueueItem[];
+  private _loading: Promise<any> | undefined;
+
+  constructor(private _delay: number) {
+    this._queue = [];
+  }
+
+  async add(item: AsyncQueueItem) {
+    this._queue.push(item);
+    if (this._queue.length == 1 && !this._loading) this.load();
+  }
+
+  private async load() {
+    if (this._loading) {
+      await this._loading;
+    }
+    const item = this._queue.shift();
+
+    if (item) {
+      this._loading = Promise.all([
+        new Promise<void>(async (resolve) => {
+          await item();
+          this.load();
+          resolve();
+        }),
+        new Promise<void>((res) => setTimeout(res, this._delay)),
+      ]).finally(() => {
+        this._loading = undefined;
+      });
+    }
+  }
+}
+
 type QueueItem = () => void;
+type AsyncQueueItem = () => void | Promise<void>;
