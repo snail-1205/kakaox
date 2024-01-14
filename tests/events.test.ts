@@ -16,11 +16,11 @@ import { Interaction } from "../src/types";
 import { readFileSync } from "fs";
 
 const loginForm: Oauth2Form = {
-  userId: Long.fromNumber(405775217),
-  deviceId: "dcbdc4013032c37a091512cb09bb3fe4ff56f7788227025d193d02c98ab6e764",
+  userId: Long.fromNumber(1),
+  deviceId: "2122803755b2990b9325bdad2f03a7cc6cf960c6baddbc2c17147eba10d387df",
   mccmnc: "40480",
-  accessToken: "0719533109914ad3adaed8b8ef724b6700000016967500806910011JbZkpedMcb",
-  refreshToken: "c576992e1f904a5ab53342359a9d0a0d00000016967500806910011vQUwS_tNhBZSKeFvo",
+  accessToken: "68d4fb9cd3c64f9c8820c5cf1511a71900000017046360053890011Hdw0lCTlD1",
+  refreshToken: "f9a7e157c429404ea45843dd3ee0844d00000017046360053890011woxTU1_5LfnvnrMqw",
 };
 const client = new TalkClientX({ silent: false });
 
@@ -138,7 +138,7 @@ describe("Create On event", () => {
   it("check on event in metadatastorage", async () => {
     const auth = AuthApiClient.create(loginForm);
     console.log(await client.login(loginForm));
-    // console.log(await auth.account.refreshAccessToken());///
+    // console.log(await auth.account.refreshAccessToken()); ///
     client.addAdmin("400970980");
 
     await new Promise((res) => setTimeout(res, 10000000));
