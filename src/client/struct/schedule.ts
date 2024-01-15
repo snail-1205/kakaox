@@ -46,19 +46,23 @@ export async function constructScheduleParams(
 
   const sendPhoto = async (buffer: Buffer) => {
     return new Promise(async (resolve) => {
-      const { width, height, type } = sizeOf(buffer);
+      try {
+        const { width, height, type } = sizeOf(buffer);
 
-      MetadataStorage.instance.actionQueue.add(async () => {
-        resolve(
-          await channel.sendMedia(2, {
-            name: "picture",
-            extname: type?.toLowerCase() || "jpg",
-            file: buffer,
-            height: height || 500,
-            width: width || 500
-          })
-        );
-      });
+        MetadataStorage.instance.actionQueue.add(async () => {
+          resolve(
+            await channel.sendMedia(2, {
+              name: "picture",
+              extname: type?.toLowerCase() || "jpg",
+              file: buffer,
+              height: height || 500,
+              width: width || 500
+            })
+          );
+        });
+      } catch (error) {
+        console.log(error);
+      }
     });
   };
 
@@ -84,17 +88,21 @@ export async function constructScheduleParams(
         resolve(
           await channel.sendMultiMedia(
             27,
-            buffers.map((buffer) => {
-              const { width, height, type } = sizeOf(buffer);
+            buffers
+              .map((buffer) => {
+                try {
+                  const { width, height, type } = sizeOf(buffer);
 
-              return {
-                name: "picture",
-                file: buffer,
-                width: width || 500,
-                height: height || 500,
-                extname: type?.toLowerCase() || "png"
-              };
-            })
+                  return {
+                    name: "picture",
+                    file: buffer,
+                    width: width || 500,
+                    height: height || 500,
+                    extname: type?.toLowerCase() || "png"
+                  };
+                } catch (error) {}
+              })
+              .filter((v) => v !== undefined) as MediaForm[]
           )
         );
       });

@@ -32,7 +32,7 @@ export async function interactionConstructor(
           resolve(
             await channel.sendChat({
               text: title,
-              attachment: { path: res.result.path, sd: true },
+              attachment: { path: res.result.path, sd: true }
             } as any)
           );
         }
@@ -51,17 +51,21 @@ export async function interactionConstructor(
   const sendPhoto = async (buffer: Buffer) => {
     return new Promise((resolve) => {
       MetadataStorage.instance.actionQueue.add(async () => {
-        const { width, height, type } = sizeOf(buffer);
+        try {
+          const { width, height, type } = sizeOf(buffer);
 
-        resolve(
-          await channel.sendMedia(2, {
-            name: "picture",
-            extname: type?.toLowerCase() || "jpg",
-            file: buffer,
-            height: height || 500,
-            width: width || 500,
-          })
-        );
+          resolve(
+            await channel.sendMedia(2, {
+              name: "picture",
+              extname: type?.toLowerCase() || "jpg",
+              file: buffer,
+              height: height || 500,
+              width: width || 500
+            })
+          );
+        } catch (error) {
+          console.log(error);
+        }
       });
     });
   };
@@ -79,7 +83,7 @@ export async function interactionConstructor(
             file: buffer,
             width: 500,
             height: 500,
-            extname: "mp4",
+            extname: "mp4"
           })
         );
       });
@@ -92,17 +96,21 @@ export async function interactionConstructor(
         resolve(
           await channel.sendMultiMedia(
             27,
-            buffers.slice(0, 30).map((buffer) => {
-              const { width, height, type } = sizeOf(buffer);
+            buffers
+              .map((buffer) => {
+                try {
+                  const { width, height, type } = sizeOf(buffer);
 
-              return {
-                name: "picture",
-                file: buffer,
-                width: width || 500,
-                height: height || 500,
-                extname: type?.toLowerCase() || "png",
-              };
-            })
+                  return {
+                    name: "picture",
+                    file: buffer,
+                    width: width || 500,
+                    height: height || 500,
+                    extname: type?.toLowerCase() || "png"
+                  };
+                } catch (error) {}
+              })
+              .filter((v) => v !== undefined) as MediaForm[]
           )
         );
       });
@@ -159,6 +167,6 @@ export async function interactionConstructor(
     getUsers,
     react,
     share,
-    express,
+    express
   };
 }
