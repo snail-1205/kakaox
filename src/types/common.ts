@@ -7,7 +7,7 @@ import {
   OpenUserPerm,
   ProcessResponse,
   UploadMediaRes,
-  WriteRes,
+  WriteRes
 } from "@snail-1205/kakao-easy";
 import { ApiClientX } from "../client/api-client";
 import { TalkSession, MediaForm } from "@snail-1205/kakao-easy";
@@ -26,6 +26,7 @@ export type EventOptions = {
 
 type CommandType = "start" | "hear" | "include" | "always" | "match";
 
+//Gaurds
 export type ChannelGuardOption = {
   channels: string[];
   includes: boolean;
@@ -44,6 +45,10 @@ export type PermGuardOption = {
 export type UserGuardOption = {
   userIds: string[];
   includes: boolean;
+};
+
+export type ChatTypeGuardOption = {
+  type: MaybeArray<number>;
 };
 
 export type KatalkOption = {

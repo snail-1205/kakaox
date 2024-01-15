@@ -3,7 +3,7 @@ import {
   AuthApiClient,
   MoimApiClient,
   Oauth2Form,
-  ServiceApiClient,
+  ServiceApiClient
 } from "@snail-1205/kakao-easy";
 
 export class ApiClientX {

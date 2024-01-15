@@ -5,7 +5,7 @@ import {
   Oauth2Form,
   ProcessResponse,
   TalkClient,
-  UpdateStatusMessageResponse,
+  UpdateStatusMessageResponse
 } from "@snail-1205/kakao-easy";
 import { MetadataStorage } from "../logic";
 import _ from "lodash";
@@ -62,12 +62,12 @@ export class TalkClientX {
       return {
         success: true,
         status: res.status,
-        result: res.result,
+        result: res.result
       };
     }
     return {
       success: false,
-      status: res.status,
+      status: res.status
     };
   }
 
@@ -99,7 +99,7 @@ export class TalkClientX {
                 return prefixArray.map((p) => `${p}${k}`);
               })
               .flat(),
-            description: v.description!,
+            description: v.description!
           };
         });
       if (array.length !== 0) map.set(root.name, array);
@@ -116,7 +116,7 @@ export class TalkClientX {
 
   async changeProfilePicture(url: string) {
     const picRes = await axios.get(url, {
-      responseType: "stream",
+      responseType: "stream"
     });
 
     const res = await this.apiClient.attachment.uploadProfileImage(picRes.data);
@@ -134,7 +134,7 @@ export class TalkClientX {
       return {
         success: response.success,
         status: response.status,
-        result: response.result,
+        result: response.result
       };
     }
     throw new Error(`refresh kakao token failed with status#${response.status}`);
@@ -147,7 +147,7 @@ export class TalkClientX {
         fns.forEach((fn) => {
           fn(...params, {
             api: this.apiClient,
-            session: this._client.session,
+            session: this._client.session
           });
         });
       });
@@ -161,7 +161,7 @@ export class TalkClientX {
         descriptor(
           await constructScheduleParams(this._client, channel, {
             api: this.apiClient,
-            session: this._client.session,
+            session: this._client.session
           })
         );
       };
@@ -192,7 +192,7 @@ export class TalkClientX {
             if (!structure.schedule) return;
             const job = schedule(structure.schedule, loopChannels, {
               timezone: "Asia/Seoul",
-              runOnInit: structure.startNow,
+              runOnInit: structure.startNow
             });
             job.start();
           }

@@ -28,7 +28,7 @@ export async function constructScheduleParams(
           resolve(
             await channel.sendChat({
               text: title,
-              attachment: { path: res.result.path, sd: true },
+              attachment: { path: res.result.path, sd: true }
             } as any)
           );
         });
@@ -55,7 +55,7 @@ export async function constructScheduleParams(
             extname: type?.toLowerCase() || "jpg",
             file: buffer,
             height: height || 500,
-            width: width || 500,
+            width: width || 500
           })
         );
       });
@@ -71,7 +71,7 @@ export async function constructScheduleParams(
             file: buffer,
             width: 500,
             height: 500,
-            extname: "mp4",
+            extname: "mp4"
           })
         );
       });
@@ -92,7 +92,7 @@ export async function constructScheduleParams(
                 file: buffer,
                 width: width || 500,
                 height: height || 500,
-                extname: type?.toLowerCase() || "png",
+                extname: type?.toLowerCase() || "png"
               };
             })
           )
@@ -110,6 +110,6 @@ export async function constructScheduleParams(
     sendVideo,
     sendMultiPhoto,
     channelId: channel.channelId.toString(),
-    channelName: channel.getDisplayName(),
+    channelName: channel.getDisplayName()
   };
 }
