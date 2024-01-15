@@ -73,6 +73,7 @@ export type CommandOptions = {
 };
 
 export type ScheduleProps = {
+  deleteChat: (logId: string) => any;
   send: (chat: Chat | string) => any;
   sendMedia: (type: number, form: MediaForm) => any;
   sendPhoto: (buffer: Buffer) => any;

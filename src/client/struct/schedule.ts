@@ -1,4 +1,4 @@
-import { ChannelSession, Chat, MediaForm, TalkClient } from "@snail-1205/kakao-easy";
+import { ChannelSession, Chat, Long, MediaForm, TalkClient } from "@snail-1205/kakao-easy";
 import { ClientProps, ScheduleProps } from "../../types";
 import { MetadataStorage } from "../../logic";
 import sizeOf from "image-size";
@@ -8,6 +8,10 @@ export async function constructScheduleParams(
   channel: ChannelSession,
   { api }: ClientProps
 ): Promise<ScheduleProps> {
+  const deleteChat = async (logId: string) => {
+    return channel.deleteChat(new Long(logId));
+  };
+
   const send = async (chat: Chat | string) => {
     return new Promise((resolve) => {
       MetadataStorage.instance.actionQueue.add(async () => {
@@ -98,6 +102,7 @@ export async function constructScheduleParams(
   };
 
   return {
+    deleteChat,
     send,
     sendLong,
     sendMedia,

@@ -20,6 +20,10 @@ export async function interactionConstructor(
     });
   };
 
+  const deleteChat = async (logId: string) => {
+    return await channel.deleteChat(new Long(logId));
+  };
+
   const sendLong = async (title: string, data: string) => {
     return new Promise((resolve) => {
       MetadataStorage.instance.actionQueue.add(async () => {
@@ -143,6 +147,7 @@ export async function interactionConstructor(
     channelName: channel.getDisplayName(),
     attachment: data.attachment(),
     session,
+    deleteChat,
     send,
     sendLong,
     sendMedia,
