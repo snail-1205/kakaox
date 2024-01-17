@@ -85,6 +85,8 @@ export type ScheduleProps = {
   sendVideo: (buffer: Buffer) => any;
   sendMultiPhoto: (buffers: Buffer[]) => any;
   sendLong: (title: string, data: string) => any;
+  getPosts: () => Promise<any>;
+  getPost: (postId: string) => Promise<any>;
   channelId: string;
   channelName: string;
 };
@@ -111,6 +113,8 @@ export type Interaction = {
   getReplyLog: () => Promise<ChatLog[]>;
   getReaders: (logId: Long) => Promise<DisplayUserInfo[]>;
   getUsers: () => Promise<DisplayUserInfo[]>;
+  getPosts: () => Promise<any>;
+  getPost: (postId: string) => Promise<any>;
   react: (type: number, logId?: Long) => any;
   share: (linkId: string) => any;
   express: (data: any) => any;

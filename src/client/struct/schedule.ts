@@ -1,4 +1,4 @@
-import { ChannelSession, Chat, Long, MediaForm, TalkClient } from "@snail-1205/kakao-easy";
+import { ChannelSession, Chat, Long, MediaForm, TalkClient, TalkOpenChannel } from "@snail-1205/kakao-easy";
 import { ClientProps, ScheduleProps } from "../../types";
 import { MetadataStorage } from "../../logic";
 import sizeOf from "image-size";
@@ -8,6 +8,8 @@ export async function constructScheduleParams(
   channel: ChannelSession,
   { api }: ClientProps
 ): Promise<ScheduleProps> {
+  const linkId = channel instanceof TalkOpenChannel ? channel.info.li.toString() : undefined;
+
   const deleteChat = async (logId: string) => {
     return channel.deleteChat(new Long(logId));
   };
@@ -109,6 +111,14 @@ export async function constructScheduleParams(
     });
   };
 
+  const getPosts = async () => {
+    return api.moim.getPosts(channel.channelId.toString(), linkId);
+  };
+
+  const getPost = async (postId: string) => {
+    return api.moim.getPost(postId, linkId);
+  };
+
   return {
     deleteChat,
     send,
@@ -117,6 +127,8 @@ export async function constructScheduleParams(
     sendPhoto,
     sendVideo,
     sendMultiPhoto,
+    getPosts,
+    getPost,
     channelId: channel.channelId.toString(),
     channelName: channel.getDisplayName()
   };

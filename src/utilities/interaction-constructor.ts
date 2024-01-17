@@ -1,4 +1,4 @@
-import { TalkChatData, ChannelSession, Chat, MediaForm, Long } from "@snail-1205/kakao-easy";
+import { TalkChatData, ChannelSession, Chat, MediaForm, Long, TalkOpenChannel } from "@snail-1205/kakao-easy";
 import { ClientProps } from "../types";
 import { MetadataStorage, fromSecondString } from "../logic";
 import { KCommand } from "../decorators";
@@ -11,6 +11,7 @@ export async function interactionConstructor(
   { api, session }: ClientProps
 ): Promise<any> {
   const user = channel.getAllUserInfo().find((v) => v.userId.eq(data.userId));
+  const linkId = channel instanceof TalkOpenChannel ? channel.info.li.toString() : undefined;
 
   const send = async (chat: Chat | string | number) => {
     return new Promise((resolve) => {
@@ -140,6 +141,14 @@ export async function interactionConstructor(
     return api.moim.share(linkId);
   };
 
+  const getPosts = async () => {
+    return api.moim.getPosts(channel.channelId.toString(), linkId);
+  };
+
+  const getPost = async (postId: string) => {
+    return api.moim.getPost(postId, linkId);
+  };
+
   const match = command.option.type == "match" ? (command.option.keyword as RegExp).exec(data.text) : null;
 
   return {
@@ -165,6 +174,8 @@ export async function interactionConstructor(
     getReplyLog,
     getReaders,
     getUsers,
+    getPosts,
+    getPost,
     react,
     share,
     express
