@@ -153,12 +153,12 @@ export async function interactionConstructor(
 
   return {
     second: fromSecondString(data.text),
-    text: data.text,
+    text: data?.text,
     match,
-    type: data.chat.type,
-    userId: data.userId.toString(),
+    type: data.chat?.type,
+    userId: data.userId?.toString(),
     nickname: user?.nickName || "no name",
-    logId: data.logId.toString(),
+    logId: data.logId?.toString(),
     sendAt: data.sendAt,
     channelId: channel.channelId.toString(),
     channelName: channel.getDisplayName(),
