@@ -87,7 +87,13 @@ export class MetadataStorage {
         const { channelOption, userOption } = root;
 
         channelOption &&
-          node.guards.push(ChannelGuard({ channels: channelOption.channels, includes: channelOption.includes }));
+          node.guards.push(
+            ChannelGuard({
+              channels: channelOption.channels,
+              includes: channelOption.includes,
+              open: channelOption.open
+            })
+          );
         userOption && node.guards.push(UserGuard({ userIds: userOption.userIds, includes: userOption.includes }));
       }
 

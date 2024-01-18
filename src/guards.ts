@@ -13,7 +13,9 @@ import _ from "lodash";
 export const ChannelGuard: (option: ChannelGuardOption) => GuardFunction =
   (option) =>
   async ([data, channel]: [TalkChatData, ChannelSession], next) => {
-    if (option.includes == option.channels.some((v) => channel.channelId.toString() == v)) {
+    const openGuard = option.open == channel.isOpenChat();
+
+    if (option.includes == option.channels.some((v) => channel.channelId.toString() == v) && openGuard) {
       next();
     }
   };
@@ -96,7 +98,7 @@ export const PermGuard: (option: PermGuardOption) => GuardFunction =
   ({ perms }) =>
   async ([data, channel]: [TalkChatData, ChannelSession], next) => {
     if (!(channel instanceof TalkOpenChannel)) return;
-    const user = channel.getUserInfo(data.userId);
+    const user = (channel as TalkOpenChannel).getUserInfo(data.userId);
     if (!user) return;
     if (perms.includes(user.mt)) {
       next();

@@ -30,6 +30,7 @@ type CommandType = "start" | "hear" | "include" | "always" | "match";
 export type ChannelGuardOption = {
   channels: string[];
   includes: boolean;
+  open?: boolean;
 };
 
 export type RepeatGuardOption = {
