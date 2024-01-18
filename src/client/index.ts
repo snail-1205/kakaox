@@ -36,6 +36,10 @@ export class TalkClientX {
     throw new Error("access apiClient before build it");
   }
 
+  get session() {
+    return this._client.session;
+  }
+
   private _loginForm: Oauth2Form | undefined;
   private get loginForm() {
     if (this._loginForm) return this._loginForm;
