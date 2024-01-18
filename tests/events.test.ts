@@ -156,7 +156,7 @@ describe("Create On event", () => {
   it("check on event in metadatastorage", async () => {
     const auth = AuthApiClient.create(loginForm);
     console.log(await client.login(loginForm));
-    // console.log(await auth.account.refreshAccessToken()); ///
+    // console.log(await auth.account.refreshAccessToken());
     client.addAdmin("400970980");
 
     await new Promise((res) => setTimeout(res, 10000000));

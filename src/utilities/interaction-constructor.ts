@@ -10,7 +10,7 @@ export async function interactionConstructor(
   channel: ChannelSession,
   { api, session }: ClientProps
 ): Promise<any> {
-  const user = channel.getAllUserInfo().find((v) => v.userId.eq(data.userId));
+  const user = channel.getAllUserInfo().find((v: any) => data.userId.eq(v));
   const linkId = channel instanceof TalkOpenChannel ? channel.info.li.toString() : undefined;
 
   const send = async (chat: Chat | string | number) => {
