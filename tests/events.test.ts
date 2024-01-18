@@ -10,7 +10,7 @@ import {
   OpenProfileType,
   OpenUserPerm,
   PermGuard,
-  TalkClientX,
+  TalkClientX
 } from "../src";
 import { Command, Katalk } from "../src";
 import { AsyncThrottledQueue } from "../src/logic/queue";
@@ -22,7 +22,7 @@ const loginForm: Oauth2Form = {
   deviceId: "dcbdc4013032c37a091512cb09bb3fe4ff56f7788227025d193d02c98ab6e764",
   mccmnc: "40480",
   accessToken: "59784fa6566846869f0c6dd941cdcf4b00000017052210485310011xlQjQnVLWy",
-  refreshToken: "42955e21c8c74c19b810d751d7bb6c5700000017052210485310011rcVurLjmNtCQ_ckSY",
+  refreshToken: "42955e21c8c74c19b810d751d7bb6c5700000017052210485310011rcVurLjmNtCQ_ckSY"
 };
 const client = new TalkClientX({ silent: false });
 
@@ -31,7 +31,7 @@ const queue = new AsyncThrottledQueue(1000);
 @Katalk({
   prefixes: ["-"],
   channelOption: { channels: ["382970011368461"], includes: true },
-  userOption: { userIds: ["400970980"], includes: false },
+  userOption: { userIds: ["400970980"], includes: false }
 })
 class DefaultCommand {
   @Command({ type: "always" })
@@ -41,7 +41,7 @@ class DefaultCommand {
 
   @Command({
     keyword: "반복",
-    type: "start",
+    type: "start"
   })
   async 반복(interaction: Interaction, @NumberParam({ default: 3 }) num: number) {
     for (let a = 0; a < num; a++) {
@@ -51,14 +51,14 @@ class DefaultCommand {
 
   @Command({
     keyword: "photo",
-    type: "start",
+    type: "start"
   })
   async onMessage(interaction: Interaction) {
     interaction.sendPhoto(readFileSync("./tests/dakio.jpg"));
   }
 
   @Command({
-    keyword: "video",
+    keyword: "video"
   })
   async video(interaction: Interaction) {
     interaction.sendVideo(readFileSync("./tests/dudu.mp4"));
@@ -67,7 +67,7 @@ class DefaultCommand {
   @Guard(Debounce(500))
   @Command({
     keyword: "debounce",
-    type: "start",
+    type: "start"
   })
   async asdfsd(interaction: Interaction) {
     console.log(interaction.attachment);
@@ -112,7 +112,7 @@ export class UtilitiesCommand {
   async join({ getReplyLog, send }: Interaction) {
     const res = await client.channelList.open.joinChannel("https://open.kakao.com/o/guecDsEf", {
       ptp: OpenProfileType.KAKAO_ANON,
-      nn: "nihao",
+      nn: "nihao"
     });
     send(JSON.stringify(res, null, 2));
   }
@@ -132,7 +132,7 @@ export class UtilitiesCommand {
   async userguard({ send, session }: Interaction) {
     const joinInfoRes = await session.request("JOININFO", {
       lu: "https://open.kakao.com/o/gW32n9Cb",
-      ref: "EW",
+      ref: "EW"
     });
     send(JSON.stringify(joinInfoRes, null, 2));
   }
