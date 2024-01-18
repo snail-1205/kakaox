@@ -28,8 +28,8 @@ type CommandType = "start" | "hear" | "include" | "always" | "match";
 
 //Gaurds
 export type ChannelGuardOption = {
-  channels: string[];
-  includes: boolean;
+  channels?: string[];
+  includes?: boolean;
   open?: boolean;
 };
 

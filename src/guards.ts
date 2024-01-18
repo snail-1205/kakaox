@@ -15,7 +15,10 @@ export const ChannelGuard: (option: ChannelGuardOption) => GuardFunction =
   async ([data, channel]: [TalkChatData, ChannelSession], next) => {
     const openGuard = option.open == channel.isOpenChat();
 
-    if (option.includes == option.channels.some((v) => channel.channelId.toString() == v) && openGuard) {
+    if (
+      (!option.channels || option.includes == option.channels.some((v) => channel.channelId.toString() == v)) &&
+      openGuard
+    ) {
       next();
     }
   };

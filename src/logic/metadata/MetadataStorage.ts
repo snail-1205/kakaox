@@ -90,7 +90,7 @@ export class MetadataStorage {
           node.guards.push(
             ChannelGuard({
               channels: channelOption.channels,
-              includes: channelOption.includes,
+              includes: channelOption.includes ?? true,
               open: channelOption.open
             })
           );
