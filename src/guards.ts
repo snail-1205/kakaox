@@ -13,7 +13,7 @@ import _ from "lodash";
 export const ChannelGuard: (option: ChannelGuardOption) => GuardFunction =
   (option) =>
   async ([data, channel]: [TalkChatData, ChannelSession], next) => {
-    const openGuard = !!!option.open || option.open == channel.isOpenChat();
+    const openGuard = option.open == undefined || option.open == channel.isOpenChat();
 
     if (
       (!option.channels || option.includes == option.channels.some((v) => channel.channelId.toString() == v)) &&
