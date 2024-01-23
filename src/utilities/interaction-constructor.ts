@@ -120,7 +120,6 @@ export async function interactionConstructor(
 
   const getReplyLog = async () => {
     const logId = new Long((data.attachment() as any).src_logId.value);
-    console.log(logId.subtract(1));
     const res = await channel.getChatListFrom(logId.subtract(1));
     return res[0];
   };
