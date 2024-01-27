@@ -2,42 +2,42 @@ import { KKatalk } from "../../decorators";
 import { ChannelGuardOption, Root, UserGuardOption } from "../../types";
 
 export class XRoot {
-  private constructor(public name: string) {}
+    private constructor(public name: string) {}
 
-  private _prefixes: Set<string> = new Set();
+    private _prefixes: Set<string> = new Set();
 
-  channelOption?: ChannelGuardOption;
-  userOption?: UserGuardOption;
+    channelOption?: ChannelGuardOption;
+    userOption?: UserGuardOption;
 
-  addPrefix(prefix: string) {
-    this._prefixes.add(prefix);
-  }
-
-  deletePrefix(prefix: string) {
-    this._prefixes.delete(prefix);
-  }
-
-  get prefix() {
-    return this._prefixes;
-  }
-
-  setRoot(root: Root) {
-    if (root instanceof KKatalk) {
-      this.channelOption = root.options.channelOption;
-      this.userOption = root.options.userOption;
-      if (Array.isArray(root.options.prefixes)) {
-        for (const prefix of root.options.prefixes) {
-          this._prefixes.add(prefix);
-        }
-      } else {
-        this._prefixes.add(root.options.prefixes);
-      }
+    addPrefix(prefix: string) {
+        this._prefixes.add(prefix);
     }
 
-    return this;
-  }
+    deletePrefix(prefix: string) {
+        this._prefixes.delete(prefix);
+    }
 
-  static create(name: string) {
-    return new XRoot(name);
-  }
+    get prefix() {
+        return this._prefixes;
+    }
+
+    setRoot(root: Root) {
+        if (root instanceof KKatalk) {
+            this.channelOption = root.options.channelOption;
+            this.userOption = root.options.userOption;
+            if (Array.isArray(root.options.prefixes)) {
+                for (const prefix of root.options.prefixes) {
+                    this._prefixes.add(prefix);
+                }
+            } else {
+                this._prefixes.add(root.options.prefixes);
+            }
+        }
+
+        return this;
+    }
+
+    static create(name: string) {
+        return new XRoot(name);
+    }
 }

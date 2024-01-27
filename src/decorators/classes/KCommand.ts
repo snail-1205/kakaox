@@ -4,51 +4,51 @@ import { Awaitable, ClientProps, CommandOptions, Decorator, DefaultFunction, Par
 import { interactionConstructor } from "../../utilities";
 
 export class KCommand extends Method implements Decorator {
-  public prefixes: string[] = [];
-  public keywords: string[] = [];
-  public parsers: [number, ParserFunction][] = [];
+    public prefixes: string[] = [];
+    public keywords: string[] = [];
+    public parsers: [number, ParserFunction][] = [];
 
-  protected constructor(
-    public option: CommandOptions,
-    public name: string,
-    public key: string,
-    descriptor: DefaultFunction
-  ) {
-    super(descriptor);
-  }
+    protected constructor(
+        public option: CommandOptions,
+        public name: string,
+        public key: string,
+        descriptor: DefaultFunction
+    ) {
+        super(descriptor);
+    }
 
-  static create(option: CommandOptions, name: string, key: string, descriptor: DefaultFunction): KCommand {
-    return new KCommand(option, name, key, descriptor);
-  }
+    static create(option: CommandOptions, name: string, key: string, descriptor: DefaultFunction): KCommand {
+        return new KCommand(option, name, key, descriptor);
+    }
 
-  addPrefix(prefix: string) {
-    this.prefixes.push(prefix);
-  }
+    addPrefix(prefix: string) {
+        this.prefixes.push(prefix);
+    }
 
-  get execute() {
-    return (data: TalkChatData, channel: ChannelSession, props: ClientProps): Awaitable<unknown> => {
-      return this.getFunction()(data, channel, props);
-    };
-  }
+    get execute() {
+        return (data: TalkChatData, channel: ChannelSession, props: ClientProps): Awaitable<unknown> => {
+            return this.getFunction()(data, channel, props);
+        };
+    }
 
-  override getFunction() {
-    return async (data: TalkChatData, channel: ChannelSession, props: ClientProps) => {
-      const interaction = await this.parseParams(data, channel, props);
-      const params = Array.from({ length: this.parsers.length + 1 });
-      for (const [index, parser] of this.parsers) {
-        const payload = parser([data, channel]);
-        if (!payload) return;
-        params[index] = payload;
-      }
-      for (const index in params) {
-        if (!params[index]) params[index] = interaction;
-      }
+    override getFunction() {
+        return async (data: TalkChatData, channel: ChannelSession, props: ClientProps) => {
+            const interaction = await this.parseParams(data, channel, props);
+            const params = Array.from({ length: this.parsers.length + 1 });
+            for (const [index, parser] of this.parsers) {
+                const payload = parser([data, channel]);
+                if (!payload) return;
+                params[index] = payload;
+            }
+            for (const index in params) {
+                if (!params[index]) params[index] = interaction;
+            }
 
-      await this.mainFn(...params);
-    };
-  }
+            await this.mainFn(...params);
+        };
+    }
 
-  async parseParams(data: TalkChatData, channel: ChannelSession, clientProps: ClientProps): Promise<any> {
-    return interactionConstructor(this, data, channel, clientProps);
-  }
+    async parseParams(data: TalkChatData, channel: ChannelSession, clientProps: ClientProps): Promise<any> {
+        return interactionConstructor(this, data, channel, clientProps);
+    }
 }
