@@ -1,11 +1,11 @@
 {
     "name": "@snail-1205/kakaox",
-    "version": "1.4.3",
+    "version": "1.4.4",
     "description": "kakao bot framework with decorator",
     "main": "build/index.js",
     "types": "build/index.d.ts",
     "scripts": {
-        "build": "tsc",
+        "build": "rmdir /s /q build && tsc",
         "test": "jest --detectOpenHandles --silent=false"
     },
     "keywords": [],
