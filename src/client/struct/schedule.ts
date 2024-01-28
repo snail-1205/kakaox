@@ -119,7 +119,11 @@ export async function constructScheduleParams(
         return api.moim.getPost(postId, linkId);
     };
 
-    const getUsers = async () => {
+    const getUser = (userId: string) => {
+        return channel.getUserInfo(Long.fromString(userId));
+    };
+
+    const getUsers = () => {
         return channel.getAllUserInfo();
     };
 
@@ -135,6 +139,7 @@ export async function constructScheduleParams(
         session: client.session,
         channelId: channel.channelId.toString(),
         channelName: channel.getDisplayName(),
+        getUser,
         getUsers,
         share,
         express,

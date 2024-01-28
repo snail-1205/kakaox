@@ -120,7 +120,11 @@ export class CommonChannelWrapper {
         return this._channel.getReaders(logId);
     }
 
-    async getUsers() {
+    getUser(userId: string) {
+        return this._channel.getUserInfo(Long.fromString(userId));
+    }
+
+    getUsers() {
         return this._channel.getAllUserInfo();
     }
 

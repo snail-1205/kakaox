@@ -128,7 +128,11 @@ export async function interactionConstructor(
         return channel.getReaders(logId);
     };
 
-    const getUsers = async () => {
+    const getUser = (userId: string) => {
+        return channel.getUserInfo(Long.fromString(userId));
+    };
+
+    const getUsers = () => {
         return channel.getAllUserInfo();
     };
 
@@ -172,6 +176,7 @@ export async function interactionConstructor(
         sendMultiPhoto,
         getReplyLog,
         getReaders,
+        getUser,
         getUsers,
         getPosts,
         getPost,
