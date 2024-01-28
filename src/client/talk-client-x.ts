@@ -2,6 +2,7 @@ import {
     AllConfig,
     ChannelSession,
     DefaultConfiguration,
+    Long,
     Oauth2Form,
     ProcessResponse,
     TalkClient,
@@ -13,6 +14,7 @@ import axios from "axios";
 import { ApiClientX } from "./api-client";
 import { schedule } from "node-cron";
 import { constructScheduleParams } from "./struct";
+import { NormalChannelWrapper, OpenChannelWrapper } from "../utilities";
 
 type TalkClientXConfig = {
     silent?: boolean;
@@ -75,6 +77,20 @@ export class TalkClientX {
 
     get channelList() {
         return this._client.channelList;
+    }
+
+    getNormalChannel(channelId: string) {
+        const normalChannel = this._client.channelList.normal.get(Long.fromString(channelId));
+        if (normalChannel) {
+            return new NormalChannelWrapper(normalChannel, this.apiClient);
+        }
+    }
+
+    getOpenChannel(channelId: string) {
+        const openChannel = this._client.channelList.open.get(Long.fromString(channelId));
+        if (openChannel) {
+            return new OpenChannelWrapper(openChannel, this.apiClient);
+        }
     }
 
     addAdmin(userId: string) {

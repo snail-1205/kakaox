@@ -22,7 +22,7 @@ export async function interactionConstructor(
     };
 
     const deleteChat = async (logId: string) => {
-        return await channel.deleteChat(new Long(logId));
+        return channel.deleteChat(new Long(logId));
     };
 
     const sendLong = async (title: string, data: string) => {
@@ -50,7 +50,7 @@ export async function interactionConstructor(
     };
 
     const sendPhoto = async (buffer: Buffer) => {
-        return new Promise((resolve) => {
+        return new Promise((resolve, reject) => {
             MetadataStorage.instance.actionQueue.add(async () => {
                 try {
                     const { width, height, type } = sizeOf(buffer);
@@ -65,7 +65,7 @@ export async function interactionConstructor(
                         })
                     );
                 } catch (error) {
-                    console.log(error);
+                    reject(error);
                 }
             });
         });
