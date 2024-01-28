@@ -112,6 +112,21 @@ export class MetadataStorage {
 
     private buildOns() {
         for (const node of this._nodes.filter((v) => v.on)) {
+            const root = this._roots.get(node.name);
+            if (root) {
+                const { channelOption, userOption } = root;
+
+                channelOption &&
+                    node.guards.push(
+                        ChannelGuard({
+                            channels: channelOption.channels,
+                            includes: channelOption.includes ?? true,
+                            open: channelOption.open
+                        })
+                    );
+                userOption &&
+                    node.guards.push(UserGuard({ userIds: userOption.userIds, includes: userOption.includes }));
+            }
             const target = this.events.find((v) => v[0] == node.on!.event);
             if (target) {
                 target[1].push(node.getGuardFunction(node.on!.execute));
