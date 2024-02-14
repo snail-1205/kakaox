@@ -52,52 +52,65 @@ export async function interactionConstructor(
 
     const sendPhoto = async (buffers: MaybeArray<Buffer>) => {
         const arrayBuffers = Array.isArray(buffers) ? buffers : [buffers];
+
+        const results: any[] = [];
+
         return new Promise(async (resolve) => {
             try {
                 const bufferArray = _.chunk(arrayBuffers, 30);
 
                 for (const shortArr of bufferArray) {
                     if (shortArr.length > 1) {
-                        MetadataStorage.instance.actionQueue.add(async () => {
-                            resolve(
-                                await channel.sendMultiMedia(
-                                    27,
-                                    shortArr
-                                        .map((buffer) => {
-                                            try {
-                                                const { width, height, type } = sizeOf(buffer);
+                        const result = await new Promise((res) => {
+                            MetadataStorage.instance.actionQueue.add(async () => {
+                                res(
+                                    await channel.sendMultiMedia(
+                                        27,
+                                        shortArr
+                                            .map((buffer) => {
+                                                try {
+                                                    const { width, height, type } = sizeOf(buffer);
 
-                                                return {
-                                                    name: "picture",
-                                                    file: buffer,
-                                                    width: width || 500,
-                                                    height: height || 500,
-                                                    extname: type?.toLowerCase() || "png"
-                                                };
-                                            } catch (error) {}
-                                        })
-                                        .filter((v) => v !== undefined) as MediaForm[]
-                                )
-                            );
+                                                    return {
+                                                        name: "picture",
+                                                        file: buffer,
+                                                        width: width || 500,
+                                                        height: height || 500,
+                                                        extname: type?.toLowerCase() || "png"
+                                                    };
+                                                } catch (error) {}
+                                            })
+                                            .filter((v) => v !== undefined) as MediaForm[]
+                                    )
+                                );
+                            });
                         });
+                        results.push(result);
                     } else {
-                        MetadataStorage.instance.actionQueue.add(async () => {
-                            const buf = shortArr[0];
-                            if (!buf) return;
-                            const { width, height, type } = sizeOf(buf);
+                        const result = await new Promise((res) => {
+                            MetadataStorage.instance.actionQueue.add(async () => {
+                                const buf = shortArr[0];
+                                if (!buf) return;
+                                const { width, height, type } = sizeOf(buf);
 
-                            resolve(
-                                await channel.sendMedia(2, {
-                                    name: "picture",
-                                    file: buf,
-                                    width: width || 500,
-                                    height: height || 500,
-                                    extname: type?.toLowerCase() || "png"
-                                })
-                            );
+                                res(
+                                    await channel.sendMedia(2, {
+                                        name: "picture",
+                                        file: buf,
+                                        width: width || 500,
+                                        height: height || 500,
+                                        extname: type?.toLowerCase() || "png"
+                                    })
+                                );
+                            });
                         });
+
+                        results.push(result);
                     }
+                    await new Promise((res) => setTimeout(res, 500));
                 }
+
+                resolve(results);
             } catch (error) {
                 console.log(error);
             }
