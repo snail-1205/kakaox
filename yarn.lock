@@ -576,10 +576,10 @@
   dependencies:
     "@sinonjs/commons" "^3.0.0"
 
-"@snail-1205/kakao-easy@^1.0.27":
-  version "1.0.27"
-  resolved "https://registry.yarnpkg.com/@snail-1205/kakao-easy/-/kakao-easy-1.0.27.tgz#53fba4c07c178e73baa81921201a737f1d439d49"
-  integrity sha512-vwDlHJS1Oj4a0weZC1vKmA/PO/SR/RD/GRvh8bMhQk/j9HtnK55k4DdDQDFVtWvwlox+uBD2bv7kASR2l5ELIQ==
+"@snail-1205/kakao-easy@^1.0.33":
+  version "1.0.33"
+  resolved "https://registry.yarnpkg.com/@snail-1205/kakao-easy/-/kakao-easy-1.0.33.tgz#4394d286c310bdffa01f8befcdfb06592b08e04c"
+  integrity sha512-DW3QSRr3l20FYCzn5C+SVhHhGzhcm/v/yMWBu962ZscbgG2RZpy1eKrZO9eJg+d/xVx4LamT4MyJ/lOt+Ui+9g==
   dependencies:
     axios "^1.3.5"
     bson "^4.7.0"

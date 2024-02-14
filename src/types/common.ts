@@ -84,9 +84,8 @@ export type ChannelProps = {
     session: TalkSession;
     send: (chat: Chat | string) => any;
     sendMedia: (type: number, form: MediaForm) => any;
-    sendPhoto: (buffer: Buffer) => any;
+    sendPhoto: (buffers: MaybeArray<Buffer>) => any;
     sendVideo: (buffer: Buffer) => any;
-    sendMultiPhoto: (buffers: Buffer[]) => any;
     sendLong: (title: string, data: string) => any;
     getUser: (userId: string) => DisplayUserInfo | undefined;
     getUsers: () => DisplayUserInfo[];

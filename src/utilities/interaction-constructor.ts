@@ -1,8 +1,9 @@
 import { TalkChatData, ChannelSession, Chat, MediaForm, Long, TalkOpenChannel } from "@snail-1205/kakao-easy";
-import { ClientProps } from "../types";
+import { ClientProps, MaybeArray } from "../types";
 import { MetadataStorage, fromSecondString } from "../logic";
 import { KCommand } from "../decorators";
 import sizeOf from "image-size";
+import _ from "lodash";
 
 export async function interactionConstructor(
     command: KCommand,
@@ -49,25 +50,57 @@ export async function interactionConstructor(
         });
     };
 
-    const sendPhoto = async (buffer: Buffer) => {
-        return new Promise((resolve, reject) => {
-            MetadataStorage.instance.actionQueue.add(async () => {
-                try {
-                    const { width, height, type } = sizeOf(buffer);
+    const sendPhoto = async (buffers: MaybeArray<Buffer>) => {
+        const arrayBuffers = Array.isArray(buffers) ? buffers : [buffers];
+        return new Promise(async (resolve) => {
+            try {
+                const bufferArray = _.chunk(arrayBuffers, 30);
 
-                    resolve(
-                        await channel.sendMedia(2, {
-                            name: "picture",
-                            extname: type?.toLowerCase() || "jpg",
-                            file: buffer,
-                            height: height || 500,
-                            width: width || 500
-                        })
-                    );
-                } catch (error) {
-                    reject(error);
+                for (const shortArr of bufferArray) {
+                    if (shortArr.length > 1) {
+                        MetadataStorage.instance.actionQueue.add(async () => {
+                            resolve(
+                                await channel.sendMultiMedia(
+                                    27,
+                                    shortArr
+                                        .map((buffer) => {
+                                            try {
+                                                const { width, height, type } = sizeOf(buffer);
+
+                                                return {
+                                                    name: "picture",
+                                                    file: buffer,
+                                                    width: width || 500,
+                                                    height: height || 500,
+                                                    extname: type?.toLowerCase() || "png"
+                                                };
+                                            } catch (error) {}
+                                        })
+                                        .filter((v) => v !== undefined) as MediaForm[]
+                                )
+                            );
+                        });
+                    } else {
+                        MetadataStorage.instance.actionQueue.add(async () => {
+                            const buf = shortArr[0];
+                            if (!buf) return;
+                            const { width, height, type } = sizeOf(buf);
+
+                            resolve(
+                                await channel.sendMedia(2, {
+                                    name: "picture",
+                                    file: buf,
+                                    width: width || 500,
+                                    height: height || 500,
+                                    extname: type?.toLowerCase() || "png"
+                                })
+                            );
+                        });
+                    }
                 }
-            });
+            } catch (error) {
+                console.log(error);
+            }
         });
     };
 
@@ -86,33 +119,6 @@ export async function interactionConstructor(
                         height: 500,
                         extname: "mp4"
                     })
-                );
-            });
-        });
-    };
-
-    const sendMultiPhoto = async (buffers: Buffer[]) => {
-        return new Promise((resolve) => {
-            MetadataStorage.instance.actionQueue.add(async () => {
-                resolve(
-                    await channel.sendMultiMedia(
-                        27,
-                        buffers
-                            .map((buffer) => {
-                                try {
-                                    const { width, height, type } = sizeOf(buffer);
-
-                                    return {
-                                        name: "picture",
-                                        file: buffer,
-                                        width: width || 500,
-                                        height: height || 500,
-                                        extname: type?.toLowerCase() || "png"
-                                    };
-                                } catch (error) {}
-                            })
-                            .filter((v) => v !== undefined) as MediaForm[]
-                    )
                 );
             });
         });
@@ -173,7 +179,6 @@ export async function interactionConstructor(
         sendMedia,
         sendVideo,
         sendPhoto,
-        sendMultiPhoto,
         getReplyLog,
         getReaders,
         getUser,
