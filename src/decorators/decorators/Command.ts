@@ -9,17 +9,18 @@ export function Command(options: CommandOptions): MethodDecoratorEx {
     return function (target: Record<string, any>, key: string, descriptor?: PropertyDescriptor) {
         const command = KCommand.create(options, target.constructor.name, key, descriptor?.value);
 
-        const fn: GuardFunction = ([data, channel]: [TalkChatData, ChannelSession], next) => {
-            const { keyword, type } = options;
-            const keywordArray = Array.isArray(keyword) ? keyword : [keyword];
-            command.keywords.push(
-                ..._.chain(keywordArray)
-                    .compact()
-                    .map((v) => v.toString())
-                    .toArray()
-                    .value()
-            );
+        const { keyword, type } = options;
+        const keywordArray = Array.isArray(keyword) ? keyword : [keyword];
 
+        command.keywords.push(
+            ..._.chain(keywordArray)
+                .compact()
+                .map((v) => v.toString())
+                .toArray()
+                .value()
+        );
+
+        const fn: GuardFunction = ([data, channel]: [TalkChatData, ChannelSession], next) => {
             if (type == "always") return next();
             const prefixArray = command.prefixes.length == 0 ? [""] : command.prefixes;
             const array = prefixArray.map((v) => keywordArray.map((k) => `${v}${k}`)).flat();
