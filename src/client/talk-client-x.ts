@@ -15,6 +15,7 @@ import { ApiClientX } from "./api-client";
 import { schedule } from "node-cron";
 import { constructScheduleParams } from "./struct";
 import { NormalChannelWrapper, OpenChannelWrapper } from "../utilities";
+import { ChannelGuardOption, UserGuardOption } from "../types";
 
 type TalkClientXConfig = {
     silent?: boolean;
@@ -101,6 +102,8 @@ export class TalkClientX {
         const map = new Map<
             string,
             {
+                channelOption?: ChannelGuardOption;
+                userOption?: UserGuardOption;
                 description?: string;
                 commands: {
                     command: string[];
@@ -123,7 +126,13 @@ export class TalkClientX {
                         description: v.description!
                     };
                 });
-            if (array.length !== 0) map.set(root.name, { commands: array, description: root.description });
+            if (array.length !== 0)
+                map.set(root.name, {
+                    commands: array,
+                    description: root.description,
+                    channelOption: root.channelOption,
+                    userOption: root.userOption
+                });
         }
 
         return map;
