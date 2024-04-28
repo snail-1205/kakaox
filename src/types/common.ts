@@ -107,8 +107,9 @@ export type Interaction = {
     logId: string;
     sendAt: Date;
     attachment: Record<string, any>;
+    mentions?: { user_id: Long; len: Long; at: Long[] }[];
     match: RegExpExecArray | null;
-    getReplyLog: () => Promise<ChatLog[]>;
+    getReplyLog: () => Promise<ChatLog | undefined>;
     react: (type: number, logId?: Long) => any;
     getReaders: (logId: Long) => Promise<DisplayUserInfo[]>;
 } & ChannelProps;

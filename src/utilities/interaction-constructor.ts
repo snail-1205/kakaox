@@ -1,5 +1,14 @@
-import { TalkChatData, ChannelSession, Chat, MediaForm, Long, TalkOpenChannel } from "@snail-1205/kakao-easy";
-import { ClientProps, MaybeArray } from "../types";
+import {
+    TalkChatData,
+    ChannelSession,
+    Chat,
+    MediaForm,
+    Long,
+    TalkOpenChannel,
+    util,
+    DisplayUserInfo
+} from "@snail-1205/kakao-easy";
+import { ClientProps, Interaction, MaybeArray } from "../types";
 import { MetadataStorage, fromSecondString } from "../logic";
 import { KCommand } from "../decorators";
 import sizeOf from "image-size";
@@ -10,7 +19,7 @@ export async function interactionConstructor(
     data: TalkChatData,
     channel: ChannelSession,
     { api, session }: ClientProps
-): Promise<any> {
+): Promise<Interaction> {
     const user = channel.getUserInfo(data.userId);
     const linkId = channel instanceof TalkOpenChannel ? channel.info.li.toString() : undefined;
 
@@ -185,6 +194,7 @@ export async function interactionConstructor(
         channelId: channel.channelId.toString(),
         channelName: channel.getDisplayName(),
         attachment: data.attachment(),
+        mentions: (data.attachment() as any).mentions,
         session,
         deleteChat,
         send,

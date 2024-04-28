@@ -101,9 +101,12 @@ export class TalkClientX {
         const map = new Map<
             string,
             {
-                command: string[];
-                description: string;
-            }[]
+                description?: string;
+                commands: {
+                    command: string[];
+                    description: string;
+                }[];
+            }
         >();
 
         for (const root of this.instance.roots.values()) {
@@ -120,7 +123,7 @@ export class TalkClientX {
                         description: v.description!
                     };
                 });
-            if (array.length !== 0) map.set(root.name, array);
+            if (array.length !== 0) map.set(root.name, { commands: array, description: root.description });
         }
 
         return map;

@@ -8,6 +8,7 @@ export class XRoot {
 
     channelOption?: ChannelGuardOption;
     userOption?: UserGuardOption;
+    description?: string;
 
     addPrefix(prefix: string) {
         this._prefixes.add(prefix);
@@ -25,6 +26,7 @@ export class XRoot {
         if (root instanceof KKatalk) {
             this.channelOption = root.options.channelOption;
             this.userOption = root.options.userOption;
+            this.description = root.options.description;
             if (Array.isArray(root.options.prefixes)) {
                 for (const prefix of root.options.prefixes) {
                     this._prefixes.add(prefix);
