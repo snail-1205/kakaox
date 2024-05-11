@@ -183,7 +183,7 @@ export async function interactionConstructor(
     const match = command.option.type == "match" ? (command.option.keyword as RegExp).exec(data.text) : null;
 
     return {
-        second: fromSecondString(data.text),
+        second: fromSecondString(data.text).length !== 0 ? fromSecondString(data.text) : undefined,
         text: data?.text,
         match,
         type: data.chat?.type,

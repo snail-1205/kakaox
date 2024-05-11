@@ -99,7 +99,7 @@ export type ChannelProps = {
 export type ScheduleProps = ChannelProps;
 
 export type Interaction = {
-    second: string;
+    second: string | undefined;
     text: string;
     type: number;
     userId: string;
