@@ -5,7 +5,7 @@ import { KParameter } from "../classes/KParameter";
 
 type NumberParameterOption = {
     predicator?: (num: number) => boolean;
-    isInteger: boolean;
+    isInteger?: boolean;
     default?: number;
 };
 

@@ -147,7 +147,7 @@ export async function interactionConstructor(
     };
 
     const getReplyLog = async () => {
-        const logId = new Long((data.attachment() as any).src_logId.value);
+        const logId = (data.attachment() as any).src_logId as Long;
         const res = await channel.getChatListFrom(logId.subtract(1));
         return res[0];
     };
