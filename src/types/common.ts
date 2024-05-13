@@ -1,6 +1,7 @@
 import {
     Chat,
     ChatLog,
+    DeleteMsgRes,
     DisplayUserInfo,
     KakaoTalkEvent,
     Long,
@@ -82,24 +83,23 @@ export type ChannelProps = {
     channelId: string;
     channelName: string;
     session: TalkSession;
-    send: (chat: Chat | string) => any;
-    sendMedia: (type: number, form: MediaForm) => any;
+    send: (chat: Chat | string) => Promise<WriteRes>;
+    sendMedia: (type: number, form: MediaForm) => Promise<UploadMediaRes>;
     sendPhoto: (buffers: MaybeArray<Buffer>) => any;
-    sendVideo: (buffer: Buffer) => any;
-    sendLong: (title: string, data: string) => any;
+    sendVideo: (buffer: Buffer) => Promise<UploadMediaRes>;
+    sendLong: (title: string, data: string) => Promise<WriteRes>;
     getUser: (userId: string) => DisplayUserInfo | undefined;
     getUsers: () => DisplayUserInfo[];
     share: (linkId: string) => any;
     express: (data: any) => any;
     getPosts: () => Promise<any>;
     getPost: (postId: string) => Promise<any>;
-    deleteChat: (logId: string) => any;
+    deleteChat: (logId: string) => Promise<DeleteMsgRes>;
 };
 
 export type ScheduleProps = ChannelProps;
 
 export type Interaction = {
-    second: string | undefined;
     text: string;
     type: number;
     userId: string;

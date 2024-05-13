@@ -1,4 +1,13 @@
-import { ChannelSession, Chat, Long, MediaForm, TalkClient, TalkOpenChannel } from "@snail-1205/kakao-easy";
+import {
+    ChannelSession,
+    Chat,
+    Long,
+    MediaForm,
+    TalkClient,
+    TalkOpenChannel,
+    UploadMediaRes,
+    WriteRes
+} from "@snail-1205/kakao-easy";
 import { ClientProps, MaybeArray, ScheduleProps } from "../../types";
 import { MetadataStorage } from "../../logic";
 import sizeOf from "image-size";
@@ -11,38 +20,40 @@ export async function constructScheduleParams(
 ): Promise<ScheduleProps> {
     const linkId = channel instanceof TalkOpenChannel ? channel.info.li.toString() : undefined;
 
-    const deleteChat = async (logId: string) => {
-        return channel.deleteChat(new Long(logId));
-    };
-
-    const send = async (chat: Chat | string) => {
-        return new Promise((resolve) => {
+    const send = async (chat: Chat | string | number) => {
+        return new Promise<WriteRes>((resolve) => {
             MetadataStorage.instance.actionQueue.add(async () => {
-                resolve(await channel.sendChat(chat));
+                const response = await channel.sendChat(typeof chat == "number" ? chat.toString() : chat);
+                if (response.success) resolve(response.result);
             });
         });
     };
 
+    const deleteChat = async (logId: string) => {
+        return channel.deleteChat(new Long(logId));
+    };
+
     const sendLong = async (title: string, data: string) => {
-        return new Promise(async (resolve) => {
-            const res = await api.attachment.uploadMedia("image/jpeg", "long", Buffer.from(data));
-            if (res.success) {
-                MetadataStorage.instance.actionQueue.add(async () => {
-                    resolve(
-                        await channel.sendChat({
-                            text: title,
-                            attachment: { path: res.result.path, sd: true }
-                        } as any)
-                    );
-                });
-            }
+        return new Promise<WriteRes>((resolve) => {
+            MetadataStorage.instance.actionQueue.add(async () => {
+                const res = await api.attachment.uploadMedia("image/jpeg", "long", Buffer.from(data));
+                if (res.success) {
+                    const chatResponse = await channel.sendChat({
+                        text: title,
+                        attachment: { path: res.result.path, sd: true }
+                    });
+                    if (chatResponse.success) resolve(chatResponse.result);
+                }
+            });
         });
     };
 
     const sendMedia = async (type: number, form: MediaForm) => {
-        return new Promise(async (resolve) => {
+        return new Promise<UploadMediaRes>((resolve) => {
             MetadataStorage.instance.actionQueue.add(async () => {
-                resolve(await channel.sendMedia(type, form));
+                const response = await channel.sendMedia(type, form);
+
+                resolve(response);
             });
         });
     };
@@ -115,7 +126,7 @@ export async function constructScheduleParams(
     };
 
     const sendVideo = async (buffer: Buffer) => {
-        return new Promise(async (resolve) => {
+        return new Promise<UploadMediaRes>((resolve) => {
             MetadataStorage.instance.actionQueue.add(async () => {
                 resolve(
                     await channel.sendMedia(3, {

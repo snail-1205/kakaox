@@ -15,24 +15,29 @@ export class XNode {
     setDecorator(instance: Decorator) {
         if (instance instanceof KCommand) {
             this.command = instance;
-        } else if (instance instanceof KOn) {
+        }
+        if (instance instanceof KOn) {
             this.on = instance;
-        } else if (instance instanceof KGuard) {
+        }
+        if (instance instanceof KGuard) {
             this.guards.push(instance.func);
-        } else if (instance instanceof KSchedule) {
+        }
+        if (instance instanceof KSchedule) {
             this.schedule.push(instance);
-        } else if (instance instanceof KDescription) {
+        }
+        if (instance instanceof KDescription) {
             this.description = instance.description;
-        } else if (instance instanceof KParameter) {
+        }
+        if (instance instanceof KParameter) {
             this.parameters.push(instance);
         }
         return this;
     }
 
-    getGuardFunction(mainFunc: (...params: any[]) => Awaitable<unknown>) {
+    excuteWithGuard(mainFunc: (...params: any[]) => Awaitable<unknown>) {
         const next = async (params: [], index: number) => {
             const nextFn = () => next(params, index + 1);
-            const guardToExecute = [...this.guards][index];
+            const guardToExecute = this.guards[index];
 
             if (guardToExecute) {
                 guardToExecute(params, nextFn, this.name, this.key);

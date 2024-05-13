@@ -22,6 +22,7 @@ export function Command(options: CommandOptions): MethodDecoratorEx {
 
         const fn: GuardFunction = ([data, channel]: [TalkChatData, ChannelSession], next) => {
             if (type == "always") return next();
+
             const prefixArray = command.prefixes.length == 0 ? [""] : command.prefixes;
             const array = prefixArray.map((v) => keywordArray.map((k) => `${v}${k}`)).flat();
 

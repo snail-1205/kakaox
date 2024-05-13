@@ -16,7 +16,7 @@ export function NumberParam(options: NumberParameterOption = { isInteger: false 
 
             const [, num] = data.text.split(" ");
             if (!num || Number.isNaN(+num)) return options.default;
-            if (!options.isInteger || +num % 1 !== 0) return false;
+            if (options.isInteger && +num % 1 !== 0) return false;
             if (!options.predicator || options.predicator(+num)) return +num;
         };
         const parameter = KParameter.create({ parser }, target.constructor.name, key, index);

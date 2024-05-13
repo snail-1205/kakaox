@@ -1,7 +1,7 @@
-import { ChannelSession, Chat, Long, MediaForm, TalkChatData } from "@snail-1205/kakao-easy";
+import { ChannelSession, TalkChatData } from "@snail-1205/kakao-easy";
 import { Method } from "./Method";
 import { Awaitable, ClientProps, CommandOptions, Decorator, DefaultFunction, ParserFunction } from "../../types";
-import { interactionConstructor } from "../../utilities";
+import { interactionConstructor } from "../interaction-constructor";
 
 export class KCommand extends Method implements Decorator {
     public prefixes: string[] = [];
@@ -24,6 +24,10 @@ export class KCommand extends Method implements Decorator {
     addPrefix(prefix: string) {
         this.prefixes.push(prefix);
     }
+
+    /**
+     * MetadataStorage의 buildCommands에서 실행됨
+     */
 
     get execute() {
         return (data: TalkChatData, channel: ChannelSession, props: ClientProps): Awaitable<unknown> => {

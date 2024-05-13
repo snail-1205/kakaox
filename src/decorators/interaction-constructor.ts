@@ -6,11 +6,14 @@ import {
     Long,
     TalkOpenChannel,
     util,
-    DisplayUserInfo
+    DisplayUserInfo,
+    WriteRes,
+    ProcessResponse,
+    UploadMediaRes
 } from "@snail-1205/kakao-easy";
 import { ClientProps, Interaction, MaybeArray } from "../types";
 import { MetadataStorage, fromSecondString } from "../logic";
-import { KCommand } from "../decorators";
+import { KCommand } from ".";
 import sizeOf from "image-size";
 import _ from "lodash";
 
@@ -24,9 +27,10 @@ export async function interactionConstructor(
     const linkId = channel instanceof TalkOpenChannel ? channel.info.li.toString() : undefined;
 
     const send = async (chat: Chat | string | number) => {
-        return new Promise((resolve) => {
+        return new Promise<WriteRes>((resolve) => {
             MetadataStorage.instance.actionQueue.add(async () => {
-                resolve(await channel.sendChat(typeof chat == "number" ? chat.toString() : chat));
+                const response = await channel.sendChat(typeof chat == "number" ? chat.toString() : chat);
+                if (response.success) resolve(response.result);
             });
         });
     };
@@ -36,25 +40,26 @@ export async function interactionConstructor(
     };
 
     const sendLong = async (title: string, data: string) => {
-        return new Promise((resolve) => {
+        return new Promise<WriteRes>((resolve) => {
             MetadataStorage.instance.actionQueue.add(async () => {
                 const res = await api.attachment.uploadMedia("image/jpeg", "long", Buffer.from(data));
                 if (res.success) {
-                    resolve(
-                        await channel.sendChat({
-                            text: title,
-                            attachment: { path: res.result.path, sd: true }
-                        } as any)
-                    );
+                    const chatResponse = await channel.sendChat({
+                        text: title,
+                        attachment: { path: res.result.path, sd: true }
+                    });
+                    if (chatResponse.success) resolve(chatResponse.result);
                 }
             });
         });
     };
 
     const sendMedia = async (type: number, form: MediaForm) => {
-        return new Promise((resolve) => {
+        return new Promise<UploadMediaRes>((resolve) => {
             MetadataStorage.instance.actionQueue.add(async () => {
-                resolve(await channel.sendMedia(type, form));
+                const response = await channel.sendMedia(type, form);
+
+                resolve(response);
             });
         });
     };
@@ -131,7 +136,7 @@ export async function interactionConstructor(
     };
 
     const sendVideo = async (buffer: Buffer) => {
-        return new Promise((resolve) => {
+        return new Promise<UploadMediaRes>((resolve) => {
             MetadataStorage.instance.actionQueue.add(async () => {
                 resolve(
                     await channel.sendMedia(3, {
@@ -183,7 +188,6 @@ export async function interactionConstructor(
     const match = command.option.type == "match" ? (command.option.keyword as RegExp).exec(data.text) : null;
 
     return {
-        second: data.text.split(" ").length > 1 ? fromSecondString(data.text) : undefined,
         text: data?.text,
         match,
         type: data.chat?.type,

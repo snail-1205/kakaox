@@ -103,9 +103,9 @@ export class MetadataStorage {
             }
 
             if (target) {
-                target[1].push(node.getGuardFunction(node.command!.execute));
+                target[1].push(node.excuteWithGuard(node.command!.execute));
             } else {
-                this.events.push(["message", [node.getGuardFunction(node.command!.execute)]]);
+                this.events.push(["message", [node.excuteWithGuard(node.command!.execute)]]);
             }
         }
     }
@@ -129,9 +129,9 @@ export class MetadataStorage {
             }
             const target = this.events.find((v) => v[0] == node.on!.event);
             if (target) {
-                target[1].push(node.getGuardFunction(node.on!.execute));
+                target[1].push(node.excuteWithGuard(node.on!.execute));
             } else {
-                this.events.push([node.on!.event, [node.getGuardFunction(node.on!.execute)]]);
+                this.events.push([node.on!.event, [node.excuteWithGuard(node.on!.execute)]]);
             }
         }
     }
