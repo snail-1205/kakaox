@@ -14,7 +14,7 @@ export abstract class Method {
 
     getFunction() {
         return async (...params: any[]) => {
-            await this.mainFn(await this.parseParams(...params));
+            await this.mainFn(this.parseParams(...params));
         };
     }
 

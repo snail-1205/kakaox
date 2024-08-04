@@ -6,3 +6,4 @@ export * from "./Schedule";
 export * from "./Description";
 export * from "./NumberParam";
 export * from "./Second";
+export * from "./Mentions";

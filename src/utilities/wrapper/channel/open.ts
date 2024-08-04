@@ -1,4 +1,4 @@
-import { TalkOpenChannel } from "@snail-1205/kakao-easy";
+import { Long, TalkOpenChannel } from "@snail-1205/kakao-easy";
 import { ApiClientX } from "../../../client";
 import { CommonChannelWrapper } from "./common";
 
@@ -15,9 +15,13 @@ export class OpenChannelWrapper extends CommonChannelWrapper {
         await this._api.moim.share(postId, this.linkId);
     }
 
+    async hideChat(logId: string, type: number) {
+        await this.channel.hideChat({ logId: Long.fromString(logId), type });
+    }
+
     //TODO
-    async getPosts() {
-        return this._api.moim.getPosts(this.channel.channelId.toString(), this.linkId) as any;
+    async getPosts(before?: string, type?: string) {
+        return this._api.moim.getPosts(this.channel.channelId.toString(), this.linkId, before, type) as any;
     }
 
     async getPost(postId: string) {

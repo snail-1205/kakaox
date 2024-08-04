@@ -36,6 +36,9 @@ export function Command(options: CommandOptions): MethodDecoratorEx {
                 case "include":
                     if (array.some((v) => data.text.includes(v))) return next();
                     break;
+                case "match":
+                    if (options.keyword instanceof RegExp && options.keyword.test(data.text)) return next();
+                    break;
                 default:
                     if (array.some((v) => v == data.text)) return next();
                     break;

@@ -1,6 +1,14 @@
 import { ChannelSession, TalkChatData } from "@snail-1205/kakao-easy";
 import { Method } from "./Method";
-import { Awaitable, ClientProps, CommandOptions, Decorator, DefaultFunction, ParserFunction } from "../../types";
+import {
+    Awaitable,
+    ClientProps,
+    CommandOptions,
+    Decorator,
+    DefaultFunction,
+    Interaction,
+    ParserFunction
+} from "../../types";
 import { interactionConstructor } from "../interaction-constructor";
 
 export class KCommand extends Method implements Decorator {
@@ -37,7 +45,7 @@ export class KCommand extends Method implements Decorator {
 
     override getFunction() {
         return async (data: TalkChatData, channel: ChannelSession, props: ClientProps) => {
-            const interaction = await this.parseParams(data, channel, props);
+            const interaction = this.parseParams(data, channel, props);
             const params = Array.from({ length: this.parsers.length + 1 });
             for (const [index, parser] of this.parsers) {
                 const payload = parser([data, channel]);
@@ -52,7 +60,7 @@ export class KCommand extends Method implements Decorator {
         };
     }
 
-    async parseParams(data: TalkChatData, channel: ChannelSession, clientProps: ClientProps): Promise<any> {
+    parseParams(data: TalkChatData, channel: ChannelSession, clientProps: ClientProps): Interaction {
         return interactionConstructor(this, data, channel, clientProps);
     }
 }

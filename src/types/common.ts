@@ -6,7 +6,6 @@ import {
     KakaoTalkEvent,
     Long,
     OpenUserPerm,
-    ProcessResponse,
     UploadMediaRes,
     WriteRes
 } from "@snail-1205/kakao-easy";

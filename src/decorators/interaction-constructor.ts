@@ -5,24 +5,21 @@ import {
     MediaForm,
     Long,
     TalkOpenChannel,
-    util,
-    DisplayUserInfo,
     WriteRes,
-    ProcessResponse,
     UploadMediaRes
 } from "@snail-1205/kakao-easy";
 import { ClientProps, Interaction, MaybeArray } from "../types";
-import { MetadataStorage, fromSecondString } from "../logic";
+import { MetadataStorage } from "../logic";
 import { KCommand } from ".";
 import sizeOf from "image-size";
 import _ from "lodash";
 
-export async function interactionConstructor(
+export function interactionConstructor(
     command: KCommand,
     data: TalkChatData,
     channel: ChannelSession,
     { api, session }: ClientProps
-): Promise<Interaction> {
+): Interaction {
     const user = channel.getUserInfo(data.userId);
     const linkId = channel instanceof TalkOpenChannel ? channel.info.li.toString() : undefined;
 
@@ -177,8 +174,8 @@ export async function interactionConstructor(
         return api.moim.share(linkId);
     };
 
-    const getPosts = async () => {
-        return api.moim.getPosts(channel.channelId.toString(), linkId);
+    const getPosts = async (before?: string) => {
+        return api.moim.getPosts(channel.channelId.toString(), linkId, before);
     };
 
     const getPost = async (postId: string) => {
