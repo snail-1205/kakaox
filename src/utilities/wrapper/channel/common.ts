@@ -2,6 +2,8 @@ import { ChannelSession, Chat, Long, MediaForm } from "@snail-1205/kakao-easy";
 import sizeOf from "image-size";
 import { ApiClientX } from "../../../client";
 import { MetadataStorage } from "../../../logic";
+import { MaybeArray } from "../../../types";
+import _ from "lodash";
 
 export class CommonChannelWrapper {
     constructor(protected _channel: ChannelSession, protected _api: ApiClientX) {}
@@ -42,25 +44,70 @@ export class CommonChannelWrapper {
         });
     }
 
-    async sendPhoto(buffer: Buffer) {
-        return new Promise((resolve, reject) => {
-            MetadataStorage.instance.actionQueue.add(async () => {
-                try {
-                    const { width, height, type } = sizeOf(buffer);
+    async sendPhoto(buffers: MaybeArray<Buffer>) {
+        const arrayBuffers = Array.isArray(buffers) ? buffers : [buffers];
 
-                    resolve(
-                        await this._channel.sendMedia(2, {
-                            name: "picture",
-                            extname: type?.toLowerCase() || "jpg",
-                            file: buffer,
-                            height: height || 500,
-                            width: width || 500
-                        })
-                    );
-                } catch (error) {
-                    reject(error);
+        const results: any[] = [];
+
+        return new Promise(async (resolve) => {
+            try {
+                const bufferArray = _.chunk(arrayBuffers, 30);
+
+                for (const shortArr of bufferArray) {
+                    if (shortArr.length > 1) {
+                        const result = await new Promise((res) => {
+                            MetadataStorage.instance.actionQueue.add(async () => {
+                                res(
+                                    await this._channel.sendMultiMedia(
+                                        27,
+                                        shortArr
+                                            .map((buffer) => {
+                                                try {
+                                                    const { width, height, type } = sizeOf(buffer);
+
+                                                    return {
+                                                        name: "picture",
+                                                        file: buffer,
+                                                        width: width || 500,
+                                                        height: height || 500,
+                                                        extname: type?.toLowerCase() || "png"
+                                                    };
+                                                } catch (error) {}
+                                            })
+                                            .filter((v) => v !== undefined) as MediaForm[]
+                                    )
+                                );
+                            });
+                        });
+                        results.push(result);
+                    } else {
+                        const result = await new Promise((res) => {
+                            MetadataStorage.instance.actionQueue.add(async () => {
+                                const buf = shortArr[0];
+                                if (!buf) return;
+                                const { width, height, type } = sizeOf(buf);
+
+                                res(
+                                    await this._channel.sendMedia(2, {
+                                        name: "picture",
+                                        file: buf,
+                                        width: width || 500,
+                                        height: height || 500,
+                                        extname: type?.toLowerCase() || "png"
+                                    })
+                                );
+                            });
+                        });
+
+                        results.push(result);
+                    }
+                    await new Promise((res) => setTimeout(res, 500));
                 }
-            });
+
+                resolve(results);
+            } catch (error) {
+                console.log(error);
+            }
         });
     }
 
@@ -79,33 +126,6 @@ export class CommonChannelWrapper {
                         height: 500,
                         extname: "mp4"
                     })
-                );
-            });
-        });
-    }
-
-    async sendMultiPhoto(buffers: Buffer[]) {
-        return new Promise((resolve) => {
-            MetadataStorage.instance.actionQueue.add(async () => {
-                resolve(
-                    await this._channel.sendMultiMedia(
-                        27,
-                        buffers
-                            .map((buffer) => {
-                                try {
-                                    const { width, height, type } = sizeOf(buffer);
-
-                                    return {
-                                        name: "picture",
-                                        file: buffer,
-                                        width: width || 500,
-                                        height: height || 500,
-                                        extname: type?.toLowerCase() || "png"
-                                    };
-                                } catch (error) {}
-                            })
-                            .filter((v) => v !== undefined) as MediaForm[]
-                    )
                 );
             });
         });
