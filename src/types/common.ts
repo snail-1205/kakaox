@@ -83,9 +83,9 @@ export type ChannelProps = {
     channelName: string;
     session: TalkSession;
     send: (chat: Chat | string) => Promise<WriteRes>;
-    sendMedia: (type: number, form: MediaForm) => Promise<UploadMediaRes>;
-    sendPhoto: (buffers: MaybeArray<Buffer>) => any;
-    sendVideo: (buffer: Buffer) => Promise<UploadMediaRes>;
+    sendMedia: (type: number, form: MediaForm) => Promise<ChatLog>;
+    sendPhoto: (buffers: MaybeArray<Buffer>) => Promise<Array<ChatLog>>;
+    sendVideo: (buffer: Buffer) => Promise<ChatLog>;
     sendLong: (title: string, data: string) => Promise<WriteRes>;
     getUser: (userId: string) => DisplayUserInfo | undefined;
     getUsers: () => DisplayUserInfo[];
