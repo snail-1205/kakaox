@@ -1,6 +1,7 @@
 import {
     ChannelSession,
     Chat,
+    ChatLog,
     Long,
     MediaForm,
     TalkClient,
@@ -49,11 +50,13 @@ export async function constructScheduleParams(
     };
 
     const sendMedia = async (type: number, form: MediaForm) => {
-        return new Promise<UploadMediaRes>((resolve) => {
+        return new Promise<ChatLog>((resolve, reject) => {
             MetadataStorage.instance.actionQueue.add(async () => {
                 const response = await channel.sendMedia(type, form);
 
-                resolve(response);
+                if (response.success) {
+                    resolve(response.result);
+                } else reject(`sendMedia failed with code#${response.status}`);
             });
         });
     };
@@ -61,82 +64,80 @@ export async function constructScheduleParams(
     const sendPhoto = async (buffers: MaybeArray<Buffer>) => {
         const arrayBuffers = Array.isArray(buffers) ? buffers : [buffers];
 
-        const results: any[] = [];
+        const results: ChatLog[] = [];
 
-        return new Promise(async (resolve) => {
-            try {
-                const bufferArray = _.chunk(arrayBuffers, 30);
+        const bufferArray = _.chunk(arrayBuffers, 30);
 
-                for (const shortArr of bufferArray) {
-                    if (shortArr.length > 1) {
-                        const result = await new Promise((res) => {
-                            MetadataStorage.instance.actionQueue.add(async () => {
-                                res(
-                                    await channel.sendMultiMedia(
-                                        27,
-                                        shortArr
-                                            .map((buffer) => {
-                                                try {
-                                                    const { width, height, type } = sizeOf(buffer);
+        for (const shortArr of bufferArray) {
+            if (shortArr.length > 1) {
+                const result = await new Promise<ChatLog>((resolve, reject) => {
+                    MetadataStorage.instance.actionQueue.add(async () => {
+                        const response = await channel.sendMultiMedia(
+                            27,
+                            shortArr
+                                .map((buffer) => {
+                                    try {
+                                        const { width, height, type } = sizeOf(buffer);
 
-                                                    return {
-                                                        name: "picture",
-                                                        file: buffer,
-                                                        width: width || 500,
-                                                        height: height || 500,
-                                                        extname: type?.toLowerCase() || "png"
-                                                    };
-                                                } catch (error) {}
-                                            })
-                                            .filter((v) => v !== undefined) as MediaForm[]
-                                    )
-                                );
-                            });
-                        });
-                        results.push(result);
-                    } else {
-                        const result = await new Promise((res) => {
-                            MetadataStorage.instance.actionQueue.add(async () => {
-                                const buf = shortArr[0];
-                                if (!buf) return;
-                                const { width, height, type } = sizeOf(buf);
-
-                                res(
-                                    await channel.sendMedia(2, {
-                                        name: "picture",
-                                        file: buf,
-                                        width: width || 500,
-                                        height: height || 500,
-                                        extname: type?.toLowerCase() || "png"
-                                    })
-                                );
-                            });
-                        });
-
-                        results.push(result);
-                    }
-                    await new Promise((res) => setTimeout(res, 500));
-                }
-
-                resolve(results);
-            } catch (error) {
-                console.log(error);
+                                        return {
+                                            name: "picture",
+                                            file: buffer,
+                                            width: width || 500,
+                                            height: height || 500,
+                                            extname: type?.toLowerCase() || "png"
+                                        };
+                                    } catch (error) {}
+                                })
+                                .filter((v) => v !== undefined) as MediaForm[]
+                        );
+                        if (response.success) {
+                            resolve(response.result);
+                        } else reject(`sendPhoto failed with code#${response.status}`);
+                    });
+                });
+                results.push(result);
             }
-        });
+            const result = await new Promise<ChatLog>((resolve, reject) => {
+                MetadataStorage.instance.actionQueue.add(async () => {
+                    const buf = shortArr[0];
+                    if (!buf) return;
+                    const { width, height, type } = sizeOf(buf);
+
+                    const response = await channel.sendMedia(2, {
+                        name: "picture",
+                        file: buf,
+                        width: width || 500,
+                        height: height || 500,
+                        extname: type?.toLowerCase() || "png"
+                    });
+
+                    if (response.success) {
+                        resolve(response.result);
+                    } else reject(`sendPhoto failed with code#${response.status}`);
+                });
+            });
+
+            results.push(result);
+
+            await new Promise((res) => setTimeout(res, 500));
+        }
+
+        return results;
     };
 
     const sendVideo = async (buffer: Buffer) => {
-        return new Promise<UploadMediaRes>((resolve) => {
+        return new Promise<ChatLog>((resolve, reject) => {
             MetadataStorage.instance.actionQueue.add(async () => {
-                resolve(
-                    await channel.sendMedia(3, {
-                        name: "video",
-                        file: buffer,
-                        width: 500,
-                        height: 500,
-                        extname: "mp4"
-                    })
-                );
+                const response = await channel.sendMedia(3, {
+                    name: "video",
+                    file: buffer,
+                    width: 500,
+                    height: 500,
+                    extname: "mp4"
+                });
+                if (response.success) {
+                    resolve(response.result);
+                } else reject(`sendVideo failed with code#${response.status}`);
             });
         });
     };
