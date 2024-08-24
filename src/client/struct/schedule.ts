@@ -96,28 +96,29 @@ export async function constructScheduleParams(
                     });
                 });
                 results.push(result);
-            }
-            const result = await new Promise<ChatLog>((resolve, reject) => {
-                MetadataStorage.instance.actionQueue.add(async () => {
-                    const buf = shortArr[0];
-                    if (!buf) return;
-                    const { width, height, type } = sizeOf(buf);
+            } else {
+                const result = await new Promise<ChatLog>((resolve, reject) => {
+                    MetadataStorage.instance.actionQueue.add(async () => {
+                        const buf = shortArr[0];
+                        if (!buf) return;
+                        const { width, height, type } = sizeOf(buf);
 
-                    const response = await channel.sendMedia(2, {
-                        name: "picture",
-                        file: buf,
-                        width: width || 500,
-                        height: height || 500,
-                        extname: type?.toLowerCase() || "png"
+                        const response = await channel.sendMedia(2, {
+                            name: "picture",
+                            file: buf,
+                            width: width || 500,
+                            height: height || 500,
+                            extname: type?.toLowerCase() || "png"
+                        });
+
+                        if (response.success) {
+                            resolve(response.result);
+                        } else reject(`sendPhoto failed with code#${response.status}`);
                     });
-
-                    if (response.success) {
-                        resolve(response.result);
-                    } else reject(`sendPhoto failed with code#${response.status}`);
                 });
-            });
 
-            results.push(result);
+                results.push(result);
+            }
 
             await new Promise((res) => setTimeout(res, 500));
         }
