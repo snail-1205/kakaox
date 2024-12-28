@@ -1,4 +1,12 @@
-import { ChannelSession, Chat, ChatLog, Long, MediaForm } from "@snail-1205/kakao-easy";
+import {
+    ChannelSession,
+    Chat,
+    ChatLog,
+    Long,
+    MediaForm,
+    TalkNormalChannel,
+    TalkOpenChannel
+} from "@snail-1205/kakao-easy";
 import sizeOf from "image-size";
 import { ApiClientX } from "../../../client";
 import { MetadataStorage } from "../../../logic";
@@ -7,6 +15,10 @@ import _ from "lodash";
 
 export class CommonChannelWrapper {
     constructor(protected _channel: ChannelSession, protected _api: ApiClientX) {}
+
+    get channelType() {
+        return (this._channel as TalkOpenChannel | TalkNormalChannel).info.type;
+    }
 
     async send(chat: Chat | string | number) {
         return new Promise((resolve) => {
@@ -23,7 +35,7 @@ export class CommonChannelWrapper {
     async sendLong(title: string, data: string) {
         return new Promise((resolve) => {
             MetadataStorage.instance.actionQueue.add(async () => {
-                const res = await this._api.attachment.uploadMedia("image/jpeg", "long", Buffer.from(data));
+                const res = await this._api.attachment.uploadMedia("image/jpeg", "long", Buffer.from(data) as any);
                 if (res.success) {
                     resolve(
                         await this._channel.sendChat({
@@ -75,7 +87,7 @@ export class CommonChannelWrapper {
                                         };
                                     } catch (error) {}
                                 })
-                                .filter((v) => v !== undefined) as MediaForm[]
+                                .filter((v) => v !== undefined) as unknown as MediaForm[]
                         );
                         if (response.success) {
                             resolve(response.result);
@@ -92,7 +104,7 @@ export class CommonChannelWrapper {
 
                         const response = await this._channel.sendMedia(2, {
                             name: "picture",
-                            file: buf,
+                            file: new Uint8Array(buf),
                             width: width || 500,
                             height: height || 500,
                             extname: type?.toLowerCase() || "png"
@@ -122,7 +134,7 @@ export class CommonChannelWrapper {
             MetadataStorage.instance.actionQueue.add(async () => {
                 const response = await this._channel.sendMedia(3, {
                     name: "video",
-                    file: buffer,
+                    file: Uint8Array.from(buffer),
                     width: 500,
                     height: 500,
                     extname: "mp4"

@@ -37,7 +37,7 @@ export async function constructScheduleParams(
     const sendLong = async (title: string, data: string) => {
         return new Promise<WriteRes>((resolve) => {
             MetadataStorage.instance.actionQueue.add(async () => {
-                const res = await api.attachment.uploadMedia("image/jpeg", "long", Buffer.from(data));
+                const res = await api.attachment.uploadMedia("image/jpeg", "long", Buffer.from(data) as any);
                 if (res.success) {
                     const chatResponse = await channel.sendChat({
                         text: title,
@@ -88,7 +88,7 @@ export async function constructScheduleParams(
                                         };
                                     } catch (error) {}
                                 })
-                                .filter((v) => v !== undefined) as MediaForm[]
+                                .filter((v) => v !== undefined) as unknown as MediaForm[]
                         );
                         if (response.success) {
                             resolve(response.result);
@@ -105,7 +105,7 @@ export async function constructScheduleParams(
 
                         const response = await channel.sendMedia(2, {
                             name: "picture",
-                            file: buf,
+                            file: Uint8Array.from(buf),
                             width: width || 500,
                             height: height || 500,
                             extname: type?.toLowerCase() || "png"
@@ -131,7 +131,7 @@ export async function constructScheduleParams(
             MetadataStorage.instance.actionQueue.add(async () => {
                 const response = await channel.sendMedia(3, {
                     name: "video",
-                    file: buffer,
+                    file: Uint8Array.from(buffer),
                     width: 500,
                     height: 500,
                     extname: "mp4"

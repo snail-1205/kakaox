@@ -7,7 +7,8 @@ import {
     TalkOpenChannel,
     WriteRes,
     UploadMediaRes,
-    ChatLog
+    ChatLog,
+    TalkNormalChannel
 } from "@snail-1205/kakao-easy";
 import { ClientProps, Interaction, MaybeArray } from "../types";
 import { MetadataStorage } from "../logic";
@@ -23,6 +24,7 @@ export function interactionConstructor(
 ): Interaction {
     const user = channel.getUserInfo(data.userId);
     const linkId = channel instanceof TalkOpenChannel ? channel.info.li.toString() : undefined;
+    const talkChannel = channel as TalkOpenChannel | TalkNormalChannel;
 
     const send = async (chat: Chat | string | number) => {
         return new Promise<WriteRes>((resolve) => {
@@ -40,7 +42,7 @@ export function interactionConstructor(
     const sendLong = async (title: string, data: string) => {
         return new Promise<WriteRes>((resolve) => {
             MetadataStorage.instance.actionQueue.add(async () => {
-                const res = await api.attachment.uploadMedia("image/jpeg", "long", Buffer.from(data));
+                const res = await api.attachment.uploadMedia("image/jpeg", "long", Buffer.from(data) as any);
                 if (res.success) {
                     const chatResponse = await channel.sendChat({
                         text: title,
@@ -91,7 +93,7 @@ export function interactionConstructor(
                                         };
                                     } catch (error) {}
                                 })
-                                .filter((v) => v !== undefined) as MediaForm[]
+                                .filter((v) => v !== undefined) as unknown as MediaForm[]
                         );
                         if (response.success) {
                             resolve(response.result);
@@ -108,7 +110,7 @@ export function interactionConstructor(
 
                         const response = await channel.sendMedia(2, {
                             name: "picture",
-                            file: buf,
+                            file: Uint8Array.from(buf),
                             width: width || 500,
                             height: height || 500,
                             extname: type?.toLowerCase() || "png"
@@ -137,7 +139,7 @@ export function interactionConstructor(
             MetadataStorage.instance.actionQueue.add(async () => {
                 const response = await channel.sendMedia(3, {
                     name: "video",
-                    file: buffer,
+                    file: Uint8Array.from(buffer),
                     width: 500,
                     height: 500,
                     extname: "mp4"
@@ -197,6 +199,7 @@ export function interactionConstructor(
         channelName: channel.getDisplayName(),
         attachment: data.attachment(),
         mentions: (data.attachment() as any).mentions,
+        channelType: talkChannel.info.type,
         session,
         deleteChat,
         send,

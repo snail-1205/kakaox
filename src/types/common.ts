@@ -105,6 +105,7 @@ export type Interaction = {
     nickname: string;
     logId: string;
     sendAt: Date;
+    channelType: string;
     attachment: Record<string, any>;
     mentions?: { user_id: Long; len: Long; at: Long[] }[];
     match: RegExpExecArray | null;
