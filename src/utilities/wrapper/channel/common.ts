@@ -165,6 +165,11 @@ export class CommonChannelWrapper {
 
     //TODO : return시키기 시도
     async react(logId: string, type: number) {
-        await this._api.service.react.reactMessage(this._channel.channelId.toString(), logId, type);
+        await this._api.service.react.reactMessage(
+            this._channel.channelId.toString(),
+            logId,
+            type,
+            this._channel instanceof TalkOpenChannel ? this._channel.info.li.toString() : undefined
+        );
     }
 }

@@ -170,7 +170,7 @@ export function interactionConstructor(
     };
 
     const react = async (type: number, logId = data.logId) => {
-        await api.service.react.reactMessage(channel.channelId.toString(), logId.toString(), type);
+        await api.service.react.reactMessage(channel.channelId.toString(), logId.toString(), type, linkId);
     };
 
     const share = async (linkId: string) => {
