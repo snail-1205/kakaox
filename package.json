@@ -1,6 +1,6 @@
 {
     "name": "@snail-1205/kakaox",
-    "version": "1.4.30",
+    "version": "1.4.33",
     "description": "kakao bot framework with decorator",
     "main": "build/index.js",
     "types": "build/index.d.ts",
@@ -12,7 +12,7 @@
     "author": "",
     "license": "ISC",
     "dependencies": {
-        "@snail-1205/kakao-easy": "^1.0.40",
+        "@snail-1205/kakao-easy": "^1.0.41",
         "axios": "^1.5.0",
         "image-size": "^1.0.2",
         "lodash": "^4.17.21",

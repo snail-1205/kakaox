@@ -42,14 +42,16 @@ export function interactionConstructor(
     const sendLong = async (title: string, data: string) => {
         return new Promise<WriteRes>((resolve) => {
             MetadataStorage.instance.actionQueue.add(async () => {
-                const res = await api.attachment.uploadMedia("image/jpeg", "long", Buffer.from(data) as any);
-                if (res.success) {
-                    const chatResponse = await channel.sendChat({
-                        text: title,
-                        attachment: { path: res.result.path, sd: true }
-                    });
-                    if (chatResponse.success) resolve(chatResponse.result);
-                }
+                const response = await channel.sendChat(title + "\u200b".repeat(500) + data);
+                if (response.success) resolve(response.result);
+                // const res = await api.attachment.uploadMedia("image/jpeg", "long", Buffer.from(data) as any);
+                // if (res.success) {
+                //     const chatResponse = await channel.sendChat({
+                //         text: title,
+                //         attachment: { path: res.result.path, sd: true }
+                //     });
+                //     if (chatResponse.success) resolve(chatResponse.result);
+                // }
             });
         });
     };

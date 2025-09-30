@@ -35,15 +35,17 @@ export class CommonChannelWrapper {
     async sendLong(title: string, data: string) {
         return new Promise((resolve) => {
             MetadataStorage.instance.actionQueue.add(async () => {
-                const res = await this._api.attachment.uploadMedia("image/jpeg", "long", Buffer.from(data) as any);
-                if (res.success) {
-                    resolve(
-                        await this._channel.sendChat({
-                            text: title,
-                            attachment: { path: res.result.path, sd: true }
-                        } as any)
-                    );
-                }
+                const response = await this._channel.sendChat(title + "\u200b".repeat(500) + data);
+                if (response.success) resolve(response.result);
+                // const res = await this._api.attachment.uploadMedia("image/jpeg", "long", Buffer.from(data) as any);
+                // if (res.success) {
+                //     resolve(
+                //         await this._channel.sendChat({
+                //             text: title,
+                //             attachment: { path: res.result.path, sd: true }
+                //         } as any)
+                //     );
+                // }
             });
         });
     }
